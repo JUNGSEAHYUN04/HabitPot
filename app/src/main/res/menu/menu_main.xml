@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/action_decorate" android:title="@string/menu_decorate" />
+    <item android:id="@+id/action_growth_log" android:title="@string/menu_growth_log" />
     <item android:id="@+id/action_export" android:title="@string/menu_export" />
     <item android:id="@+id/action_view_journal" android:title="@string/menu_view_journal" />
     <item android:id="@+id/action_settings" android:title="@string/menu_settings" />

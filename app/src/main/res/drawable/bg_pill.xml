@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 날짜·D-day 같은 작은 알약 모양 라벨 (레퍼런스의 날짜 칩) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/pill" />
+    <corners android:radius="10dp" />
+</shape>

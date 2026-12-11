@@ -1,5 +1,6 @@
 package kr.co.company.habitpot;
 
+import android.app.DatePickerDialog;
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
@@ -7,12 +8,15 @@ import android.os.Looper;
 import android.os.Message;
 import android.view.Gravity;
 import android.view.LayoutInflater;
+import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
+import android.widget.DatePicker;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.ListView;
+import android.widget.PopupMenu;
 import android.widget.ProgressBar;
 import android.widget.RatingBar;
 import android.widget.TextView;
@@ -34,6 +38,8 @@ import java.util.Set;
  * - 물 주기: 커스텀 대화상자(RatingBar + EditText) → DB 저장 (5·12장)
  * - 물 주는 애니메이션: 작업 스레드가 Handler 에 Message 를 보내 프레임을 그린다 (11장)
  * - 목표를 채우면 꽃이 피고 온실로 이동, 자랑하기(암시적 인텐트) (8장)
+ * - 물을 주면 경험치를 받고, 레벨이 오르면 레벨 업 대화상자로 새 오브젝트 해금을 알린다
+ * - 툴바 더보기 → 팝업 메뉴: 이름 바꾸기, 목표일(DatePickerDialog), 오늘 기록 취소, 화분 치우기 (5장)
  */
 public class DetailActivity extends AppCompatActivity {
     public static final String EXTRA_HABIT_ID = "habit_id";
@@ -48,13 +54,14 @@ public class DetailActivity extends AppCompatActivity {
     private RecordAdapter adapter;
 
     private PlantView plant;
-    private TextView tvName, tvMeta, tvHealth, tvGrowth, tvStreak, tvBest, tvAvg, tvNoRecord;
+    private TextView tvName, tvMeta, tvDday, tvHealth, tvGrowth, tvStreak, tvBest, tvAvg, tvNoRecord;
     private ProgressBar pbGrowth;
     private LinearLayout weekStrip;
     private Button btnWater;
 
     // 애니메이션
     private float fromGrowth, toGrowth;
+    private Garden.Result lastResult;
     private volatile boolean animating = false;
 
     /** 11장: 작업 스레드가 보낸 Message 를 메인 스레드에서 처리 */
@@ -101,6 +108,13 @@ public class DetailActivity extends AppCompatActivity {
         plant = header.findViewById(R.id.plantBig);
         tvName = header.findViewById(R.id.tvName);
         tvMeta = header.findViewById(R.id.tvMeta);
+        tvDday = header.findViewById(R.id.tvDday);
+        tvDday.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                pickTargetDate();
+            }
+        });
         tvHealth = header.findViewById(R.id.tvHealth);
         tvGrowth = header.findViewById(R.id.tvGrowth);
         pbGrowth = header.findViewById(R.id.pbGrowth);
@@ -141,6 +155,7 @@ public class DetailActivity extends AppCompatActivity {
         String[] types = getResources().getStringArray(R.array.plant_types);
         tvMeta.setText(habit.category + " · " + types[habit.plantType] + " · "
                 + DayUtil.pretty(habit.createdAt) + " 심음");
+        bindDday();
         tvHealth.setText(habit.healthText());
         SystemBars.iconStart(tvHealth, healthIcon(), 18, getColor(R.color.leaf));
 
@@ -166,6 +181,61 @@ public class DetailActivity extends AppCompatActivity {
             btnWater.setEnabled(true);
             btnWater.setText(R.string.btn_water);
         }
+    }
+
+    /** 목표일 알약: D-day 와 목표일까지 남은 물 주기 횟수가 맞는지 안내 */
+    private void bindDday() {
+        String dday = habit.dDayText();
+        if (habit.isBloomed() && dday == null) {
+            tvDday.setVisibility(View.GONE);
+            return;
+        }
+        tvDday.setVisibility(View.VISIBLE);
+        if (dday == null) {
+            tvDday.setText(R.string.target_none);
+            tvDday.setTextColor(getColor(R.color.text_sub));
+            SystemBars.iconStart(tvDday, R.drawable.ic_calendar, 14, getColor(R.color.text_sub));
+            return;
+        }
+        long left = habit.daysToTarget();
+        String text = dday + " · " + DayUtil.shortDay(habit.targetDate) + " 개화 목표";
+        int color = R.color.leaf;
+        if (!habit.isBloomed()) {
+            if (left < 0) {
+                text += " (지났어요)";
+                color = R.color.danger;
+            } else if (left + 1 < habit.remainingDays()) {
+                text += " · 하루도 빠짐없이 줘도 빠듯해요";
+                color = R.color.warn;
+            }
+        }
+        tvDday.setText(text);
+        tvDday.setTextColor(getColor(color));
+        SystemBars.iconStart(tvDday, R.drawable.ic_calendar, 14, getColor(color));
+    }
+
+    /** 5장: DatePickerDialog 로 꽃 피울 목표일 정하기 */
+    private void pickTargetDate() {
+        if (habit.isBloomed()) return;
+        LocalDate init = habit.targetDate != null ? LocalDate.parse(habit.targetDate)
+                : LocalDate.now().plusDays(Math.max(1, habit.remainingDays() - 1));
+        DatePickerDialog dlg = new DatePickerDialog(this, new DatePickerDialog.OnDateSetListener() {
+            @Override
+            public void onDateSet(DatePicker view, int year, int month, int day) {
+                // DatePicker 의 month 는 0부터 시작
+                db.setTargetDate(habit.id, LocalDate.of(year, month + 1, day).toString());
+                bind();
+                Toast.makeText(DetailActivity.this, "📅 목표일을 정했어요. " + habit.dDayText(), Toast.LENGTH_SHORT).show();
+            }
+        }, init.getYear(), init.getMonthValue() - 1, init.getDayOfMonth());
+        dlg.getDatePicker().setMinDate(System.currentTimeMillis() - 1000);
+        if (habit.targetDate != null) {
+            dlg.setButton(DatePickerDialog.BUTTON_NEUTRAL, "목표일 지우기", (d, w) -> {
+                db.setTargetDate(habit.id, null);
+                bind();
+            });
+        }
+        dlg.show();
     }
 
     /** 최근 7일 물 준 날 표시 (뷰를 코드로 생성) */
@@ -238,11 +308,13 @@ public class DetailActivity extends AppCompatActivity {
         if (animating) return;
         boolean wasWilted = habit.health() == PlantView.HEALTH_WILTED;
         fromGrowth = habit.growth();
-        if (db.water(habit.id, rating, memo) == -1) {
+        // 물 주기 + 경험치 + (목표를 채웠으면) 개화까지 한 번에
+        lastResult = Garden.water(this, habit.id, rating, memo);
+        if (!lastResult.watered) {
             Toast.makeText(this, "오늘은 이미 물을 줬어요.", Toast.LENGTH_SHORT).show();
             return;
         }
-        habit = db.getHabit(habit.id);
+        habit = lastResult.habit;
         toGrowth = habit.growth();
         btnWater.setEnabled(false);
         plant.setHealth(PlantView.HEALTH_OK);
@@ -272,17 +344,18 @@ public class DetailActivity extends AppCompatActivity {
 
     private void afterWatering() {
         NotificationHelper.cancelReminderNotification(this);
-        if (!habit.isBloomed() && habit.total >= habit.goalDays) {
-            db.setBloomed(habit.id, System.currentTimeMillis());
-            bind();
-            showBloomDialog();
+        final Garden.Result r = lastResult;
+        bind();
+        if (r != null && r.bloomed) {
+            showBloomDialog(r);
         } else {
-            bind();
             int stageBefore = PlantView.stageOf(fromGrowth), stageAfter = PlantView.stageOf(toGrowth);
             String msg = stageAfter > stageBefore
                     ? "🌱 " + stageName(stageAfter) + "(으)로 자랐어요!"
                     : "💧 물을 줬어요. 꽃까지 " + habit.remainingDays() + "번 남았어요.";
+            if (r != null) msg += "  +" + r.xpGained + " XP";
             Toast.makeText(this, msg, Toast.LENGTH_SHORT).show();
+            if (r != null && r.leveledUp()) Garden.showLevelUp(this, r.levelBefore, r.levelAfter);
         }
     }
 
@@ -291,13 +364,17 @@ public class DetailActivity extends AppCompatActivity {
         return names[stage];
     }
 
-    private void showBloomDialog() {
+    private void showBloomDialog(final Garden.Result r) {
         new AlertDialog.Builder(this)
                 .setTitle("🌸 꽃이 피었어요!")
                 .setMessage("「" + habit.name + "」을(를) " + habit.total + "번 지켜서 꽃을 피웠어요.\n"
-                        + "최고 " + habit.bestStreak + "일 연속! 이 화분은 온실로 옮길게요.")
+                        + "최고 " + habit.bestStreak + "일 연속! 이 화분은 온실로 옮길게요.\n\n"
+                        + "+" + r.xpGained + " XP를 받았어요.")
                 .setPositiveButton("자랑하기", (d, w) -> startActivity(shareIntent(habit)))
                 .setNegativeButton("확인", null)
+                .setOnDismissListener(d -> {
+                    if (r.leveledUp()) Garden.showLevelUp(this, r.levelBefore, r.levelAfter);
+                })
                 .show();
     }
 
@@ -321,12 +398,81 @@ public class DetailActivity extends AppCompatActivity {
         handler.removeCallbacksAndMessages(null);
     }
 
+    // ───────────── 5장: 툴바 더보기 → 팝업 메뉴 ─────────────
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.menu_detail, menu);
+        menu.findItem(R.id.action_more).getIcon().mutate().setTint(getColor(R.color.text_main));
+        return true;
+    }
+
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         if (item.getItemId() == android.R.id.home) {
             finish();
             return true;
+        } else if (item.getItemId() == R.id.action_more) {
+            View anchor = findViewById(R.id.action_more);
+            showPopup(anchor != null ? anchor : findViewById(R.id.toolbar));
+            return true;
         }
         return super.onOptionsItemSelected(item);
+    }
+
+    private void showPopup(View anchor) {
+        PopupMenu popup = new PopupMenu(this, anchor);
+        popup.getMenuInflater().inflate(R.menu.popup_detail, popup.getMenu());
+        popup.getMenu().findItem(R.id.pop_cancel_today).setVisible(habit.checkedToday && !habit.isBloomed());
+        popup.getMenu().findItem(R.id.pop_target).setVisible(!habit.isBloomed());
+        popup.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener() {
+            @Override
+            public boolean onMenuItemClick(MenuItem item) {
+                int id = item.getItemId();
+                if (id == R.id.pop_rename) {
+                    rename();
+                } else if (id == R.id.pop_target) {
+                    pickTargetDate();
+                } else if (id == R.id.pop_cancel_today) {
+                    db.cancelToday(habit.id);
+                    bind();
+                    Toast.makeText(DetailActivity.this, "오늘 기록과 받은 경험치를 되돌렸어요.", Toast.LENGTH_SHORT).show();
+                } else if (id == R.id.pop_delete) {
+                    confirmDelete();
+                }
+                return true;
+            }
+        });
+        popup.show();
+    }
+
+    private void rename() {
+        final EditText input = new EditText(this);
+        input.setText(habit.name);
+        input.setSelection(habit.name.length());
+        new AlertDialog.Builder(this)
+                .setTitle("화분 이름 바꾸기")
+                .setView(input)
+                .setPositiveButton("바꾸기", (d, w) -> {
+                    String name = input.getText().toString().trim();
+                    if (!name.isEmpty()) {
+                        db.rename(habit.id, name);
+                        bind();
+                    }
+                })
+                .setNegativeButton("취소", null)
+                .show();
+    }
+
+    private void confirmDelete() {
+        new AlertDialog.Builder(this)
+                .setTitle("화분을 치울까요?")
+                .setMessage("「" + habit.name + "」의 물 주기 기록 " + habit.total + "개도 함께 사라져요.\n"
+                        + "지금까지 쌓은 경험치와 해금한 오브젝트는 그대로 남아요.")
+                .setPositiveButton("치우기", (d, w) -> {
+                    db.deleteHabit(habit.id);
+                    finish();
+                })
+                .setNegativeButton("취소", null)
+                .show();
     }
 }

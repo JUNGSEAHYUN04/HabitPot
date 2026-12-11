@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    가로 화면용 메인 (7장: 화면 크기·방향에 따라 레이아웃을 다르게).
+    왼쪽: 인사말 + 베란다 카드 + 오늘 현황 / 오른쪽: 화분 목록 + 심기 버튼.
+    같은 id 를 써서 MainActivity 코드는 그대로 쓴다.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal">
+
+    <ScrollView
+        android:id="@+id/header"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:clipToPadding="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="16dp">
+
+            <include layout="@layout/view_main_toolbar" />
+
+            <include layout="@layout/view_veranda_card" />
+
+            <include layout="@layout/view_today_tabs" />
+        </LinearLayout>
+    </ScrollView>
+
+    <LinearLayout
+        android:id="@+id/rightPane"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1.1"
+        android:orientation="vertical">
+
+        <FrameLayout
+            android:id="@+id/fragmentContainer"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <include layout="@layout/view_add_button" />
+    </LinearLayout>
+</LinearLayout>

@@ -11,6 +11,8 @@ public final class Prefs {
     public static final String REMINDER_HOUR = "reminder_hour";
     public static final String REMINDER_MINUTE = "reminder_minute";
     public static final String DEFAULT_GOAL = "default_goal";
+    /** 꾸미기 화면을 마지막으로 열었을 때의 레벨 (새 오브젝트 알림 점 표시용) */
+    public static final String SEEN_LEVEL = "seen_level";
 
     private Prefs() { }
 

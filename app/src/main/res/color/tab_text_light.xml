@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 밝은 세그먼트 탭: 선택은 메인 컬러, 기본은 보조 글자색 -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/leaf" android:state_selected="true" />
+    <item android:color="@color/text_sub" />
+</selector>

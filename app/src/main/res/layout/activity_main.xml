@@ -1,136 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+    메인 화면 (세로). 밝은 배경 + 둥근 카드 + 연두색 원형 버튼 (레퍼런스 디자인).
+    가로 화면은 layout-land/activity_main.xml 에서 왼쪽 베란다 / 오른쪽 목록으로 나눈다 (7장).
+-->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical">
 
-    <!-- 상단: 초록 헤더. 상태바 높이만큼은 코드(SystemBars)에서 위쪽 여백으로 더한다 -->
+    <!-- 상단: 상태바 높이만큼은 코드(SystemBars)에서 위쪽 여백으로 더한다 -->
     <LinearLayout
         android:id="@+id/header"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@drawable/bg_header"
         android:orientation="vertical"
-        android:paddingBottom="18dp">
+        android:paddingBottom="12dp">
 
-        <androidx.appcompat.widget.Toolbar
-            android:id="@+id/toolbar"
-            android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:theme="@style/ThemeOverlay.HabitPot.OnPrimary"
-            app:contentInsetStart="20dp"
-            app:popupTheme="@style/ThemeOverlay.HabitPot.Popup">
+        <include layout="@layout/view_main_toolbar" />
 
-            <TextView
-                style="@style/TextAppearance.HabitPot.Display"
-                android:id="@+id/tvGreeting"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:ellipsize="end"
-                android:singleLine="true"
-                android:textColor="@color/white" />
-        </androidx.appcompat.widget.Toolbar>
+        <include layout="@layout/view_veranda_card" />
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:paddingLeft="20dp"
-            android:paddingRight="20dp">
-
-            <TextView
-                style="@style/TextAppearance.HabitPot.BodyStrong"
-                android:id="@+id/tvToday"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textColor="@color/white" />
-
-            <ProgressBar
-                android:id="@+id/pbToday"
-                style="?android:attr/progressBarStyleHorizontal"
-                android:layout_width="match_parent"
-                android:layout_height="8dp"
-                android:layout_marginTop="10dp"
-                android:progressDrawable="@drawable/progress_white" />
-
-            <TextView
-                style="@style/TextAppearance.HabitPot.Caption"
-                android:id="@+id/tvCountdown"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:drawableStart="@drawable/ic_clock"
-                android:drawablePadding="6dp"
-                android:drawableTint="@color/on_leaf_sub"
-                android:fontFeatureSettings="tnum"
-                android:gravity="center_vertical"
-                android:textColor="@color/on_leaf_sub" />
-
-            <!-- 탭: 세그먼트 형태 -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:layout_marginTop="16dp"
-                android:background="@drawable/bg_segment"
-                android:orientation="horizontal"
-                android:padding="4dp">
-
-                <LinearLayout
-                    android:id="@+id/btnTabShelf"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_tab"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:gravity="center"
-                    android:orientation="horizontal">
-
-                    <ImageView
-                        android:layout_width="18dp"
-                        android:layout_height="18dp"
-                        android:layout_marginEnd="6dp"
-                        android:importantForAccessibility="no"
-                        android:src="@drawable/ic_pot"
-                        app:tint="@color/tab_text" />
-
-                    <TextView
-                        style="@style/TextAppearance.HabitPot.Subtitle"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/tab_shelf"
-                        android:textColor="@color/tab_text" />
-                </LinearLayout>
-
-                <LinearLayout
-                    android:id="@+id/btnTabGreenhouse"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_tab"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:gravity="center"
-                    android:orientation="horizontal">
-
-                    <ImageView
-                        android:layout_width="18dp"
-                        android:layout_height="18dp"
-                        android:layout_marginEnd="6dp"
-                        android:importantForAccessibility="no"
-                        android:src="@drawable/ic_flower"
-                        app:tint="@color/tab_text" />
-
-                    <TextView
-                        style="@style/TextAppearance.HabitPot.Subtitle"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/tab_greenhouse"
-                        android:textColor="@color/tab_text" />
-                </LinearLayout>
-            </LinearLayout>
-        </LinearLayout>
+        <include layout="@layout/view_today_tabs" />
     </LinearLayout>
 
     <FrameLayout
@@ -139,29 +30,5 @@
         android:layout_height="0dp"
         android:layout_weight="1" />
 
-    <!-- 하단 버튼 영역: 내비게이션 바 높이만큼 코드에서 아래 여백을 더한다 -->
-    <FrameLayout
-        android:id="@+id/bottomBar"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:paddingLeft="16dp"
-        android:paddingTop="8dp"
-        android:paddingRight="16dp"
-        android:paddingBottom="12dp">
-
-        <LinearLayout
-            android:id="@+id/btnAdd"
-            style="@style/IconButton">
-
-            <ImageView
-                style="@style/IconButton.Icon"
-                android:src="@drawable/ic_plus"
-                app:tint="@color/white" />
-
-            <TextView
-                style="@style/IconButton.Text"
-                android:text="@string/btn_add"
-                android:textColor="@color/white" />
-        </LinearLayout>
-    </FrameLayout>
+    <include layout="@layout/view_add_button" />
 </LinearLayout>

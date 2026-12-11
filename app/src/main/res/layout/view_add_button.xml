@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 하단 버튼 영역: 내비게이션 바 높이만큼 코드에서 아래 여백을 더한다 -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/bottomBar"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingLeft="16dp"
+    android:paddingTop="8dp"
+    android:paddingRight="16dp"
+    android:paddingBottom="12dp">
+
+    <LinearLayout
+        android:id="@+id/btnAdd"
+        style="@style/IconButton">
+
+        <ImageView
+            style="@style/IconButton.Icon"
+            android:src="@drawable/ic_plus"
+            app:tint="@color/white" />
+
+        <TextView
+            style="@style/IconButton.Text"
+            android:text="@string/btn_add"
+            android:textColor="@color/white" />
+    </LinearLayout>
+</FrameLayout>

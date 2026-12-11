@@ -16,21 +16,40 @@
 
         <activity
             android:name=".MainActivity"
-            android:exported="true">
+            android:exported="true"
+            android:resizeableActivity="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
 
+        <!-- 인텐트 필터: 다른 앱에서 글을 공유하면 "새 화분 심기"가 후보로 뜬다 -->
         <activity
             android:name=".AddHabitActivity"
+            android:exported="true"
             android:label="@string/title_add"
             android:parentActivityName=".MainActivity"
-            android:windowSoftInputMode="adjustResize" />
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter android:label="@string/share_to_plant">
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
 
         <activity
             android:name=".DetailActivity"
+            android:parentActivityName=".MainActivity" />
+
+        <activity
+            android:name=".DecorateActivity"
+            android:label="@string/title_decorate"
+            android:parentActivityName=".MainActivity" />
+
+        <activity
+            android:name=".GrowthLogActivity"
+            android:label="@string/title_growth_log"
             android:parentActivityName=".MainActivity" />
 
         <activity

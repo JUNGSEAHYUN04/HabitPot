@@ -222,4 +222,13 @@
         <item name="android:layout_marginTop">2dp</item>
         <item name="android:gravity">center</item>
     </style>
+
+    <!-- 성장 기록 합계 숫자 (Headline 단계) -->
+    <style name="LogSum" parent="TextAppearance.HabitPot.Headline">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">@color/leaf</item>
+        <item name="android:fontFeatureSettings">tnum</item>
+    </style>
 </resources>

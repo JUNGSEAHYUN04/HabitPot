@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 동그란 아이콘 버튼: 연한 잎색 원 (레퍼런스의 원형 아이콘 버튼). 선택되면 잎색 테두리 -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="@color/leaf_light">
+    <item>
+        <selector>
+            <item android:state_selected="true">
+                <shape android:shape="oval">
+                    <solid android:color="@color/leaf_light" />
+                    <stroke android:width="2dp" android:color="@color/leaf" />
+                </shape>
+            </item>
+            <item>
+                <shape android:shape="oval">
+                    <solid android:color="@color/circle_soft" />
+                </shape>
+            </item>
+        </selector>
+    </item>
+</ripple>

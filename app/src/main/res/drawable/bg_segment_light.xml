@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 밝은 배경 위의 세그먼트 탭 틀 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/segment" />
+    <corners android:radius="16dp" />
+</shape>

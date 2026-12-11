@@ -157,6 +157,17 @@
                 </LinearLayout>
             </LinearLayout>
 
+            <TextView
+                style="@style/SectionLabel"
+                android:text="@string/label_target" />
+
+            <!-- 누르면 DatePickerDialog (5장) -->
+            <Button
+                android:id="@+id/btnTarget"
+                style="@style/SettingRow"
+                android:drawableStart="@drawable/ic_calendar"
+                android:text="@string/target_none" />
+
             <Button
                 android:id="@+id/btnPlant"
                 style="@style/BigButton"

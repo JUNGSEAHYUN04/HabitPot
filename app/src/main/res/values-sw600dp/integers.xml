@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 태블릿: 한 줄에 더 많이 -->
+    <integer name="pot_columns">3</integer>
+    <integer name="decor_columns">6</integer>
+</resources>

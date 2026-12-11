@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 성장 기록: 경험치를 받은 내역을 DB 커서로 바로 보여준다 (SimpleCursorAdapter) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <include layout="@layout/view_toolbar" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="16dp"
+        android:layout_marginRight="16dp"
+        android:background="@drawable/bg_card_soft"
+        android:orientation="vertical"
+        android:padding="18dp">
+
+        <TextView
+            style="@style/TextAppearance.HabitPot.Caption"
+            android:id="@+id/tvLevelLine"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+
+        <TextView
+            style="@style/TextAppearance.HabitPot.Display"
+            android:id="@+id/tvTotal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textColor="@color/leaf" />
+
+        <!-- 종류별 합계: 3장 테이블 레이아웃 -->
+        <TableLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:stretchColumns="0,1,2,3">
+
+            <TableRow>
+                <TextView style="@style/StatLabel" android:text="물 주기" />
+                <TextView style="@style/StatLabel" android:text="메모" />
+                <TextView style="@style/StatLabel" android:text="연속 보너스" />
+                <TextView style="@style/StatLabel" android:text="꽃 피우기" />
+            </TableRow>
+
+            <TableRow android:layout_marginTop="4dp">
+                <TextView style="@style/LogSum" android:id="@+id/tvSumWater" />
+                <TextView style="@style/LogSum" android:id="@+id/tvSumMemo" />
+                <TextView style="@style/LogSum" android:id="@+id/tvSumStreak" />
+                <TextView style="@style/LogSum" android:id="@+id/tvSumBloom" />
+            </TableRow>
+        </TableLayout>
+    </LinearLayout>
+
+    <Spinner
+        android:id="@+id/spFilter"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginLeft="16dp"
+        android:layout_marginTop="14dp"
+        android:layout_marginRight="16dp"
+        android:background="@drawable/bg_spinner"
+        android:entries="@array/xp_filters"
+        android:paddingStart="8dp"
+        android:paddingEnd="40dp"
+        android:popupBackground="@drawable/bg_card" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <ListView
+            android:id="@+id/listXp"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:divider="@null"
+            android:dividerHeight="8dp"
+            android:paddingLeft="16dp"
+            android:paddingTop="12dp"
+            android:paddingRight="16dp"
+            android:paddingBottom="16dp" />
+
+        <TextView
+            style="@style/TextAppearance.HabitPot.Body"
+            android:id="@+id/emptyLog"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:padding="32dp"
+            android:text="@string/log_empty"
+            android:textColor="@color/text_sub" />
+    </FrameLayout>
+</LinearLayout>

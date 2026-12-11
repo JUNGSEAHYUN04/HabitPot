@@ -13,6 +13,7 @@ public class Habit {
     public int goalDays;       // 꽃이 피기까지 필요한 물 주기 횟수
     public long createdAt;
     public long bloomedAt;     // 0 이면 아직 자라는 중
+    public String targetDate;  // 꽃 피울 목표일 yyyy-MM-dd (없으면 null) — DatePickerDialog 로 정함
 
     // ── checkins 테이블에서 계산되는 값 ──
     public int total;          // 지금까지 물 준 횟수
@@ -64,5 +65,19 @@ public class Habit {
 
     public int remainingDays() {
         return Math.max(0, goalDays - total);
+    }
+
+    /** 목표일까지 남은 날 수 (목표일이 없으면 Long.MIN_VALUE) */
+    public long daysToTarget() {
+        if (targetDate == null) return Long.MIN_VALUE;
+        return DayUtil.daysBetween(LocalDate.now(), LocalDate.parse(targetDate));
+    }
+
+    /** "D-12", "D-DAY", "D+3" */
+    public String dDayText() {
+        long d = daysToTarget();
+        if (d == Long.MIN_VALUE) return null;
+        if (d == 0) return "D-DAY";
+        return d > 0 ? "D-" + d : "D+" + (-d);
     }
 }

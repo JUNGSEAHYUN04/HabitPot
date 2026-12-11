@@ -10,7 +10,7 @@
         android:clipToPadding="false"
         android:horizontalSpacing="12dp"
         android:listSelector="@android:color/transparent"
-        android:numColumns="2"
+        android:numColumns="@integer/pot_columns"
         android:paddingLeft="16dp"
         android:paddingTop="16dp"
         android:paddingRight="16dp"

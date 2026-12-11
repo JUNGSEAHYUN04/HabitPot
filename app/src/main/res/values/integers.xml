@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 화면 크기에 따라 달라지는 값 (values-land, values-sw600dp 에서 덮어씀) -->
+    <integer name="pot_columns">2</integer>
+    <integer name="decor_columns">4</integer>
+</resources>

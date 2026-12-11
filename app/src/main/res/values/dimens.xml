@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 메인 화면 베란다 장면 높이 (태블릿은 values-sw600dp 에서 더 크게) -->
+    <dimen name="veranda_height">132dp</dimen>
+</resources>

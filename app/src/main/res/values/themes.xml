@@ -30,6 +30,11 @@
         <item name="buttonStyle">@style/Widget.HabitPot.Button</item>
         <item name="android:buttonStyle">@style/Widget.HabitPot.Button</item>
         <item name="alertDialogTheme">@style/ThemeOverlay.HabitPot.Dialog</item>
+
+        <!-- 컨텍스트 액션 모드(베란다에서 화분 여러 개 선택) 바: 화면 위에 겹쳐서, 밝은 카드색으로 -->
+        <item name="windowActionModeOverlay">true</item>
+        <item name="actionModeBackground">@color/leaf_light</item>
+        <item name="actionModeCloseDrawable">@drawable/ic_arrow_back</item>
     </style>
 
     <style name="Theme.HabitPot" parent="Base.Theme.HabitPot" />

@@ -52,6 +52,23 @@
         android:gravity="center"
         android:textColor="@color/text_sub" />
 
+    <!-- 꽃 피울 목표일 D-day (누르면 DatePickerDialog) -->
+    <TextView
+        style="@style/TextAppearance.HabitPot.Caption.Strong"
+        android:id="@+id/tvDday"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/bg_pill"
+        android:drawablePadding="5dp"
+        android:gravity="center_vertical"
+        android:paddingLeft="12dp"
+        android:paddingTop="6dp"
+        android:paddingRight="12dp"
+        android:paddingBottom="6dp"
+        android:textColor="@color/text_sub" />
+
     <TextView
         style="@style/TextAppearance.HabitPot.BodyStrong"
         android:id="@+id/tvHealth"

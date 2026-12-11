@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 상세 화면 팝업 메뉴 -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/pop_rename" android:title="이름 바꾸기" />
+    <item android:id="@+id/pop_target" android:title="꽃 피울 목표일 정하기" />
+    <item android:id="@+id/pop_cancel_today" android:title="오늘 물 준 기록 취소" />
+    <item android:id="@+id/pop_delete" android:title="화분 치우기" />
+</menu>

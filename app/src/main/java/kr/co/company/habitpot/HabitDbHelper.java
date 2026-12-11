@@ -16,10 +16,20 @@ import java.util.Set;
  * SQLite 데이터베이스 (12장).
  * habits   : 습관(화분) 정보
  * checkins : 날짜별 물 주기 기록 (habit_id + day 가 중복되지 않도록 UNIQUE)
+ * xp_log   : 경험치 기록 (v2). 화분을 치워도 쌓은 경험치는 남도록 habits 와 외래키로 묶지 않는다.
+ *
+ * v1 → v2 (onUpgrade): habits 에 target_date(꽃 피울 목표일) 열 추가, xp_log 테이블 추가 후
+ * 기존 물 주기·개화 기록으로 경험치를 채워 넣는다. 기존 데이터는 지우지 않는다.
  */
 public class HabitDbHelper extends SQLiteOpenHelper {
     private static final String DATABASE_NAME = "habitpot.db";
-    private static final int DATABASE_VERSION = 1;
+    private static final int DATABASE_VERSION = 2;
+
+    // 경험치 종류 (xp_log.kind)
+    public static final String XP_WATER = "water";
+    public static final String XP_MEMO = "memo";
+    public static final String XP_STREAK = "streak";
+    public static final String XP_BLOOM = "bloom";
 
     private static HabitDbHelper instance;
 
@@ -46,7 +56,8 @@ public class HabitDbHelper extends SQLiteOpenHelper {
                 + "plant_type INTEGER DEFAULT 0, "
                 + "goal_days INTEGER NOT NULL, "
                 + "created_at INTEGER NOT NULL, "
-                + "bloomed_at INTEGER DEFAULT 0);");
+                + "bloomed_at INTEGER DEFAULT 0, "
+                + "target_date TEXT);");
         db.execSQL("CREATE TABLE checkins ("
                 + "_id INTEGER PRIMARY KEY AUTOINCREMENT, "
                 + "habit_id INTEGER NOT NULL REFERENCES habits(_id) ON DELETE CASCADE, "
@@ -54,13 +65,35 @@ public class HabitDbHelper extends SQLiteOpenHelper {
                 + "rating REAL DEFAULT 0, "
                 + "memo TEXT, "
                 + "UNIQUE(habit_id, day));");
+        createXpLog(db);
+    }
+
+    private static void createXpLog(SQLiteDatabase db) {
+        db.execSQL("CREATE TABLE xp_log ("
+                + "_id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + "habit_id INTEGER, "
+                + "habit_name TEXT, "
+                + "day TEXT NOT NULL, "
+                + "kind TEXT NOT NULL, "
+                + "amount INTEGER NOT NULL, "
+                + "created_at INTEGER NOT NULL);");
     }
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-        db.execSQL("DROP TABLE IF EXISTS checkins");
-        db.execSQL("DROP TABLE IF EXISTS habits");
-        onCreate(db);
+        if (oldVersion < 2) {
+            db.execSQL("ALTER TABLE habits ADD COLUMN target_date TEXT");
+            createXpLog(db);
+            long now = System.currentTimeMillis();
+            // 지금까지의 물 주기 → 경험치
+            db.execSQL("INSERT INTO xp_log (habit_id, habit_name, day, kind, amount, created_at) "
+                    + "SELECT c.habit_id, h.name, c.day, '" + XP_WATER + "', " + Level.XP_WATER + ", " + now
+                    + " FROM checkins c JOIN habits h ON h._id = c.habit_id");
+            // 이미 핀 꽃 → 경험치
+            db.execSQL("INSERT INTO xp_log (habit_id, habit_name, day, kind, amount, created_at) "
+                    + "SELECT _id, name, date(bloomed_at / 1000, 'unixepoch', 'localtime'), '" + XP_BLOOM + "', "
+                    + Level.XP_BLOOM + ", bloomed_at FROM habits WHERE bloomed_at > 0");
+        }
     }
 
     // ───────────── habits ─────────────
@@ -71,6 +104,7 @@ public class HabitDbHelper extends SQLiteOpenHelper {
         v.put("plant_type", h.plantType);
         v.put("goal_days", h.goalDays);
         v.put("created_at", h.createdAt);
+        v.put("target_date", h.targetDate);
         h.id = getWritableDatabase().insert("habits", null, v);
         return h.id;
     }
@@ -96,6 +130,13 @@ public class HabitDbHelper extends SQLiteOpenHelper {
         getWritableDatabase().update("habits", v, "_id = ?", new String[]{String.valueOf(id)});
     }
 
+    /** 꽃 피울 목표일 (yyyy-MM-dd). null 이면 지움 */
+    public void setTargetDate(long id, String day) {
+        ContentValues v = new ContentValues();
+        if (day == null) v.putNull("target_date"); else v.put("target_date", day);
+        getWritableDatabase().update("habits", v, "_id = ?", new String[]{String.valueOf(id)});
+    }
+
     public void setBloomed(long id, long time) {
         ContentValues v = new ContentValues();
         v.put("bloomed_at", time);
@@ -109,6 +150,7 @@ public class HabitDbHelper extends SQLiteOpenHelper {
     public void deleteAll() {
         getWritableDatabase().execSQL("DELETE FROM checkins");
         getWritableDatabase().execSQL("DELETE FROM habits");
+        getWritableDatabase().execSQL("DELETE FROM xp_log");
     }
 
     // ───────────── checkins ─────────────
@@ -122,9 +164,50 @@ public class HabitDbHelper extends SQLiteOpenHelper {
         return getWritableDatabase().insertWithOnConflict("checkins", null, v, SQLiteDatabase.CONFLICT_IGNORE);
     }
 
+    /** 오늘 물 준 기록 취소: 오늘 그 화분으로 받은 경험치도 함께 되돌린다 */
     public void cancelToday(long habitId) {
-        getWritableDatabase().delete("checkins", "habit_id = ? AND day = ?",
-                new String[]{String.valueOf(habitId), DayUtil.today()});
+        String[] args = {String.valueOf(habitId), DayUtil.today()};
+        getWritableDatabase().delete("checkins", "habit_id = ? AND day = ?", args);
+        getWritableDatabase().delete("xp_log", "habit_id = ? AND day = ? AND kind != '" + XP_BLOOM + "'", args);
+    }
+
+    // ───────────── xp_log (경험치) ─────────────
+    public void addXp(long habitId, String habitName, String kind, int amount) {
+        ContentValues v = new ContentValues();
+        v.put("habit_id", habitId);
+        v.put("habit_name", habitName);
+        v.put("day", DayUtil.today());
+        v.put("kind", kind);
+        v.put("amount", amount);
+        v.put("created_at", System.currentTimeMillis());
+        getWritableDatabase().insert("xp_log", null, v);
+    }
+
+    public int totalXp() {
+        Cursor c = getReadableDatabase().rawQuery("SELECT IFNULL(SUM(amount), 0) FROM xp_log", null);
+        int n = c.moveToFirst() ? c.getInt(0) : 0;
+        c.close();
+        return n;
+    }
+
+    /**
+     * 성장 기록 화면의 SimpleCursorAdapter 용 커서 (_id 열이 꼭 있어야 한다).
+     * kind 가 null 이면 전체.
+     */
+    public Cursor xpCursor(String kind) {
+        String sql = "SELECT _id, habit_name, day, kind, amount FROM xp_log"
+                + (kind == null ? "" : " WHERE kind = ?")
+                + " ORDER BY day DESC, _id DESC";
+        return getReadableDatabase().rawQuery(sql, kind == null ? null : new String[]{kind});
+    }
+
+    /** 종류별 경험치 합계 */
+    public int xpSum(String kind) {
+        Cursor c = getReadableDatabase().rawQuery(
+                "SELECT IFNULL(SUM(amount), 0) FROM xp_log WHERE kind = ?", new String[]{kind});
+        int n = c.moveToFirst() ? c.getInt(0) : 0;
+        c.close();
+        return n;
     }
 
     public List<CheckIn> getCheckIns(long habitId) {
@@ -169,6 +252,7 @@ public class HabitDbHelper extends SQLiteOpenHelper {
             h.goalDays = c.getInt(c.getColumnIndexOrThrow("goal_days"));
             h.createdAt = c.getLong(c.getColumnIndexOrThrow("created_at"));
             h.bloomedAt = c.getLong(c.getColumnIndexOrThrow("bloomed_at"));
+            h.targetDate = c.getString(c.getColumnIndexOrThrow("target_date"));
             list.add(h);
         }
         c.close();
