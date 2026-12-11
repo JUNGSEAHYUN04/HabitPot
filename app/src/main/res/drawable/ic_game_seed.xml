@@ -2,9 +2,9 @@
 <!-- 아이템 슬롯 그림: 새싹 화분 (새 화분 심기) -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="36dp" android:height="36dp" android:viewportWidth="48" android:viewportHeight="48">
-    <path android:fillColor="#00000000" android:strokeColor="#7B5640" android:strokeWidth="2.2" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M24,25V13" />
-    <path android:fillColor="#7BC069" android:strokeColor="#7B5640" android:strokeWidth="2.2" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M24,16C20,8 11,9 11,14C12,19 20,19 24,16Z" />
-    <path android:fillColor="#8BD06F" android:strokeColor="#7B5640" android:strokeWidth="2.2" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M24,13C28,5 37,6 37,11C36,16 28,16 24,13Z" />
-    <path android:fillColor="#D9824F" android:strokeColor="#7B5640" android:strokeWidth="2.2" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M13,29h22l-3,14h-16z" />
-    <path android:fillColor="#C96F4A" android:strokeColor="#7B5640" android:strokeWidth="2.2" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M10,24h28v6h-28z" />
+    <path android:fillColor="#00000000" android:strokeColor="#8A6F60" android:strokeWidth="2.2" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M24,25V13" />
+    <path android:fillColor="#7BC069" android:strokeColor="#8A6F60" android:strokeWidth="2.2" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M24,16C20,8 11,9 11,14C12,19 20,19 24,16Z" />
+    <path android:fillColor="#8BD06F" android:strokeColor="#8A6F60" android:strokeWidth="2.2" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M24,13C28,5 37,6 37,11C36,16 28,16 24,13Z" />
+    <path android:fillColor="#D9824F" android:strokeColor="#8A6F60" android:strokeWidth="2.2" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M13,29h22l-3,14h-16z" />
+    <path android:fillColor="#C96F4A" android:strokeColor="#8A6F60" android:strokeWidth="2.2" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M10,24h28v6h-28z" />
 </vector>

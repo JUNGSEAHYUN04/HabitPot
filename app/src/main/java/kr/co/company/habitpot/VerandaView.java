@@ -34,7 +34,8 @@ import java.util.List;
 public class VerandaView extends ViewGroup {
     private static final float WALL_L = 16f, WALL_R = 80f;     // 안쪽 벽 좌우
     private static final float PERSPECTIVE = 0.55f;             // 바닥 옆선 기울기
-    private static final float FLOOR_DEPTH = 26f;               // 보이는 바닥 깊이
+    private static final float SHELF_FWD = 8f, SHELF_L = 16f, SHELF_R = 84f;   // 선반장: 바닥 안쪽에서 8 앞, 옆선 안
+    private static final float FLOOR_DEPTH = 30f;               // 보이는 바닥 깊이
     private static final float FLOOR_POT = 36f, PEG_POT = 14f;
     private static final float[] SHELF_X = {50f, 27f, 73f};     // 가운데부터 채운다
 
@@ -56,7 +57,7 @@ public class VerandaView extends ViewGroup {
     private int insetTop, insetBottom;                          // 겹쳐 가려지는 높이(px)
 
     // 장면 치수 (가상 단위)
-    private float u = 1, ox, sceneH, visTop, visBottom, floorBack, backTop, topBoard;
+    private float u = 1, ox, sceneH, visTop, visBottom, floorBack, backTop, topBoard, shelfBase;
     private float pegTop, pegBottom, tierGap, shelfPot;
     private int tiers;
     private boolean hasPeg;
@@ -167,7 +168,9 @@ public class VerandaView extends ViewGroup {
         backTop = Math.max(3f, Math.min(visTop * 0.3f, floorBack - 60f));
 
         // 화분은 선반장에만, 2단 × 3칸으로 크게 놓는다 (바닥·타공판에는 놓지 않는다)
-        float avail = floorBack - visTop;
+        // 선반장은 바닥 위로 조금 나와 서서, 옆선(난간) 밖으로 삐져나가지 않는다
+        shelfBase = floorBack + SHELF_FWD;
+        float avail = shelfBase - visTop;
         tiers = 2;
         tierGap = Math.min(42f, (avail - 14f) / 2f);
         if (tierGap < 17f) {
@@ -176,7 +179,7 @@ public class VerandaView extends ViewGroup {
         }
         tierGap = Math.max(14f, tierGap);
         shelfPot = Math.min(37f, tierGap - 4f);
-        topBoard = floorBack - 3f - (tiers - 1) * tierGap;
+        topBoard = shelfBase - 3f - (tiers - 1) * tierGap;
         pegTop = backTop + 5f;
         pegBottom = Math.min(topBoard - shelfPot - 4f, pegTop + 60f);
         hasPeg = pegBottom - pegTop >= 18f;
@@ -184,7 +187,7 @@ public class VerandaView extends ViewGroup {
         slots.clear();
         slotOnFloor.clear();
         for (int k = 0; k < tiers; k++) {
-            float board = floorBack - 3f - k * tierGap;
+            float board = shelfBase - 3f - k * tierGap;
             for (float cx : SHELF_X) addSlot(cx, board, shelfPot, false);
         }
     }
@@ -222,6 +225,11 @@ public class VerandaView extends ViewGroup {
         super.dispatchDraw(canvas);
         for (Decor d : visibleDecor()) if (Decor.SLOT_PET.equals(d.slot)) drawDecor(canvas, d);
         drawThirstyBubbles(canvas);
+    }
+
+    private boolean hasDecor(String id) {
+        for (Decor d : visibleDecor()) if (d.id.equals(id)) return true;
+        return false;
     }
 
     private List<Decor> visibleDecor() {
@@ -262,10 +270,6 @@ public class VerandaView extends ViewGroup {
         paint.setColor(0xFFE8F1F7);
         c.drawRect(X(94), Y(floorBack - 14), w, h, paint);
 
-        // 몽실몽실 구름
-        drawCloud(c, 90f, floorBack - 58f, 0.85f);
-        drawCloud(c, 89f, floorBack - 40f, 1f);
-        drawCloud(c, 97f, floorBack - 28f, 0.75f);
 
         // 오른쪽 천장 슬래브
         paint.setColor(0xFFEBD9BE);
@@ -358,7 +362,7 @@ public class VerandaView extends ViewGroup {
         // 옆벽 하트 액자는 뺐다
         drawFloorFlowers(c);
         drawBunting(c);
-        drawHangingIvy(c);
+        if (!hasDecor("birdhouse")) drawHangingIvy(c);   // 매다는 화분은 화면에 하나만
         drawSparkles(c);
     }
 
@@ -485,7 +489,6 @@ public class VerandaView extends ViewGroup {
         Toon.shape(c, paint, path, 0xFFE2AE8C, lw() * 0.8f);
         rect.set(X(cx - 5f), Y(potY - 0.6f), X(cx + 5f), Y(potY + 1.6f));
         Toon.roundRect(c, paint, rect, 1f * u, 0xFFE2AE8C, lw() * 0.8f);
-        Toon.dashLine(c, paint, X(cx - 3.4f), Y(potY + 0.5f), X(cx + 1f), Y(potY + 0.5f), 0.25f * u);
     }
 
     private void drawQuad(Canvas c, float x1, float y1, float x2, float y2, float x3, float y3, float x4, float y4) {
@@ -550,15 +553,15 @@ public class VerandaView extends ViewGroup {
 
     /** 나무 선반장 (단 수는 화면 높이에 따라 1~3) */
     private void drawShelfUnit(Canvas c) {
-        float l = 14f, r = 86f;
-        rect.set(X(l - 1), Y(floorBack - 0.6f), X(r + 2), Y(floorBack + 2.4f));
+        float l = SHELF_L, r = SHELF_R;
+        rect.set(X(l - 1), Y(shelfBase - 0.6f), X(r + 2), Y(shelfBase + 2.4f));
         Toon.shadow(c, paint, rect);
         float pr = 0.9f * u;
         for (float px : new float[]{l + 0.5f, r - 2.4f}) {
-            rect.set(X(px), Y(topBoard - 1f), X(px + 1.9f), Y(floorBack + 0.8f));
+            rect.set(X(px), Y(topBoard - 1f), X(px + 1.9f), Y(shelfBase + 0.8f));
             Toon.roundRect(c, paint, rect, pr, Toon.WOOD_SHADE, lw());
         }
-        for (int k = 0; k < tiers; k++) drawBoard(c, l, r, floorBack - 3f - k * tierGap, 3f);
+        for (int k = 0; k < tiers; k++) drawBoard(c, l, r, shelfBase - 3f - k * tierGap, 3f);
         // 맨 윗단과 왼쪽 기둥을 타고 내려오는 아이비 덩굴 (꽃이 군데군데)
         int[] fl = {Toon.PINK, Toon.BUTTER};
         Toon.vine(c, paint, path, X(l + 1f), Y(topBoard + 0.4f), X(l + 18f), Y(topBoard + 1.2f), 3.2f * u, 3.8f * u, 5, lw() * 0.8f, fl);
@@ -612,7 +615,7 @@ public class VerandaView extends ViewGroup {
                 k = 64f / d.w;
                 sy = 9f / (d.h * k);                 // 위에서 본 타원 러그를 바닥 투시에 맞게 납작하게
                 x = 18f;
-                y = floorBack + 9f;
+                y = shelfBase + 4f;
                 break;
             case Decor.SLOT_LEFT:                   // 왼쪽 바닥
                 k = 0.42f;

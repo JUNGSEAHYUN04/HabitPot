@@ -56,7 +56,7 @@ public final class Decor {
             new Decor("birdhouse", "아이비 걸이 화분", SLOT_WALL, 8, "늘어진 아이비 덩굴", 86, 2, 30, 40),
             new Decor("rug_flower", "꽃 러그", SLOT_RUG, 9, "꽃을 피운 정원사의 러그", 46, 70, 100, 44),
             new Decor("star_lamp", "나무 벽등", SLOT_HANG, 10, "밤에도 따뜻한 불빛", 166, 0, 24, 42),
-            new Decor("puppy", "비글 강아지", SLOT_PET, 10, "베란다를 지키는 친구", 146, 72, 26, 24));
+            new Decor("cushion", "하트 방석", SLOT_PET, 10, "폭신한 분홍 방석", 146, 72, 26, 24));
 
     public static Decor byId(String id) {
         for (Decor d : ALL) if (d.id.equals(id)) return d;
@@ -142,7 +142,7 @@ public final class Decor {
             case "can": drawCan(c, p, path, r); break;
             case "window": drawWindow(c, p, path, r); break;
             case "birdhouse": drawIvyBasket(c, p, path, r); break;
-            case "puppy": drawPuppy(c, p, path, r); break;
+            case "cushion": drawCushion(c, p, path, r); break;
             default: break;
         }
         Toon.fill(p, 0);
@@ -300,7 +300,6 @@ public final class Decor {
         path.cubicTo(20, 13, 24, 18, 23, 29);
         path.close();
         shapeBand(c, p, path, GLASS, 25, 0xFFC5DDE3);
-        Toon.dashArc(c, p, new RectF(8, 16, 20, 30), 200, 70, DW);
         p.setPathEffect(null);
         // 초록 리본
         r.set(7.5f, 11, 13.5f, 16); Toon.oval(c, p, r, SAGE, LW * 0.7f);
@@ -323,7 +322,6 @@ public final class Decor {
         box(c, p, r, 5.5f, 14, 18.5f, 33, 2.5f, BUTTER);
         Toon.line(p, LW * 0.8f);
         c.drawLine(12, 14.5f, 12, 32.5f, p);
-        stitch(c, p, 8, 17, 8, 29);
         // 지붕
         path.reset();
         path.moveTo(3, 15.5f);
@@ -362,7 +360,6 @@ public final class Decor {
         r.set(7, 11, 28, 27);
         path.addRoundRect(r, 5, 5, Path.Direction.CW);
         shapeBand(c, p, path, can, 22.5f, canD);
-        stitch(c, p, 10.5f, 14.5f, 10.5f, 20);
         r.set(13, 9.5f, 22, 12.5f);
         Toon.oval(c, p, r, canD, LW * 0.8f);
         // 하트 스티커
@@ -409,7 +406,6 @@ public final class Decor {
             c.restoreToCount(save);
             Toon.line(p, LW * 0.8f);
             c.drawPath(path, p);
-            stitch(c, p, l + 2.2f, 13, l + 2.2f, 22);
         }
         box(c, p, r, 0, 31, 36, 35.5f, 2, WOOD);
     }
@@ -446,42 +442,27 @@ public final class Decor {
     }
 
     // ── 동물 (얼굴은 동물에만) ──
-    private void drawPuppy(Canvas c, Paint p, Path path, RectF r) {
-        int white = 0xFFFFF8EC, tan = 0xFFD9A77C;
-        floorShadow(c, p, r, 5, 22, 23);
-        // 몸
+    /** 하트 방석: 납작한 분홍 쿠션 위에 버터색 하트 */
+    private void drawCushion(Canvas c, Paint p, Path path, RectF r) {
+        floorShadow(c, p, r, 2, 23, 24);
         path.reset();
-        r.set(6, 12, 21, 23);
+        r.set(1.5f, 9, 24.5f, 22.5f);
         path.addRoundRect(r, 6, 6, Path.Direction.CW);
-        shape(c, p, path, white);
-        box(c, p, r, 8, 19.5f, 12, 23, 1.8f, white);
-        box(c, p, r, 15, 19.5f, 19, 23, 1.8f, white);
-        // 머리: 흰 바탕 + 갈색 이마
+        shapeBand(c, p, path, PINK, 18, 0xFFF2B8C1);
+        r.set(2.5f, 6.5f, 23.5f, 16.5f);
+        Toon.oval(c, p, r, 0xFFFBDDE1, LW);
+        // 가운데 하트
         path.reset();
-        r.set(4.5f, 1.5f, 21.5f, 16);
-        path.addRoundRect(r, 7, 7, Path.Direction.CW);
-        Toon.fill(p, white);
-        c.drawPath(path, p);
-        int save = c.save();
-        c.clipPath(path);
-        Toon.fill(p, tan);
-        r.set(2, -2, 24, 9);
-        c.drawOval(r, p);
-        c.restoreToCount(save);
-        Toon.line(p, LW);
-        c.drawPath(path, p);
-        // 늘어진 귀
-        for (int side = 0; side < 2; side++) {
-            float l = side == 0 ? 0.5f : 19.5f;
-            r.set(l, 3.5f, l + 6, 14);
-            Toon.oval(c, p, r, 0xFFB98A66, LW);
-        }
-        // 얼굴
-        Toon.fill(p, Toon.LINE);
-        c.drawCircle(10, 10, 0.9f, p);
-        c.drawCircle(16, 10, 0.9f, p);
-        r.set(12.1f, 11.2f, 13.9f, 12.6f);
-        c.drawOval(r, p);
-        Toon.blush(c, p, 8.4f, 17.6f, 12.4f, 1.3f, 0.8f, r);
+        path.moveTo(13, 15);
+        path.cubicTo(8.5f, 12.5f, 9, 8.6f, 11.4f, 9);
+        path.cubicTo(12.3f, 9.1f, 12.8f, 9.8f, 13, 10.4f);
+        path.cubicTo(13.2f, 9.8f, 13.7f, 9.1f, 14.6f, 9);
+        path.cubicTo(17, 8.6f, 17.5f, 12.5f, 13, 15);
+        path.close();
+        shape(c, p, path, BUTTER);
+        // 네 귀퉁이 술
+        Toon.fill(p, 0xFFF2B8C1);
+        c.drawCircle(3, 21.5f, 1.1f, p);
+        c.drawCircle(23, 21.5f, 1.1f, p);
     }
 }

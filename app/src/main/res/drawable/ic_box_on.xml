@@ -2,7 +2,7 @@
 <!-- 할 일 체크칸 (완료): 잎 초록 칸 + 흰 체크 + 갈색 외곽선 -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="22dp" android:height="22dp" android:viewportWidth="24" android:viewportHeight="24">
-    <path android:fillColor="#3F8A55" android:strokeColor="#7B5640" android:strokeWidth="1.8"
+    <path android:fillColor="#A8CD84" android:strokeColor="#8A6F60" android:strokeWidth="1.8"
         android:pathData="M8.5,2.5h7a6,6 0,0 1,6 6v7a6,6 0,0 1,-6 6h-7a6,6 0,0 1,-6 -6v-7a6,6 0,0 1,6 -6z" />
     <path android:strokeColor="#FFFFFF" android:strokeWidth="2.6" android:strokeLineCap="round" android:strokeLineJoin="round"
         android:pathData="M7.5,12.5l3,3l6,-7" />
