@@ -358,7 +358,10 @@ public class VerandaView extends ViewGroup {
         // 옆벽 하트 액자는 뺐다
         drawFloorFlowers(c);
         drawBunting(c);
-        drawHangingIvy(c);
+        // 매다는 화분은 화면에 하나만: '아이비 걸이 화분' 소품을 걸면 천장 덩굴 화분은 그리지 않는다
+        boolean hangingDecor = false;
+        for (Decor hd : visibleDecor()) if ("birdhouse".equals(hd.id)) hangingDecor = true;
+        if (!hangingDecor) drawHangingIvy(c);
         drawSparkles(c);
     }
 
