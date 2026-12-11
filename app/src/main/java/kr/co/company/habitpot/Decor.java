@@ -179,9 +179,9 @@ public final class Decor {
         for (int i = 0; i < 6; i++) {
             double a = Math.PI * 2 * i / 6 + 0.3;
             float fx = w / 2f + (float) Math.cos(a) * (w / 2f - 26), fy = h / 2f + (float) Math.sin(a) * (h / 2f - 12);
-            Toon.flower(c, p, fx, fy, 2.6f, petals[i], LW * 0.6f);
+            Toon.flower(c, p, fx, fy, 2f, petals[i], LW * 0.6f);
         }
-        Toon.flower(c, p, w / 2f, h / 2f, 3.6f, Toon.PEACH, LW * 0.7f);
+        Toon.flower(c, p, w / 2f, h / 2f, 2.6f, Toon.PEACH, LW * 0.7f);
     }
 
     private void tassels(Canvas c, Paint p, int color) {

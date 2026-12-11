@@ -210,9 +210,8 @@ public class VerandaView extends ViewGroup {
         drawCornerBushes(canvas);
         for (Decor d : visibleDecor()) if (isBack(d)) drawDecor(canvas, d);
         drawCabinet(canvas);
-        drawPlots(canvas);
         for (Decor d : visibleDecor()) if (Decor.SLOT_RUG.equals(d.slot)) drawDecor(canvas, d);
-        drawPlotsOverRug(canvas);
+        drawPlots(canvas);
         drawPotShadows(canvas);
         super.dispatchDraw(canvas);
         for (Decor d : visibleDecor()) if (isFront(d)) drawDecor(canvas, d);
@@ -363,7 +362,9 @@ public class VerandaView extends ViewGroup {
     private void drawRails(Canvas c) {
         float bottom = sceneH + 2f;
         for (int side = 0; side < 2; side++) {
-            float l = side == 0 ? 1.2f : 100f - RAIL + 1.3f;
+            // 가로 화면처럼 장면 양옆에 남는 공간이 있으면 난간을 뷰 가장자리로
+            float edgeL = -ox / u, edgeR = (getWidth() - ox) / u;
+            float l = side == 0 ? edgeL + 1.2f : edgeR - RAIL + 1.3f;
             rect.set(X(l), Y(wallBottom - 2f), X(l + 3f), Y(bottom));
             Toon.roundRect(c, paint, rect, 1.5f * u, Toon.WOOD, lw());
             Toon.dashLine(c, paint, X(l + 1f), Y(wallBottom), X(l + 1f), Y(bottom), 0.3f * u);
@@ -429,20 +430,20 @@ public class VerandaView extends ViewGroup {
             if (!slotOnFloor.get(i)) continue;
             RectF s = slots.get(i);
             float cx = s.centerX(), by = s.bottom;
+            if (i >= getChildCount()) {                                         // 빈 칸: 옅은 점선 자리만
+                rect.set(X(cx - 9.5f), Y(by - 6f), X(cx + 9.5f), Y(by + 2.4f));
+                Toon.fill(paint, 0x1A9C7B62);
+                c.drawRoundRect(rect, 3f * u, 3f * u, paint);
+                Toon.dash(paint, 0.32f * u);
+                paint.setColor(0x8C9C7B62);
+                c.drawRoundRect(rect, 3f * u, 3f * u, paint);
+                paint.setPathEffect(null);
+                continue;
+            }
             rect.set(X(cx - 10f), Y(by - 6.5f), X(cx + 10f), Y(by + 3.2f));
             Toon.roundRect(c, paint, rect, 3.2f * u, 0xFFC79D74, lw());        // 흙 둘레 (앞면)
             rect.set(X(cx - 10f), Y(by - 6.5f), X(cx + 10f), Y(by + 1.4f));
             Toon.roundRect(c, paint, rect, 3.2f * u, 0xFFDDB88C, lw());        // 흙 윗면
-        }
-    }
-
-    /** 러그 위에서도 화단 테두리가 보이도록 점선만 한 번 더 */
-    private void drawPlotsOverRug(Canvas c) {
-        for (int i = 0; i < slots.size(); i++) {
-            if (!slotOnFloor.get(i)) continue;
-            RectF s = slots.get(i);
-            float cx = s.centerX(), by = s.bottom;
-            Toon.dashLine(c, paint, X(cx - 7f), Y(by - 5f), X(cx + 7f), Y(by - 5f), 0.3f * u);
         }
     }
 
