@@ -343,15 +343,6 @@ public class VerandaView extends ViewGroup {
         drawQuad(c, 64, floorBack + 4, 74, floorBack + 4, 72, floorBack + 22, 58, floorBack + 22);
         c.restoreToCount(save);
 
-        // 난간 아래 턱 (바닥 오른쪽 바깥)
-        paint.setColor(0xFFEADFC8);
-        path.reset();
-        path.moveTo(X(WALL_R), Y(floorBack));
-        path.lineTo(X(rightEdge(bottom)), Y(bottom));
-        path.lineTo(w, Y(bottom));
-        path.lineTo(w, Y(floorBack + 1));
-        path.close();
-        c.drawPath(path, paint);
 
         drawRailing(c, bottom);
         // 옆벽 하트 액자는 뺐다
