@@ -453,7 +453,6 @@ public class PlantView extends View {
             shapeBand(c, petal, top + 5, shade);
             Toon.line(paint, lw() * 0.7f);
             c.drawLine(X(50), Y(top - 3), X(50), Y(top + 5), paint);
-            stitch(c, 43.5f, top - 1, 44, top + 4);
         }
     }
 
@@ -486,7 +485,6 @@ public class PlantView extends View {
         Toon.fill(paint, bloom ? 0xFFFFFFFF : faded(0xFFF7CBD2));
         float[][] dots = {{33, by - 28}, {40, by - 40}, {48, by - 34}, {55, by - 41}, {63, by - 34}, {67, by - 31}, {52, by - 45}, {44, by - 30}};
         if (stage >= 4) for (float[] d : dots) c.drawCircle(X(d[0]), Y(d[1]), (bloom ? 1.1f : 1.4f) * u, paint);
-        stitch(c, 43, by - 46, 46.5f, by - 48);
     }
 
     // ── 3 장미: 둥근 잎 덤불 + 겹꽃 ──

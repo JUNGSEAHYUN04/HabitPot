@@ -52,7 +52,7 @@ public class GaugeView extends View {
         float bottom = h - pad, full = bottom - (top + pad);
         if (progress > 0f) {
             rect.set(pad, bottom - full * progress, w - pad, bottom);
-            paint.setColor(0xFF7EC3EA);
+            paint.setColor(0xFFA9D6F2);
             float rr = (w - 2 * pad) / 2f;
             c.drawRoundRect(rect, rr, rr, paint);
             paint.setColor(0x55FFFFFF);
@@ -66,7 +66,7 @@ public class GaugeView extends View {
         }
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeWidth(2 * d);
-        paint.setColor(0xFF7B5640);
+        paint.setColor(0xFF8A6F60);
         rect.set(in, top + in, w - in, h - in);
         c.drawRoundRect(rect, r - in, r - in, paint);
 
@@ -77,11 +77,11 @@ public class GaugeView extends View {
         path.cubicTo(cx + s * 1.1f, cy, cx + s, cy + s, cx, cy + s);
         path.cubicTo(cx - s, cy + s, cx - s * 1.1f, cy, cx, cy - s * 1.25f);
         paint.setStyle(Paint.Style.FILL);
-        paint.setColor(0xFF7EC3EA);
+        paint.setColor(0xFFA9D6F2);
         c.drawPath(path, paint);
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeWidth(1.8f * d);
-        paint.setColor(0xFF7B5640);
+        paint.setColor(0xFF8A6F60);
         c.drawPath(path, paint);
     }
 }

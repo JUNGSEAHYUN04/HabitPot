@@ -54,19 +54,19 @@
                     android:maxWidth="120dp"
                     android:singleLine="true"
                     android:ellipsize="end"
-                    android:textColor="@color/paper" />
+                    android:textColor="@color/wood_dark" />
 
                 <TextView
                     style="@style/TextAppearance.HabitPot.Caption.Small"
                     android:id="@+id/tvLevelTitle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textColor="#F3DDBF" />
+                    android:textColor="#A88E7E" />
 
                 <ProgressBar
                     android:id="@+id/pbXp"
                     style="?android:attr/progressBarStyleHorizontal"
-                    android:layout_width="96dp"
+                    android:layout_width="84dp"
                     android:layout_height="7dp"
                     android:layout_marginTop="4dp"
                     android:progressDrawable="@drawable/progress_hud" />
@@ -87,14 +87,14 @@
             android:background="@drawable/bg_hud_paper"
             android:fontFeatureSettings="tnum"
             android:gravity="center"
-            android:paddingLeft="14dp"
-            android:paddingRight="14dp"
+            android:paddingLeft="10dp"
+            android:paddingRight="10dp"
             android:textColor="@color/wood_dark" />
 
         <ImageButton
             android:id="@+id/btnFriends"
-            android:layout_width="46dp"
-            android:layout_height="46dp"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
             android:layout_marginStart="6dp"
             android:background="@drawable/bg_wood_round"
             android:contentDescription="@string/menu_friends"
@@ -102,8 +102,8 @@
 
         <ImageButton
             android:id="@+id/btnMore"
-            android:layout_width="46dp"
-            android:layout_height="46dp"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
             android:layout_marginStart="4dp"
             android:background="@drawable/bg_wood_round"
             android:contentDescription="@string/more"
@@ -141,7 +141,7 @@
                 android:paddingTop="3dp"
                 android:paddingRight="10dp"
                 android:paddingBottom="3dp"
-                android:textColor="@color/paper" />
+                android:textColor="@color/wood_dark" />
 
             <LinearLayout
                 android:id="@+id/taskList"
