@@ -56,13 +56,6 @@
                     android:ellipsize="end"
                     android:textColor="@color/wood_dark" />
 
-                <TextView
-                    style="@style/TextAppearance.HabitPot.Caption.Small"
-                    android:id="@+id/tvLevelTitle"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textColor="#A88E7E" />
-
                 <ProgressBar
                     android:id="@+id/pbXp"
                     style="?android:attr/progressBarStyleHorizontal"
@@ -134,10 +127,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:background="@drawable/bg_board_tab"
-                android:drawableStart="@drawable/ic_tiny_sprout"
-                android:drawablePadding="4dp"
                 android:gravity="center_vertical"
-                android:paddingLeft="8dp"
+                android:paddingLeft="10dp"
                 android:paddingTop="3dp"
                 android:paddingRight="10dp"
                 android:paddingBottom="3dp"

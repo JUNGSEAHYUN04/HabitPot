@@ -23,11 +23,10 @@ import java.util.List;
 public final class Decor {
     public static final String SLOT_WALL = "wall";
     public static final String SLOT_HANG = "hang";
-    public static final String SLOT_RUG = "rug";
-    public static final String SLOT_LEFT = "left";
-    public static final String SLOT_RIGHT = "right";
-    public static final String SLOT_PET = "pet";
-    public static final String[] SLOTS = {SLOT_WALL, SLOT_HANG, SLOT_RUG, SLOT_LEFT, SLOT_RIGHT, SLOT_PET};
+    public static final String SLOT_SIDE = "side";      // 왼쪽 옆벽
+    public static final String SLOT_PET = "pet";        // (예전 바닥 소품 자리, 지금은 비어 있다)
+    /** 소품은 모두 벽에 건다: 안쪽 벽(창문·걸이 화분) / 벽 위(전구 줄) / 옆벽(벽등) */
+    public static final String[] SLOTS = {SLOT_WALL, SLOT_HANG, SLOT_SIDE};
 
     public final String id, name, slot, desc;
     public final int level;
@@ -48,15 +47,10 @@ public final class Decor {
 
     /** 해금 레벨 순서 */
     public static final List<Decor> ALL = Arrays.asList(
-            new Decor("rug_stripe", "클로버 러그", SLOT_RUG, 2, "네잎클로버 모양 초록 러그", 46, 70, 100, 44),
-            new Decor("lights", "전구 줄 조명", SLOT_HANG, 4, "베란다 위에 반짝이는 전구", 0, 0, 200, 22),
-            new Decor("can", "물뿌리개", SLOT_RIGHT, 5, "꾸준한 정원사의 필수품", 168, 70, 30, 28),
-            new Decor("window", "아치 창문", SLOT_WALL, 5, "꽃이 내다보이는 창", 82, 4, 36, 36),
-            new Decor("balloon", "유리 풍경", SLOT_HANG, 6, "바람이 불면 딸랑", 160, 2, 28, 46),
-            new Decor("birdhouse", "아이비 걸이 화분", SLOT_WALL, 8, "늘어진 아이비 덩굴", 86, 2, 30, 40),
-            new Decor("rug_flower", "꽃 러그", SLOT_RUG, 9, "꽃을 피운 정원사의 러그", 46, 70, 100, 44),
-            new Decor("star_lamp", "나무 벽등", SLOT_HANG, 10, "밤에도 따뜻한 불빛", 166, 0, 24, 42),
-            new Decor("cushion", "하트 방석", SLOT_PET, 10, "폭신한 분홍 방석", 146, 72, 26, 24));
+            new Decor("lights", "전구 줄 조명", SLOT_HANG, 2, "벽 위에 반짝이는 전구", 0, 0, 200, 22),
+            new Decor("window", "아치 창문", SLOT_WALL, 4, "꽃이 내다보이는 창", 82, 4, 36, 36),
+            new Decor("star_lamp", "나무 벽등", SLOT_SIDE, 6, "옆벽을 밝히는 작은 등", 166, 0, 24, 42),
+            new Decor("birdhouse", "아이비 걸이 화분", SLOT_WALL, 8, "늘어진 아이비 덩굴", 86, 2, 30, 40));
 
     public static Decor byId(String id) {
         for (Decor d : ALL) if (d.id.equals(id)) return d;
@@ -134,15 +128,10 @@ public final class Decor {
         p.setStyle(Paint.Style.FILL);
         p.setStrokeCap(Paint.Cap.ROUND);
         switch (id) {
-            case "rug_stripe": drawCloverRug(c, p, path, r); break;
-            case "rug_flower": drawFlowerRug(c, p, path, r); break;
             case "lights": drawLights(c, p, path, r); break;
-            case "balloon": drawChime(c, p, path, r); break;
             case "star_lamp": drawWallLamp(c, p, path, r); break;
-            case "can": drawCan(c, p, path, r); break;
             case "window": drawWindow(c, p, path, r); break;
             case "birdhouse": drawIvyBasket(c, p, path, r); break;
-            case "cushion": drawCushion(c, p, path, r); break;
             default: break;
         }
         Toon.fill(p, 0);
@@ -214,51 +203,6 @@ public final class Decor {
         Toon.heartLeaf(c, p, path, x, y, size * 1.35f, angle, greens[i % 3], LW * 0.65f);
     }
 
-    // ── 러그 ──
-    private void drawCloverRug(Canvas c, Paint p, Path path, RectF r) {
-        Path lobe = new Path();
-        path.reset();
-        float cx = w / 2f, cy = h / 2f;
-        float[][] lobes = {{cx - 23, cy, 23, 13}, {cx + 23, cy, 23, 13}, {cx, cy - 10, 19, 11}, {cx, cy + 10, 19, 11}};
-        for (float[] lb : lobes) {
-            r.set(lb[0] - lb[2], lb[1] - lb[3], lb[0] + lb[2], lb[1] + lb[3]);
-            lobe.reset();
-            lobe.addOval(r, Path.Direction.CW);
-            path.op(lobe, Path.Op.UNION);
-        }
-        Toon.fill(p, SAGE);
-        c.drawPath(path, p);
-        Toon.line(p, LW);
-        p.setColor(Toon.LINE);
-        c.drawPath(path, p);
-        // 잎맥: 가운데에서 네 갈래
-        Toon.line(p, LW * 0.8f);
-        p.setColor(SAGE_D);
-        for (float[] lb : lobes) c.drawLine(cx, cy, cx + (lb[0] - cx) * 1.5f, cy + (lb[1] - cy) * 1.5f, p);
-    }
-
-    private void drawFlowerRug(Canvas c, Paint p, Path path, RectF r) {
-        path.reset();
-        r.set(3, 2, w - 3, h - 2);
-        path.addOval(r, Path.Direction.CW);
-        Toon.fill(p, PINK);
-        c.drawPath(path, p);
-        Toon.line(p, LW);
-        c.drawPath(path, p);
-        r.set(11, 6, w - 11, h - 6);
-        Toon.oval(c, p, r, CREAM, LW * 0.7f);
-        r.set(15, 8.5f, w - 15, h - 8.5f);
-        Toon.dashArc(c, p, r, 0, 360, DW);
-        p.setPathEffect(null);
-        int[] petals = {BUTTER, 0xFFC9D9EE, PINK, 0xFFD8CBEB, PEACH};
-        for (int i = 0; i < 5; i++) {
-            double a = Math.PI * 2 * i / 5 + 0.3;
-            float fx = w / 2f + (float) Math.cos(a) * (w / 2f - 26), fy = h / 2f + (float) Math.sin(a) * (h / 2f - 13);
-            Toon.flower(c, p, fx, fy, 2.2f, petals[i], LW * 0.5f);
-        }
-        Toon.flower(c, p, w / 2f, h / 2f, 3f, PINK, LW * 0.55f);
-    }
-
     // ── 의자 ──
     // ── 매다는 것 ──
     private void drawLights(Canvas c, Paint p, Path path, RectF r) {
@@ -290,29 +234,6 @@ public final class Decor {
         }
     }
 
-    private void drawChime(Canvas c, Paint p, Path path, RectF r) {
-        Toon.line(p, LW * 0.6f);
-        c.drawLine(14, 0, 14, 13, p);
-        // 유리 종
-        path.reset();
-        path.moveTo(5, 29);
-        path.cubicTo(4, 18, 8, 13, 14, 13);
-        path.cubicTo(20, 13, 24, 18, 23, 29);
-        path.close();
-        shapeBand(c, p, path, GLASS, 25, 0xFFC5DDE3);
-        p.setPathEffect(null);
-        // 초록 리본
-        r.set(7.5f, 11, 13.5f, 16); Toon.oval(c, p, r, SAGE, LW * 0.7f);
-        r.set(14.5f, 11, 20.5f, 16); Toon.oval(c, p, r, SAGE, LW * 0.7f);
-        Toon.circle(c, p, 14, 13.5f, 1.6f, SAGE_D, LW * 0.6f);
-        // 종이 띠
-        Toon.line(p, LW * 0.5f);
-        c.drawLine(14, 29, 14, 32, p);
-        path.reset();
-        path.moveTo(11.5f, 32); path.lineTo(16.5f, 32); path.lineTo(16.5f, 44); path.lineTo(14, 42); path.lineTo(11.5f, 44); path.close();
-        shape(c, p, path, BUTTER);
-    }
-
     private void drawWallLamp(Canvas c, Paint p, Path path, RectF r) {
         Toon.line(p, LW * 0.6f);
         c.drawLine(12, 0, 12, 7, p);
@@ -333,42 +254,6 @@ public final class Decor {
         // 받침
         box(c, p, r, 4, 32, 20, 36.5f, 2, WOOD);
         box(c, p, r, 9, 36, 15, 39.5f, 1.5f, WOOD_D);
-    }
-
-    // ── 바닥 소품 ──
-    private void drawCan(Canvas c, Paint p, Path path, RectF r) {
-        int can = 0xFFCDE6F5, canD = 0xFFB0D2E8;
-        floorShadow(c, p, r, 6, 28, 26.5f);
-        // 손잡이
-        r.set(12, 4, 25, 17);
-        Toon.line(p, 3.4f + LW * 2);
-        c.drawArc(r, 180, 180, false, p);
-        p.setColor(can);
-        p.setStrokeWidth(3.4f);
-        c.drawArc(r, 180, 180, false, p);
-        // 주둥이
-        path.reset();
-        path.moveTo(9, 19); path.lineTo(2, 9.5f); path.lineTo(5, 7.8f); path.lineTo(11, 15); path.close();
-        shape(c, p, path, canD);
-        c.save();
-        c.rotate(-35, 2.5f, 7.6f);
-        r.set(-0.8f, 5.4f, 6, 9.8f);
-        Toon.oval(c, p, r, can, LW * 0.8f);
-        c.restore();
-        // 몸통
-        path.reset();
-        r.set(7, 11, 28, 27);
-        path.addRoundRect(r, 5, 5, Path.Direction.CW);
-        shapeBand(c, p, path, can, 22.5f, canD);
-        r.set(13, 9.5f, 22, 12.5f);
-        Toon.oval(c, p, r, canD, LW * 0.8f);
-        // 하트 스티커
-        Toon.circle(c, p, 18.5f, 18, 3, CREAM, LW * 0.6f);
-        Toon.fill(p, PINK);
-        c.drawCircle(17.6f, 17.5f, 1.1f, p);
-        c.drawCircle(19.4f, 17.5f, 1.1f, p);
-        path.reset(); path.moveTo(16.5f, 17.9f); path.lineTo(20.5f, 17.9f); path.lineTo(18.5f, 20.2f); path.close();
-        c.drawPath(path, p);
     }
 
     // ── 벽 ──
@@ -439,30 +324,5 @@ public final class Decor {
         // 위로 수북한 잎
         float[][] top = {{7, 14, -50}, {12, 13, -15}, {18, 13, 15}, {23, 14, 50}, {15, 14, 0}};
         for (int i = 0; i < top.length; i++) ivyLeaf(c, p, path, top[i][0], top[i][1], 5.2f, top[i][2], i + 1);
-    }
-
-    // ── 동물 (얼굴은 동물에만) ──
-    /** 하트 방석: 납작한 분홍 쿠션 위에 버터색 하트 */
-    private void drawCushion(Canvas c, Paint p, Path path, RectF r) {
-        floorShadow(c, p, r, 2, 23, 24);
-        path.reset();
-        r.set(1.5f, 9, 24.5f, 22.5f);
-        path.addRoundRect(r, 6, 6, Path.Direction.CW);
-        shapeBand(c, p, path, PINK, 18, 0xFFF2B8C1);
-        r.set(2.5f, 6.5f, 23.5f, 16.5f);
-        Toon.oval(c, p, r, 0xFFFBDDE1, LW);
-        // 가운데 하트
-        path.reset();
-        path.moveTo(13, 15);
-        path.cubicTo(8.5f, 12.5f, 9, 8.6f, 11.4f, 9);
-        path.cubicTo(12.3f, 9.1f, 12.8f, 9.8f, 13, 10.4f);
-        path.cubicTo(13.2f, 9.8f, 13.7f, 9.1f, 14.6f, 9);
-        path.cubicTo(17, 8.6f, 17.5f, 12.5f, 13, 15);
-        path.close();
-        shape(c, p, path, BUTTER);
-        // 네 귀퉁이 술
-        Toon.fill(p, 0xFFF2B8C1);
-        c.drawCircle(3, 21.5f, 1.1f, p);
-        c.drawCircle(23, 21.5f, 1.1f, p);
     }
 }

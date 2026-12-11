@@ -123,7 +123,11 @@ public final class Toon {
     }
 
     /** src 를 손으로 그린 듯 흔들리게 dst 에 다시 만든다. gaps 면 윤곽마다 1~2군데 짧게 끊는다 */
+    /** true 면 흔들림·끊김 없이 반듯한 선 (화분처럼 깔끔해야 하는 것) */
+    public static boolean clean = false;
+
     public static void handDrawn(Path src, Path dst, float lw, boolean gaps) {
+        if (clean) { dst.set(src); return; }
         dst.reset();
         PM.setPath(src, false);
         float amp = lw * 0.16f, wave = lw * 7f, step = Math.max(0.5f, lw * 0.9f);

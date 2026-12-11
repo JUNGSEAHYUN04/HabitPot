@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 아이템 슬롯 그림: 화분 선반 (내 화분 목록) -->
+<!-- 아이템 슬롯: 2단 선반 (내 화분) -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="36dp" android:height="36dp" android:viewportWidth="48" android:viewportHeight="48">
-    <path android:fillColor="#C08E55" android:strokeColor="#8A6F60" android:strokeWidth="2.2" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M7,8h3v34h-3zM38,8h3v34h-3z" />
-    <path android:fillColor="#7BC069" android:strokeColor="#8A6F60" android:strokeWidth="2.2" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M17,14a4,5 0,1 1,8 0c0,2 -2,3 -4,3s-4,-1 -4,-3z" />
-    <path android:fillColor="#D9824F" android:strokeColor="#8A6F60" android:strokeWidth="2.2" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M15,15h12l-2,6h-8z" />
-    <path android:fillColor="#E6BF86" android:strokeColor="#8A6F60" android:strokeWidth="2.2" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M5,21h38v4h-38z" />
-    <path android:fillColor="#8BD06F" android:strokeColor="#8A6F60" android:strokeWidth="2.2" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M27,31a4,5 0,1 1,8 0c0,2 -2,3 -4,3s-4,-1 -4,-3z" />
-    <path android:fillColor="#D9824F" android:strokeColor="#8A6F60" android:strokeWidth="2.2" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M25,32h12l-2,6h-8z" />
-    <path android:fillColor="#E6BF86" android:strokeColor="#8A6F60" android:strokeWidth="2.2" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M5,38h38v4h-38z" />
+    android:width="40dp" android:height="40dp" android:viewportWidth="48" android:viewportHeight="48">
+    <path android:fillColor="#E2C9AE" android:strokeColor="#8A6F60" android:strokeWidth="2.4" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M8,7h3.5v36h-3.5zM36.5,7h3.5v36h-3.5z" />
+    <path android:fillColor="#C6E0A8" android:strokeColor="#8A6F60" android:strokeWidth="2.4" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M15,15c0,-4 3,-6.5 4.5,-6.5s4.5,2.5 4.5,6.5z" />
+    <path android:fillColor="#F9CDD3" android:strokeColor="#8A6F60" android:strokeWidth="2.4" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M14,15h11l-1.5,6.5h-8z" />
+    <path android:fillColor="#B4D490" android:strokeColor="#8A6F60" android:strokeWidth="2.4" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M27,32c0,-4 3,-6.5 4.5,-6.5s4.5,2.5 4.5,6.5z" />
+    <path android:fillColor="#FCE3A0" android:strokeColor="#8A6F60" android:strokeWidth="2.4" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M26,32h11l-1.5,6.5h-8z" />
+    <path android:fillColor="#F0E0CC" android:strokeColor="#8A6F60" android:strokeWidth="2.4" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M5,21.5h38v4h-38z" />
+    <path android:fillColor="#F0E0CC" android:strokeColor="#8A6F60" android:strokeWidth="2.4" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M5,38.5h38v4h-38z" />
 </vector>

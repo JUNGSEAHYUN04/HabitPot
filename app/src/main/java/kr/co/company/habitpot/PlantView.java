@@ -87,6 +87,16 @@ public class PlantView extends View {
     }
 
     /** 성장 단계: 0 씨앗, 1 새싹, 2 떡잎, 3 줄기, 4 꽃봉오리, 5 개화 */
+    /** 식물 꼭대기의 대략적인 y (뷰 좌표, px). 목마름 말풍선을 식물 바로 위에 띄울 때 쓴다 */
+    public float plantTopPx() {
+        float w = getWidth(), h = getHeight(), uu = Math.min(w, h) / 100f, oyy = (h - 100 * uu) / 2f;
+        float by = BASE[plantType];
+        int stage = stageOf(growth);
+        float tall = stage == 0 ? 5f : stage == 1 ? 10f + growth * 20f
+                : 56f * (stage == 2 ? 0.62f : stage == 3 ? 0.85f : 1f) * MAX_SCALE[plantType];
+        return oyy + Math.max(2f, by - tall) * uu;
+    }
+
     public static int stageOf(float g) {
         if (g <= 0f) return 0;
         if (g < 0.2f) return 1;
@@ -166,7 +176,9 @@ public class PlantView extends View {
         ox = (w - 100 * u) / 2f;
         oy = (h - 100 * u) / 2f;
 
+        Toon.clean = true;          // 화분은 반듯하고 깔끔한 선으로
         drawPot(canvas);
+        Toon.clean = false;
 
         float by = BASE[plantType];
         int stage = stageOf(growth);
@@ -284,7 +296,7 @@ public class PlantView extends View {
     // ── 화분 (종류마다 다름) ──
     private void drawPot(Canvas c) {
         switch (plantType) {
-            case 0: {   // 버터색 화분 + 흰 물방울 무늬
+            case 0: {   // 버터색 화분 (무늬 없음)
                 int body = 0xFFFCE3A0, shade = 0xFFF2CF7C;
                 path.reset();
                 path.moveTo(X(29), Y(73)); path.lineTo(X(71), Y(73));
@@ -295,11 +307,6 @@ public class PlantView extends View {
                 rect.set(X(24), Y(65.5f), X(76), Y(75.5f));
                 Toon.roundRect(c, paint, rect, 3 * u, body, lw());
                 soil(c, 28.5f, 67, 71.5f, 72.5f);
-                Toon.fill(paint, 0xFFFFFFFF);
-                c.drawCircle(X(42), Y(81), 1.3f * u, paint);
-                c.drawCircle(X(55), Y(85), 1.3f * u, paint);
-                c.drawCircle(X(61), Y(79), 1.1f * u, paint);
-                c.drawCircle(X(47), Y(90), 1.1f * u, paint);
                 break;
             }
             case 1: {   // 동그란 분홍 화분
@@ -423,10 +430,6 @@ public class PlantView extends View {
             Toon.fill(paint, petal);
             c.drawCircle(X(50), Y(top), 9.5f * u, paint);
             Toon.circle(c, paint, X(50), Y(top), 8 * u, faded(0xFFC9A07E), lw());
-            Toon.fill(paint, 0x55FFFFFF);
-            c.drawCircle(X(47.5f), Y(top - 2.5f), 1.2f * u, paint);
-            c.drawCircle(X(52.5f), Y(top + 1), 1f * u, paint);
-            c.drawCircle(X(49), Y(top + 3), 0.9f * u, paint);
         }
     }
 
