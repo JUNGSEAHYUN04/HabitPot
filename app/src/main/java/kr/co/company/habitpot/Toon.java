@@ -22,10 +22,10 @@ public final class Toon {
     private Toon() { }
 
     // ── 선과 그림자 ──
-    public static final int LINE = 0xFF6E5140;        // 갈색 외곽선 (검정 금지)
+    public static final int LINE = 0xFF6B5546;        // 갈색 외곽선 (검정 금지)
     public static final int LINE_SOFT = 0xFF9C7B62;   // 안쪽 디테일 선
     public static final int SHADOW = 0x2E8A6A4A;      // 바닥 그림자
-    public static final int HILITE = 0xCCFFFFFF;      // 점선 하이라이트
+    public static final int HILITE = 0xF2FFFFFF;      // 점선 하이라이트
 
     // ── 바탕 (벽·바닥) ──
     public static final int CREAM = 0xFFFFF6E3;
@@ -36,24 +36,24 @@ public final class Toon {
     public static final int WALL_STRIPE = 0xFFE4EACB;
 
     // ── 나무 ──
-    public static final int WOOD = 0xFFC9A07C;
-    public static final int WOOD_SHADE = 0xFFAD8462;
-    public static final int WOOD_LIGHT = 0xFFDEBF9C;
+    public static final int WOOD = 0xFFC4A98C;
+    public static final int WOOD_SHADE = 0xFFAA8F74;
+    public static final int WOOD_LIGHT = 0xFFDCC8B0;
 
     // ── 파스텔 (채도 낮은 따뜻한 색) ──
-    public static final int BUTTER = 0xFFFFDC7E;
+    public static final int BUTTER = 0xFFF7D978;
     public static final int BUTTER_SHADE = 0xFFF0BE55;
-    public static final int PEACH = 0xFFF6B48F;
+    public static final int PEACH = 0xFFEDB898;
     public static final int PEACH_SHADE = 0xFFE39570;
-    public static final int PINK = 0xFFF5B3B8;
+    public static final int PINK = 0xFFF3C3C3;
     public static final int PINK_SHADE = 0xFFE7928F;
-    public static final int SAGE = 0xFFB9D49A;
+    public static final int SAGE = 0xFFB5CC88;
     public static final int SAGE_SHADE = 0xFF97BA78;
-    public static final int LEAF = 0xFF8DBB6E;
+    public static final int LEAF = 0xFFA5C27A;
     public static final int LEAF_SHADE = 0xFF6E9C58;
-    public static final int SKY = 0xFFBFDDEE;
+    public static final int SKY = 0xFFC9DCEB;
     public static final int SKY_SHADE = 0xFF9CC5DE;
-    public static final int LAVENDER = 0xFFC6B4E6;
+    public static final int LAVENDER = 0xFFD3C5EA;
     public static final int STONE = 0xFFD6D2C8;
     public static final int STONE_SHADE = 0xFFBDB7AA;
     public static final int BLUSH = 0x80FF9FA8;
@@ -63,11 +63,7 @@ public final class Toon {
 
     /** 면 색의 진한 톤: 외곽선·디테일용 (밝기 58%, 따뜻한 갈색 쪽으로 살짝) */
     public static int ink(int c) {
-        int r = (c >> 16) & 255, g = (c >> 8) & 255, b = c & 255;
-        r = (int) (r * 0.52f + 0x6E * 0.18f);
-        g = (int) (g * 0.50f + 0x51 * 0.18f);
-        b = (int) (b * 0.48f + 0x40 * 0.18f);
-        return 0xFF000000 | (Math.min(255, r) << 16) | (Math.min(255, g) << 8) | Math.min(255, b);
+        return LINE;   // 레퍼런스: 모든 오브제가 같은 진갈색 한 가지 선
     }
 
     /** ink 색 반투명 (나뭇결·잎맥 같은 잔디테일) */
@@ -141,7 +137,7 @@ public final class Toon {
         p.setStrokeWidth(width);
         p.setColor(HILITE);
         if (dashFor != width || dashCache[0] == null) {
-            dashCache[0] = new DashPathEffect(new float[]{width * 2.2f, width * 2.4f}, 0);
+            dashCache[0] = new DashPathEffect(new float[]{width * 2.6f, width * 2.2f}, 0);
             dashFor = width;
         }
         p.setPathEffect(dashCache[0]);
@@ -150,23 +146,17 @@ public final class Toon {
     /** 짧고 둥근 흰 하이라이트 획 (선의 가운데 70%만) */
     public static void dashLine(Canvas c, Paint p, float x1, float y1, float x2, float y2, float width) {
         gloss(p, width);
-        float dx = (x2 - x1) * 0.15f, dy = (y2 - y1) * 0.15f;
-        c.drawLine(x1 + dx, y1 + dy, x2 - dx, y2 - dy, p);
+        c.drawLine(x1, y1, x2, y2, p);
     }
 
     public static void dashArc(Canvas c, Paint p, RectF r, float start, float sweep, float width) {
         gloss(p, width);
-        c.drawArc(r, start + sweep * 0.1f, sweep * 0.8f, false, p);
+        c.drawArc(r, start, sweep, false, p);
     }
 
     /** 흰 하이라이트 붓 */
     public static void gloss(Paint p, float width) {
-        p.setPathEffect(null);
-        p.setShader(null);
-        p.setStyle(Paint.Style.STROKE);
-        p.setStrokeCap(Paint.Cap.ROUND);
-        p.setStrokeWidth(width * 1.3f);
-        p.setColor(0xB3FFFFFF);
+        dash(p, width);   // 레퍼런스: 안쪽 가장자리를 따라가는 흰 바느질 점선
     }
 
     /** 안쪽 그늘 덩어리: clip 된 상태에서 아래·오른쪽을 진하게 */
@@ -229,7 +219,7 @@ public final class Toon {
         path.cubicTo(s * 0.62f, -s * 0.45f, s * 0.35f, -s * 0.05f, 0, -s * 0.18f);
         path.close();
         shape(c, p, path, color, lw);
-        detailLine(p, lw * 0.7f, color, 0x88);
+        detailLine(p, lw * 0.7f, color, 0x50);
         c.drawLine(0, -s * 0.24f, 0, -s * 0.8f, p);
         fill(p, 0);
         c.restore();
@@ -238,12 +228,12 @@ public final class Toon {
     /** 늘어진 덩굴: (x1,y1)~(x2,y2) 사이를 sag 만큼 처지며 하트잎이 번갈아 달린다 */
     public static void vine(Canvas c, Paint p, Path path, float x1, float y1, float x2, float y2, float sag,
                             float leaf, int count, float lw, int[] flowers) {
-        line(p, lw * 0.9f, 0xFF8DB36A);
+        line(p, lw * 0.9f, 0xFF97B26D);
         path.reset();
         path.moveTo(x1, y1);
         path.quadTo((x1 + x2) / 2f, (y1 + y2) / 2f + sag, x2, y2);
         c.drawPath(path, p);
-        int[] greens = {0xFFA9C98A, 0xFF8DB36A, 0xFFB9D49A};
+        int[] greens = {0xFFB5CC88, 0xFF97B26D, 0xFFCADDA6};
         for (int i = 0; i <= count; i++) {
             float t = i / (float) count;
             float px = (1 - t) * (1 - t) * x1 + 2 * (1 - t) * t * (x1 + x2) / 2f + t * t * x2;

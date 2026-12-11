@@ -26,10 +26,9 @@ public class PlantView extends View {
     public static final int HEALTH_THIRSTY = 1;
     public static final int HEALTH_WILTED = 2;
 
-    // 화분 종류별 꽃잎 색 / 꽃 중심 색 / 꽃잎 수
-    private static final int[] PETAL = {0xFFFFD35E, 0xFFF59AAE, 0xFFFAC8D5, 0xFFF08A8A, 0xFFC1A9E8};
-    private static final int[] CENTER = {0xFFB98455, 0xFFFFE4A0, 0xFFF4A3B9, 0xFFD96A70, 0xFF9E86D4};
-    private static final int[] PETAL_COUNT = {12, 5, 5, 8, 6};
+    // 식물 종류 (strings.xml plant_types 순서): 0 해바라기, 1 튤립, 2 벚꽃, 3 장미, 4 라벤더
+    // 종류마다 화분·잎 모양·꽃이 모두 다르다.
+    public static final int TYPE_COUNT = 5;
 
     private float growth = 0f;
     private int health = HEALTH_OK;
@@ -60,7 +59,7 @@ public class PlantView extends View {
     public void setPlant(float growth, int health, int plantType) {
         this.growth = Math.max(0f, Math.min(1f, growth));
         this.health = health;
-        this.plantType = Math.max(0, Math.min(PETAL.length - 1, plantType));
+        this.plantType = Math.max(0, Math.min(TYPE_COUNT - 1, plantType));
         invalidate();   // 다시 그려 달라고 요청 → onDraw 호출
     }
 
@@ -145,12 +144,19 @@ public class PlantView extends View {
     }
 
     // ───────────── 그리기 ─────────────
-    // 몽글 파스텔 스타일 (DESIGN.md 8장): 갈색 외곽선 + 2톤 단색 + 흰 점선 하이라이트.
-    // 화분은 살짝 위에서 내려다본 3/4 시점이라 흙 윗면이 타원으로 보인다.
+    // 레퍼런스 분석 (DESIGN.md 8장): 굵고 일정한 진갈색 선, 바랜 파스텔 단색 면 + 아래 그늘 띠,
+    // 흰 점선 하이라이트, 단순하고 통통한 형태. 얼굴 없음. 종류마다 화분·잎·꽃이 전부 다르다.
     private float X(float x) { return ox + x * u; }
     private float Y(float y) { return oy + y * u; }
+    private float lw() { return 2.0f * u; }
 
-    private static final float BASE_Y = 73.5f;   // 줄기가 나오는 흙 가운데
+    private static final float[] BASE = {70f, 70f, 79f, 70f, 69.5f};   // 종류별 흙 높이
+    private static final float[] MAX_SCALE = {1f, 1.1f, 1.1f, 1.15f, 1.15f};
+
+    // 팔레트
+    private static final int LEAF = 0xFFB5CC88, LEAF_D = 0xFF97B26D, LEAF_L = 0xFFCADDA6;
+    private static final int SOIL = 0xFF9C7B62;
+    private static final int CREAM = 0xFFFFFAEF, CREAM_D = 0xFFEDE3CD;
 
     @Override
     protected void onDraw(Canvas canvas) {
@@ -162,224 +168,368 @@ public class PlantView extends View {
 
         drawPot(canvas);
 
-        canvas.save();
-        canvas.rotate(wiggle, X(50), Y(BASE_Y));
+        float by = BASE[plantType];
         int stage = stageOf(growth);
+        canvas.save();
+        float tilt = health == HEALTH_WILTED ? 16f : health == HEALTH_THIRSTY ? 6f : 0f;
+        canvas.rotate(wiggle + tilt, X(50), Y(by));
         if (stage == 0) {
-            drawSeed(canvas);
+            drawSeed(canvas, by);
+        } else if (stage == 1) {
+            drawSprout(canvas, by, 0.75f + growth * 1.5f);
         } else {
-            drawPlant(canvas, stage);
+            float big = MAX_SCALE[plantType];
+            float k = (stage == 2 ? 0.62f : stage == 3 ? 0.85f : 1f) * big;
+            canvas.scale(k, k, X(50), Y(by));
+            switch (plantType) {
+                case 0: drawSunflower(canvas, by, stage); break;
+                case 1: drawTulip(canvas, by, stage); break;
+                case 2: drawCherry(canvas, by, stage); break;
+                case 3: drawRose(canvas, by, stage); break;
+                default: drawLavender(canvas, by, stage); break;
+            }
         }
         canvas.restore();
 
         if (waterProgress > 0f && waterProgress < 1f) drawWater(canvas);
     }
 
-    /** 둥근 사다리꼴 몸통 + 테두리 띠 + 흙 윗면 */
-    private void drawPot(Canvas canvas) {
-        int body = 0xFFF2A983, shadeC = 0xFFE08E69, rim = 0xFFF7BE9C;
-        // 몸통: 아래로 살짝 좁아지는 둥근 화분
-        path.reset();
-        path.moveTo(X(27.5f), Y(76));
-        path.lineTo(X(72.5f), Y(76));
-        path.cubicTo(X(71.5f), Y(86), X(70), Y(95), X(64), Y(97.5f));
-        path.lineTo(X(36), Y(97.5f));
-        path.cubicTo(X(30), Y(95), X(28.5f), Y(86), X(27.5f), Y(76));
-        path.close();
-        Toon.fill(paint, body);
-        canvas.drawPath(path, paint);
-        rect.set(X(52), Y(74), X(84), Y(104));
-        Toon.shade(canvas, paint, path, rect, shadeC);               // 오른쪽 아래 그늘
-        Toon.line(paint, lw(), body);
-        canvas.drawPath(path, paint);
-        // 몸통 무늬: 작은 점 세 개
-        Toon.fill(paint, Toon.detail(body, 0x55));
-        canvas.drawCircle(X(34), Y(93), 0.7f * u, paint);
-        canvas.drawCircle(X(66), Y(92.5f), 0.7f * u, paint);
-        canvas.drawCircle(X(63.5f), Y(94.5f), 0.55f * u, paint);
-
-        // 테두리 띠 + 위에서 보이는 흙
-        rect.set(X(23), Y(68.5f), X(77), Y(79));
-        Toon.roundRect(canvas, paint, rect, 5f * u, rim, lw());
-        Toon.fill(paint, 0x33E08E69);
-        rect.set(X(24), Y(75.5f), X(76), Y(78.5f));
-        canvas.drawRoundRect(rect, 3f * u, 3f * u, paint);
-        int soil = health == HEALTH_OK ? 0xFF8E6A52 : health == HEALTH_THIRSTY ? 0xFFA88566 : 0xFFBA9C7E;
-        rect.set(X(27.5f), Y(70), X(72.5f), Y(75.6f));
-        Toon.oval(canvas, paint, rect, soil, lw() * 0.7f);
-        Toon.fill(paint, Toon.detail(soil, 0x66));
-        canvas.drawCircle(X(36), Y(72.6f), 0.7f * u, paint);
-        canvas.drawCircle(X(62), Y(73.6f), 0.6f * u, paint);
-        canvas.drawCircle(X(56), Y(71.6f), 0.5f * u, paint);
-        // 하이라이트 획
-        Toon.dashLine(canvas, paint, X(27), Y(71.8f), X(37), Y(70.3f), 1.2f * u);
-        Toon.dashLine(canvas, paint, X(31.2f), Y(81), X(32.4f), Y(87), 1.2f * u);
-    }
-
-    private float lw() { return 1.25f * u; }
-
-    private void drawSeed(Canvas canvas) {
-        rect.set(X(46.5f), Y(70.4f), X(53.5f), Y(74.6f));
-        Toon.oval(canvas, paint, rect, 0xFFD9AE7A, 0.9f * u);
-        Toon.dashLine(canvas, paint, X(48), Y(71.6f), X(50.5f), Y(71.4f), 0.8f * u);
-    }
-
-    // 잎 색: 뒤쪽 잎(진한)과 앞쪽 잎(밝은) 두 겹
-    private int leafBack() {
-        if (health == HEALTH_WILTED) return 0xFFC9B486;
-        if (health == HEALTH_THIRSTY) return 0xFF9DB672;
-        return 0xFF86AE62;
-    }
-
-    private int leafFront() {
-        if (health == HEALTH_WILTED) return 0xFFDCCB9C;
-        if (health == HEALTH_THIRSTY) return 0xFFBDD08A;
-        return 0xFFB2CF78;
-    }
-
-    /** 잎이 수북한 덤불로 자란다: 단계마다 잎 수·크기가 늘고 꽃봉오리 → 꽃이 위에 얹힌다 */
-    private void drawPlant(Canvas canvas, int stage) {
-        float bx = 50, by = BASE_Y;
-        float droop = health == HEALTH_WILTED ? 38f : health == HEALTH_THIRSTY ? 16f : 0f;
-        float g = growth;
-        // {각도(위=0, 오른쪽 +), 길이, 너비비, 뒤(0)/앞(1)}
-        float[][] leaves;
-        float scale;
-        if (stage == 1) {
-            leaves = new float[][]{{-38, 9, 0.62f, 1}, {38, 9, 0.62f, 1}};
-            scale = 0.8f + g * 1.5f;
-        } else if (stage == 2) {
-            leaves = new float[][]{{-55, 11, 0.55f, 0}, {55, 11, 0.55f, 0}, {-18, 12.5f, 0.55f, 1}, {20, 12, 0.55f, 1}};
-            scale = 0.95f + (g - 0.2f) * 0.6f;
-        } else if (stage == 3) {
-            leaves = new float[][]{{-70, 13, 0.5f, 0}, {70, 13, 0.5f, 0}, {-30, 17, 0.5f, 0}, {30, 17, 0.5f, 0},
-                    {0, 19, 0.5f, 0}, {-50, 14, 0.5f, 1}, {50, 14, 0.5f, 1}, {-14, 15, 0.52f, 1}, {16, 15, 0.52f, 1}};
-            scale = 0.95f + (g - 0.45f) * 0.4f;
-        } else {
-            leaves = new float[][]{{-78, 15, 0.48f, 0}, {78, 15, 0.48f, 0}, {-44, 21, 0.46f, 0}, {44, 21, 0.46f, 0},
-                    {-14, 25, 0.44f, 0}, {14, 25, 0.44f, 0}, {-62, 16, 0.5f, 1}, {62, 16, 0.5f, 1},
-                    {-30, 19, 0.48f, 1}, {30, 19, 0.48f, 1}, {0, 20, 0.48f, 1}};
-            scale = 1.05f;
-        }
-        // 꽃대: 잎보다 먼저 그려 덤불 속에서 올라오게
-        float dyb = droop * 0.35f;
-        if (stage == 4) {
-            stem(canvas, bx, by - 8, bx - 12 + droop * 0.2f, by - 36 + dyb);
-            stem(canvas, bx, by - 8, bx + 11 + droop * 0.2f, by - 39 + dyb);
-        } else if (stage == 5) {
-            stem(canvas, bx, by - 8, bx - 14, by - 32);
-            stem(canvas, bx, by - 8, bx + 14, by - 34);
-            stem(canvas, bx, by - 8, bx, by - 44);
-        }
-        for (int layer = 0; layer < 2; layer++) {
-            for (float[] lf : leaves) {
-                if ((int) lf[3] != layer) continue;
-                float a = lf[0];
-                a += (a >= 0 ? 1 : -1) * droop + (a == 0 ? droop : 0);
-                drawLeaf(canvas, bx, by - 0.5f, a, lf[1] * scale * 1.55f, lf[2] + 0.14f, layer == 0 ? leafBack() : leafFront());
-            }
-        }
-        if (stage == 4) {
-            float dy = droop * 0.35f;
-            drawBud(canvas, bx - 12 + droop * 0.2f, by - 36 + dy);
-            drawBud(canvas, bx + 11 + droop * 0.2f, by - 39 + dy);
-        } else if (stage == 5) {
-            drawFlower(canvas, bx - 14, by - 32, 1.15f);
-            drawFlower(canvas, bx + 14, by - 34, 1.2f);
-            drawFlower(canvas, bx, by - 44, 1.4f);
-        }
-    }
-
-    private void stem(Canvas canvas, float x0, float y0, float x1, float y1) {
-        path.reset();
-        path.moveTo(X(x0), Y(y0));
-        path.quadTo(X((x0 + x1) / 2f + (x1 - x0) * 0.1f), Y((y0 + y1) / 2f), X(x1), Y(y1));
-        Toon.line(paint, 2.6f * u, leafBack());
-        canvas.drawPath(path, paint);
-        paint.setStrokeWidth(1.2f * u);
-        paint.setColor(leafBack());
-        canvas.drawPath(path, paint);
-        Toon.fill(paint, 0);
-    }
-
-    /** 둥근 물방울 잎 하나: 바탕 + 안쪽 밝은 면 + 잎맥 */
-    private void drawLeaf(Canvas canvas, float px, float py, float angle, float len, float wr, int color) {
-        canvas.save();
-        canvas.translate(X(px), Y(py));
-        canvas.rotate(angle);
-        float L = len * u, W = len * wr * 0.5f * u;
-        path.reset();
-        path.moveTo(0, 0);
-        path.cubicTo(-W * 1.3f, -L * 0.25f, -W * 1.15f, -L * 0.85f, 0, -L);
-        path.cubicTo(W * 1.15f, -L * 0.85f, W * 1.3f, -L * 0.25f, 0, 0);
-        path.close();
-        Toon.fill(paint, color);
-        canvas.drawPath(path, paint);
-        rect.set(-W * 1.6f, -L * 1.1f, -W * 0.05f, L * 0.1f);
-        Toon.shade(canvas, paint, path, rect, 0x26FFFFFF);          // 왼쪽 밝은 면
-        Toon.line(paint, 0.95f * u, color);
-        canvas.drawPath(path, paint);
-        Toon.detailLine(paint, 0.7f * u, color, 0x99);
-        canvas.drawLine(0, -L * 0.12f, 0, -L * 0.72f, paint);        // 잎맥
-        canvas.drawLine(0, -L * 0.42f, W * 0.45f, -L * 0.58f, paint);
-        canvas.drawLine(0, -L * 0.3f, -W * 0.45f, -L * 0.46f, paint);
-        Toon.fill(paint, 0);
-        canvas.restore();
-    }
-
+    // ── 공통 붓 ──
+    /** 색이 바랜 정도: 목마르면 조금, 시들면 많이 베이지 쪽으로 */
     private int faded(int color) {
-        if (health != HEALTH_WILTED) return color;
-        // 시들면 바랜 베이지(#C9B78A)와 반씩 섞음
-        int r = (Color.red(color) + 0xC9) / 2;
-        int g = (Color.green(color) + 0xB7) / 2;
-        int b = (Color.blue(color) + 0x8A) / 2;
+        float t = health == HEALTH_WILTED ? 0.55f : health == HEALTH_THIRSTY ? 0.22f : 0f;
+        if (t == 0f) return color;
+        int r = (int) (Color.red(color) * (1 - t) + 0xD8 * t);
+        int g = (int) (Color.green(color) * (1 - t) + 0xC9 * t);
+        int b = (int) (Color.blue(color) * (1 - t) + 0xA0 * t);
         return Color.rgb(r, g, b);
     }
 
-    private void drawBud(Canvas canvas, float tx, float ty) {
-        rect.set(X(tx - 4f), Y(ty - 8f), X(tx + 4f), Y(ty + 0.4f));
-        Toon.oval(canvas, paint, rect, faded(PETAL[plantType]), 0.9f * u);
+    private void shape(Canvas c, int color) {
+        Toon.fill(paint, color);
+        c.drawPath(path, paint);
+        Toon.line(paint, lw());
+        c.drawPath(path, paint);
+    }
+
+    /** 채우고 → y 아래를 진한 띠로 → 선 */
+    private void shapeBand(Canvas c, int color, float fromY, int shadeColor) {
+        Toon.fill(paint, color);
+        c.drawPath(path, paint);
+        int save = c.save();
+        c.clipPath(path);
+        Toon.fill(paint, shadeColor);
+        c.drawRect(X(-20), Y(fromY), X(120), Y(120), paint);
+        c.restoreToCount(save);
+        Toon.line(paint, lw());
+        c.drawPath(path, paint);
+    }
+
+    private void oval(Canvas c, float l, float t, float r, float b, int color) {
+        rect.set(X(l), Y(t), X(r), Y(b));
+        Toon.oval(c, paint, rect, color, lw());
+    }
+
+    private void stitch(Canvas c, float x1, float y1, float x2, float y2) {
+        Toon.dashLine(c, paint, X(x1), Y(y1), X(x2), Y(y2), 1.1f * u);
+        paint.setPathEffect(null);
+    }
+
+    /** 굵은 줄기: 선 색 한 번, 초록 한 번 */
+    private void stemPath(Canvas c, float width, int color) {
+        Toon.line(paint, (width + 4f) * u);
+        c.drawPath(path, paint);
+        paint.setColor(color);
+        paint.setStrokeWidth(width * u);
+        c.drawPath(path, paint);
+    }
+
+    private void stemLine(Canvas c, float x0, float y0, float x1, float y1, float bend, float width) {
         path.reset();
-        path.moveTo(X(tx - 3.6f), Y(ty - 2.4f));
-        path.quadTo(X(tx - 1.8f), Y(ty + 2f), X(tx), Y(ty + 1.2f));
-        path.quadTo(X(tx + 1.8f), Y(ty + 2f), X(tx + 3.6f), Y(ty - 2.4f));
-        path.quadTo(X(tx), Y(ty - 0.6f), X(tx - 3.6f), Y(ty - 2.4f));
+        path.moveTo(X(x0), Y(y0));
+        path.quadTo(X((x0 + x1) / 2f + bend), Y((y0 + y1) / 2f), X(x1), Y(y1));
+        stemPath(c, width, faded(LEAF_D));
+    }
+
+    /** 잎 하나: (px,py)에서 angle 방향(0=위)으로 길이 len, 너비 wid. 가운데 잎맥은 진한 초록 */
+    private void leaf(Canvas c, float px, float py, float angle, float len, float wid, int color) {
+        c.save();
+        c.translate(X(px), Y(py));
+        c.rotate(angle);
+        float L = len * u, W = wid * 0.5f * u;
+        path.reset();
+        path.moveTo(0, 0);
+        path.cubicTo(-W * 1.35f, -L * 0.2f, -W * 1.2f, -L * 0.8f, 0, -L);
+        path.cubicTo(W * 1.2f, -L * 0.8f, W * 1.35f, -L * 0.2f, 0, 0);
         path.close();
-        Toon.shape(canvas, paint, path, leafFront(), 0.9f * u);
-        Toon.dashLine(canvas, paint, X(tx - 1.6f), Y(ty - 5f), X(tx - 1.9f), Y(ty - 3f), 0.7f * u);
+        Toon.fill(paint, faded(color));
+        c.drawPath(path, paint);
+        Toon.line(paint, lw() * 0.9f);
+        c.drawPath(path, paint);
+        Toon.line(paint, lw() * 0.55f);
+        paint.setColor(faded(LEAF_D));
+        c.drawLine(0, -L * 0.15f, 0, -L * 0.7f, paint);
+        c.restore();
     }
 
-    /** 꽃 한 송이: 종류별 꽃잎 수, 꽃잎마다 선, 가운데 점 */
-    private void drawFlower(Canvas canvas, float tx, float ty, float k) {
-        int n = PETAL_COUNT[plantType];
-        float dist = (plantType == 0 ? 5.6f : 4.6f) * k;
-        float pr = (plantType == 0 ? 2.8f : 3.6f) * k;
-        int petal = faded(PETAL[plantType]);
-        for (int i = 0; i < n; i++) {
-            double a = Math.PI * 2 * i / n - Math.PI / 2;
-            float px = X(tx + (float) Math.cos(a) * dist), py = Y(ty + (float) Math.sin(a) * dist);
-            Toon.line(paint, 1.8f * u, petal);
-            canvas.drawCircle(px, py, pr * u, paint);
+    // ── 화분 (종류마다 다름) ──
+    private void drawPot(Canvas c) {
+        switch (plantType) {
+            case 0: {   // 테라코타 화분
+                int body = 0xFFE2AE8C, shade = 0xFFCC9473;
+                path.reset();
+                path.moveTo(X(29), Y(73)); path.lineTo(X(71), Y(73));
+                path.lineTo(X(66.5f), Y(97)); path.quadTo(X(66), Y(98.5f), X(64), Y(98.5f));
+                path.lineTo(X(36), Y(98.5f)); path.quadTo(X(34), Y(98.5f), X(33.5f), Y(97));
+                path.close();
+                shapeBand(c, body, 91, shade);
+                rect.set(X(24), Y(65.5f), X(76), Y(75.5f));
+                Toon.roundRect(c, paint, rect, 3 * u, body, lw());
+                soil(c, 28.5f, 67, 71.5f, 72.5f);
+                stitch(c, 28, 69.5f, 28, 72);
+                stitch(c, 36.5f, 78, 38, 92);
+                break;
+            }
+            case 1: {   // 동그란 돌 화분
+                int body = 0xFFC6C3B8, shade = 0xFFAEAB9F;
+                path.reset();
+                path.moveTo(X(24), Y(70));
+                path.lineTo(X(76), Y(70));
+                path.cubicTo(X(77), Y(88), X(68), Y(98.5f), X(50), Y(98.5f));
+                path.cubicTo(X(32), Y(98.5f), X(23), Y(88), X(24), Y(70));
+                path.close();
+                shapeBand(c, body, 90, shade);
+                Toon.fill(paint, 0x40FFFFFF);
+                c.drawCircle(X(36), Y(84), 1.3f * u, paint);
+                c.drawCircle(X(62), Y(80), 1.1f * u, paint);
+                c.drawCircle(X(56), Y(89), 1f * u, paint);
+                oval(c, 24, 66, 76, 75, 0xFFD6D3C9);
+                soil(c, 28.5f, 67.5f, 71.5f, 73.5f);
+                stitch(c, 29.5f, 80, 33, 90);
+                break;
+            }
+            case 2: {   // 낮고 넓은 분재 화분
+                int body = CREAM, shade = CREAM_D;
+                rect.set(X(27), Y(92), X(33), Y(97));
+                Toon.roundRect(c, paint, rect, 1.5f * u, 0xFFC9DCEB, lw());
+                rect.set(X(67), Y(92), X(73), Y(97));
+                Toon.roundRect(c, paint, rect, 1.5f * u, 0xFFC9DCEB, lw());
+                path.reset();
+                path.moveTo(X(17), Y(80)); path.lineTo(X(83), Y(80));
+                path.lineTo(X(78), Y(93.5f)); path.lineTo(X(22), Y(93.5f));
+                path.close();
+                shapeBand(c, body, 89.5f, shade);
+                Toon.line(paint, lw() * 0.8f);
+                paint.setColor(0xFFA9C4DC);
+                c.drawLine(X(21), Y(85), X(79), Y(85), paint);
+                rect.set(X(15), Y(76), X(85), Y(82));
+                Toon.roundRect(c, paint, rect, 2.5f * u, body, lw());
+                soil(c, 20, 76.8f, 80, 81.2f);
+                stitch(c, 25, 88, 40, 88);
+                break;
+            }
+            case 3: {   // 노란 띠 흰 화분
+                path.reset();
+                path.moveTo(X(27), Y(69));
+                path.lineTo(X(73), Y(69));
+                path.lineTo(X(71), Y(93));
+                path.quadTo(X(70.5f), Y(98.5f), X(65), Y(98.5f));
+                path.lineTo(X(35), Y(98.5f));
+                path.quadTo(X(29.5f), Y(98.5f), X(29), Y(93));
+                path.close();
+                shapeBand(c, CREAM, 92, CREAM_D);
+                int save = c.save();
+                c.clipPath(path);
+                Toon.fill(paint, 0xFFF7D978);
+                c.drawRect(X(20), Y(69), X(80), Y(77), paint);
+                c.restoreToCount(save);
+                Toon.line(paint, lw());
+                c.drawPath(path, paint);
+                c.drawLine(X(27.6f), Y(77), X(72.4f), Y(77), paint);
+                soil(c, 29, 66.5f, 71, 72.5f);
+                stitch(c, 33, 80.5f, 34.5f, 92);
+                break;
+            }
+            default: {  // 리본 묶은 자루 화분
+                int body = 0xFFF1E5CD, shade = 0xFFDECDAE;
+                path.reset();
+                path.moveTo(X(29), Y(69));
+                path.quadTo(X(36), Y(66), X(42), Y(69));
+                path.quadTo(X(50), Y(65.5f), X(58), Y(69));
+                path.quadTo(X(64), Y(66), X(71), Y(69));
+                path.lineTo(X(68), Y(77));
+                path.cubicTo(X(78), Y(84), X(76), Y(98.5f), X(50), Y(98.5f));
+                path.cubicTo(X(24), Y(98.5f), X(22), Y(84), X(32), Y(77));
+                path.close();
+                shapeBand(c, body, 91.5f, shade);
+                soil(c, 31, 67, 69, 72);
+                // 리본
+                Toon.line(paint, lw() * 1.6f);
+                paint.setColor(0xFFF2B590);
+                c.drawLine(X(31.5f), Y(77), X(68.5f), Y(77), paint);
+                path.reset();
+                path.moveTo(X(50), Y(77)); path.lineTo(X(42), Y(73)); path.lineTo(X(42), Y(81)); path.close();
+                shape(c, 0xFFF2B590);
+                path.reset();
+                path.moveTo(X(50), Y(77)); path.lineTo(X(58), Y(73)); path.lineTo(X(58), Y(81)); path.close();
+                shape(c, 0xFFF2B590);
+                rect.set(X(47.8f), Y(75), X(52.2f), Y(79));
+                Toon.oval(c, paint, rect, 0xFFE59D78, lw() * 0.8f);
+                stitch(c, 32, 84, 35, 92);
+                break;
+            }
         }
-        Toon.fill(paint, petal);
-        for (int i = 0; i < n; i++) {
-            double a = Math.PI * 2 * i / n - Math.PI / 2;
-            canvas.drawCircle(X(tx + (float) Math.cos(a) * dist), Y(ty + (float) Math.sin(a) * dist), pr * u, paint);
-        }
-        Toon.fill(paint, 0x40FFFFFF);
-        for (int i = 0; i < n; i++) {
-            double a = Math.PI * 2 * i / n - Math.PI / 2;
-            canvas.drawCircle(X(tx + (float) Math.cos(a) * dist * 1.1f - 0.6f * k), Y(ty + (float) Math.sin(a) * dist * 1.1f - 0.6f * k), pr * 0.4f * u, paint);
-        }
-        float cr = (plantType == 0 ? 4.2f : 2.6f) * k * u;
-        Toon.circle(canvas, paint, X(tx), Y(ty), cr, faded(CENTER[plantType]), 0.9f * u);
-        Toon.fill(paint, Toon.detail(CENTER[plantType], 0x88));
-        canvas.drawCircle(X(tx) + cr * 0.3f, Y(ty) + cr * 0.25f, cr * 0.22f, paint);
-        canvas.drawCircle(X(tx) - cr * 0.25f, Y(ty) + cr * 0.35f, cr * 0.18f, paint);
-        Toon.fill(paint, 0xCCFFFFFF);
-        canvas.drawCircle(X(tx) - cr * 0.35f, Y(ty) - cr * 0.35f, cr * 0.22f, paint);
     }
 
+    private void soil(Canvas c, float l, float t, float r, float b) {
+        int s = health == HEALTH_OK ? SOIL : health == HEALTH_THIRSTY ? 0xFFB59478 : 0xFFC5AA8C;
+        oval(c, l, t, r, b, s);
+    }
+
+    private void drawSeed(Canvas c, float by) {
+        oval(c, 46, by - 2.5f, 54, by + 1.5f, 0xFFDDB98A);
+    }
+
+    private void drawSprout(Canvas c, float by, float k) {
+        stemLine(c, 50, by, 50, by - 6 * k, 0, 2.2f);
+        leaf(c, 50, by - 6 * k, -55, 8 * k, 6 * k, LEAF);
+        leaf(c, 50, by - 6 * k, 55, 8 * k, 6 * k, LEAF_L);
+    }
+
+    // ── 0 해바라기: 키 큰 줄기, 넓은 잎, 노란 큰 꽃 ──
+    private void drawSunflower(Canvas c, float by, int stage) {
+        float top = by - 50;
+        stemLine(c, 50, by, 50, top + 4, 2, 3.4f);
+        leaf(c, 50, by - 12, -62, 17, 15, LEAF_D);
+        leaf(c, 50.5f, by - 22, 60, 17, 15, LEAF);
+        leaf(c, 50.5f, by - 33, -55, 14, 13, LEAF_L);
+        if (stage == 4) {
+            oval(c, 44.5f, top - 5, 55.5f, top + 6, faded(LEAF));
+            Toon.fill(paint, faded(0xFFF7D978));
+            c.drawCircle(X(50), Y(top - 4), 2 * u, paint);
+        } else if (stage == 5) {
+            int petal = faded(0xFFF7D978);
+            for (int i = 0; i < 12; i++) {
+                c.save();
+                c.rotate(i * 30, X(50), Y(top));
+                rect.set(X(45.5f), Y(top - 17), X(54.5f), Y(top - 5));
+                Toon.oval(c, paint, rect, petal, lw() * 0.9f);
+                c.restore();
+            }
+            Toon.fill(paint, petal);
+            c.drawCircle(X(50), Y(top), 9.5f * u, paint);
+            Toon.circle(c, paint, X(50), Y(top), 8 * u, faded(0xFFAE8462), lw());
+            Toon.fill(paint, 0x55FFFFFF);
+            c.drawCircle(X(47.5f), Y(top - 2.5f), 1.2f * u, paint);
+            c.drawCircle(X(52.5f), Y(top + 1), 1f * u, paint);
+            c.drawCircle(X(49), Y(top + 3), 0.9f * u, paint);
+        }
+    }
+
+    // ── 1 튤립: 곧은 넓은 잎 세 장, 컵 모양 분홍 꽃 ──
+    private void drawTulip(Canvas c, float by, int stage) {
+        float top = by - 40;
+        if (stage >= 4) stemLine(c, 50, by, 50, top + 6, -1.5f, 2.8f);
+        leaf(c, 47, by, -22, 30, 11, LEAF_D);
+        leaf(c, 53, by, 24, 27, 11, LEAF);
+        leaf(c, 50, by, -4, 22, 10, LEAF_L);
+        int petal = faded(0xFFF4B3BF), shade = faded(0xFFE597A6);
+        if (stage == 4) {
+            oval(c, 45, top - 4, 55, top + 8, faded(0xFFD5E2B0));
+        } else if (stage == 5) {
+            path.reset();
+            path.moveTo(X(41), Y(top - 6));
+            path.lineTo(X(45.5f), Y(top - 1.5f));
+            path.lineTo(X(50), Y(top - 8));
+            path.lineTo(X(54.5f), Y(top - 1.5f));
+            path.lineTo(X(59), Y(top - 6));
+            path.cubicTo(X(60.5f), Y(top + 4), X(57), Y(top + 9), X(50), Y(top + 9));
+            path.cubicTo(X(43), Y(top + 9), X(39.5f), Y(top + 4), X(41), Y(top - 6));
+            path.close();
+            shapeBand(c, petal, top + 5, shade);
+            Toon.line(paint, lw() * 0.7f);
+            c.drawLine(X(50), Y(top - 3), X(50), Y(top + 5), paint);
+            stitch(c, 43.5f, top - 1, 44, top + 4);
+        }
+    }
+
+    // ── 2 벚꽃 분재: 굽은 줄기 + 구름 모양 잎덩이, 피면 분홍 ──
+    private void drawCherry(Canvas c, float by, int stage) {
+        int trunk = faded(0xFFAE9075);
+        path.reset();
+        path.moveTo(X(50), Y(by));
+        path.cubicTo(X(43), Y(by - 10), X(58), Y(by - 18), X(51), Y(by - 30));
+        stemPath(c, 4.2f, trunk);
+        path.reset();
+        path.moveTo(X(52), Y(by - 20));
+        path.quadTo(X(60), Y(by - 24), X(65), Y(by - 30));
+        stemPath(c, 2.6f, trunk);
+        path.reset();
+        path.moveTo(X(49), Y(by - 14));
+        path.quadTo(X(41), Y(by - 17), X(36), Y(by - 24));
+        stemPath(c, 2.4f, trunk);
+        boolean bloom = stage == 5;
+        int canopy = faded(bloom ? 0xFFF7CBD2 : LEAF), canopyD = faded(bloom ? 0xFFEBAEB9 : LEAF_D);
+        float[][] blobs = {{35, by - 27, 8.5f}, {65, by - 33, 9}, {50, by - 38, 11}, {42, by - 42, 7.5f}, {58, by - 44, 7}};
+        Path clouds = new Path(), one = new Path();
+        for (float[] b : blobs) {
+            one.reset();
+            one.addCircle(X(b[0]), Y(b[1]), b[2] * u, Path.Direction.CW);
+            clouds.op(one, Path.Op.UNION);
+        }
+        path.set(clouds);
+        shapeBand(c, canopy, by - 31, canopyD);
+        Toon.fill(paint, bloom ? 0xFFFFFFFF : faded(0xFFF7CBD2));
+        float[][] dots = {{33, by - 28}, {40, by - 40}, {48, by - 34}, {55, by - 41}, {63, by - 34}, {67, by - 31}, {52, by - 45}, {44, by - 30}};
+        if (stage >= 4) for (float[] d : dots) c.drawCircle(X(d[0]), Y(d[1]), (bloom ? 1.1f : 1.4f) * u, paint);
+        stitch(c, 43, by - 46, 46.5f, by - 48);
+    }
+
+    // ── 3 장미: 둥근 잎 덤불 + 겹꽃 ──
+    private void drawRose(Canvas c, float by, int stage) {
+        stemLine(c, 50, by, 41, by - 26, -2, 2.4f);
+        stemLine(c, 50, by, 60, by - 28, 2, 2.4f);
+        stemLine(c, 50, by, 50, by - 36, 0, 2.6f);
+        float[][] lv = {{50, by, -70, 15}, {50, by, 70, 15}, {46, by - 12, -55, 14}, {54, by - 14, 55, 14},
+                {44, by - 22, -30, 12}, {57, by - 23, 35, 12}, {50, by - 27, -8, 11}};
+        for (int i = 0; i < lv.length; i++) leaf(c, lv[i][0], lv[i][1], lv[i][2], lv[i][3], lv[i][3] * 0.75f, i % 2 == 0 ? LEAF : LEAF_L);
+        int petal = faded(0xFFF0A9A9), shade = faded(0xFFDE8C8E);
+        float[][] heads = {{40, by - 27, 1.05f}, {61, by - 29, 1.05f}, {50, by - 39, 1.3f}};
+        for (float[] hd : heads) {
+            float x = hd[0], y = hd[1], k = hd[2];
+            if (stage == 4) {
+                oval(c, x - 3 * k, y - 6 * k, x + 3 * k, y + 1, petal);
+                leaf(c, x, y + 1, -35, 4 * k, 3 * k, LEAF);
+                leaf(c, x, y + 1, 35, 4 * k, 3 * k, LEAF);
+            } else if (stage == 5) {
+                path.reset();
+                path.addCircle(X(x), Y(y), 6.5f * k * u, Path.Direction.CW);
+                shapeBand(c, petal, y + 2.5f * k, shade);
+                Toon.line(paint, lw() * 0.7f);
+                rect.set(X(x - 3.8f * k), Y(y - 3.8f * k), X(x + 3.8f * k), Y(y + 3.8f * k));
+                c.drawArc(rect, 200, 250, false, paint);
+                rect.set(X(x - 1.8f * k), Y(y - 1.8f * k), X(x + 1.8f * k), Y(y + 1.8f * k));
+                c.drawArc(rect, 20, 250, false, paint);
+            }
+        }
+    }
+
+    // ── 4 라벤더: 가는 잎 다발 + 보라 꽃대 ──
+    private void drawLavender(Canvas c, float by, int stage) {
+        float[] angles = {-38, -24, -10, 6, 20, 34};
+        for (int i = 0; i < angles.length; i++) leaf(c, 50 + angles[i] * 0.1f, by, angles[i], 18 + (i % 2) * 5, 5.6f, i % 2 == 0 ? LEAF_D : LEAF);
+        if (stage < 4) return;
+        int flower = faded(stage == 5 ? 0xFFCDB8E8 : 0xFFC9D6B4), flowerD = faded(stage == 5 ? 0xFFB49CD8 : 0xFFAFBF97);
+        float[][] spikes = {{40, by - 34, -14}, {50, by - 42, 0}, {60, by - 35, 14}};
+        for (float[] s : spikes) {
+            float tx = s[0], ty = s[1];
+            stemLine(c, 50, by - 2, tx, ty + 10, s[2] * 0.1f, 1.8f);
+            for (int j = 0; j < 4; j++) {
+                float yy = ty + 9 - j * 4.6f, rw = 4.4f - j * 0.5f;
+                oval(c, tx - rw, yy - 3, tx + rw, yy + 2.4f, j % 2 == 0 ? flower : flowerD);
+            }
+        }
+    }
 
     private void drawWater(Canvas canvas) {
         float[] xs = {40, 50, 60};
@@ -390,13 +540,13 @@ public class PlantView extends View {
             int alpha = (int) (255 * Math.min(1f, (1f - local) * 3f));
             path.reset();
             path.moveTo(X(xs[i]), Y(y - 6));
-            path.quadTo(X(xs[i] + 3.2f), Y(y - 0.5f), X(xs[i]), Y(y + 2.6f));
-            path.quadTo(X(xs[i] - 3.2f), Y(y - 0.5f), X(xs[i]), Y(y - 6));
+            path.quadTo(X(xs[i] + 3.4f), Y(y - 0.5f), X(xs[i]), Y(y + 2.8f));
+            path.quadTo(X(xs[i] - 3.4f), Y(y - 0.5f), X(xs[i]), Y(y - 6));
             path.close();
-            Toon.fill(paint, Toon.SKY_SHADE);
+            Toon.fill(paint, 0xFFBFDCE6);
             paint.setAlpha(alpha);
             canvas.drawPath(path, paint);
-            Toon.line(paint, 1f * u);
+            Toon.line(paint, lw() * 0.8f);
             paint.setAlpha(alpha);
             canvas.drawPath(path, paint);
             paint.setAlpha(255);
