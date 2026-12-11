@@ -53,7 +53,9 @@ public class GrowthLogActivity extends AppCompatActivity {
             public boolean setViewValue(View view, Cursor cursor, int columnIndex) {
                 String col = cursor.getColumnName(columnIndex);
                 if (col.equals("kind")) {
-                    ((ImageView) view).setImageResource(kindIcon(cursor.getString(columnIndex)));
+                    String k = cursor.getString(columnIndex);
+                    // 아이콘 대신 종류별 파스텔 점 하나만
+                    view.setBackgroundTintList(android.content.res.ColorStateList.valueOf(getColor(kindColor(k))));
                     return true;
                 } else if (col.equals("habit_name")) {
                     String kind = cursor.getString(cursor.getColumnIndexOrThrow("kind"));
@@ -81,6 +83,14 @@ public class GrowthLogActivity extends AppCompatActivity {
             }
             @Override public void onNothingSelected(AdapterView<?> parent) { }
         });
+    }
+
+    /** 경험치 종류마다 다른 파스텔 원: 물=하늘, 메모=버터, 연속=복숭아, 개화=라일락 */
+    private static int kindColor(String kind) {
+        if (HabitDbHelper.XP_MEMO.equals(kind)) return R.color.butter;
+        if (HabitDbHelper.XP_STREAK.equals(kind)) return R.color.peach;
+        if (HabitDbHelper.XP_BLOOM.equals(kind)) return R.color.lilac;
+        return R.color.sky;
     }
 
     static int kindIcon(String kind) {

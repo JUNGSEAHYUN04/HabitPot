@@ -2,4 +2,12 @@
 <resources>
     <!-- 메인 화면 베란다 장면 높이 (태블릿은 values-sw600dp 에서 더 크게) -->
     <dimen name="veranda_height">132dp</dimen>
+    <!-- 여백 위계: 4 / 8 / 12 / 16 / 24 / 32 -->
+    <dimen name="space_xs">4dp</dimen>   <!-- 글자와 바로 붙는 설명 -->
+    <dimen name="space_s">8dp</dimen>    <!-- 같은 묶음 안 요소 사이 -->
+    <dimen name="space_m">12dp</dimen>   <!-- 섹션 제목과 내용 사이, 카드 사이 -->
+    <dimen name="space_l">16dp</dimen>   <!-- 카드 안쪽 여백 -->
+    <dimen name="space_xl">24dp</dimen>  <!-- 섹션과 섹션 사이 -->
+    <dimen name="space_xxl">32dp</dimen> <!-- 화면 맨 아래 주 버튼 위 -->
+    <dimen name="screen_padding">20dp</dimen>
 </resources>

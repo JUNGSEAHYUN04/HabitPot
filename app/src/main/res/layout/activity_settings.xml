@@ -50,9 +50,6 @@
                     android:id="@+id/swReminder"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:drawableStart="@drawable/ic_bell"
-                    android:drawablePadding="12dp"
-                    android:drawableTint="@color/leaf"
                     android:minHeight="56dp"
                     android:paddingStart="10dp"
                     android:paddingEnd="8dp"
@@ -64,8 +61,7 @@
                 <Button
                     android:id="@+id/btnTime"
                     style="@style/SettingRow"
-                    android:layout_marginTop="6dp"
-                    android:drawableStart="@drawable/ic_clock_row" />
+                    android:layout_marginTop="6dp" />
             </LinearLayout>
 
             <TextView
@@ -74,8 +70,7 @@
 
             <Button
                 android:id="@+id/btnGoal"
-                style="@style/SettingRow"
-                android:drawableStart="@drawable/ic_target" />
+                style="@style/SettingRow" />
 
             <LinearLayout
                 android:id="@+id/btnClearAll"
@@ -83,10 +78,6 @@
                 android:layout_marginTop="40dp"
                 android:background="@drawable/bg_danger">
 
-                <ImageView
-                    style="@style/IconButton.Icon"
-                    android:src="@drawable/ic_trash"
-                    app:tint="@color/danger" />
 
                 <TextView
                     style="@style/IconButton.Text"
