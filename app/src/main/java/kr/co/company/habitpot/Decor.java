@@ -126,13 +126,13 @@ public final class Decor {
     private static final float DW = 1.1f;    // 흰 점선 굵기
 
     // 팔레트 (레퍼런스에서 뽑은 바랜 파스텔)
-    static final int WOOD = 0xFFC4A98C, WOOD_D = 0xFFAA8F74, WOOD_L = 0xFFDCC8B0;
-    static final int RATTAN = 0xFFEFD9AE, RATTAN_D = 0xFFD2B585;
+    static final int WOOD = 0xFFE2C9AE, WOOD_D = 0xFFCDB091, WOOD_L = 0xFFF0E0CC;
+    static final int RATTAN = 0xFFF7E6C4, RATTAN_D = 0xFFE0C79C;
     static final int CREAM = 0xFFFFFAEF, CREAM_D = 0xFFEDE3CD;
-    static final int BUTTER = 0xFFF7D978, BUTTER_D = 0xFFE6C05A;
-    static final int SAGE = 0xFFB5CC88, SAGE_D = 0xFF97B26D, SAGE_L = 0xFFCADDA6;
-    static final int GLASS = 0xFFDDEDF0, WATER = 0xFFBFDCE6;
-    static final int PINK = 0xFFF3C3C3, PEACH = 0xFFF2B590;
+    static final int BUTTER = 0xFFFCE3A0, BUTTER_D = 0xFFF2CF7C;
+    static final int SAGE = 0xFFC6E0A8, SAGE_D = 0xFFA9CC88, SAGE_L = 0xFFDCEEC4;
+    static final int GLASS = 0xFFE6F4F8, WATER = 0xFFCDE6F5;
+    static final int PINK = 0xFFF9CDD3, PEACH = 0xFFF8C2A4;
 
     public void draw(Canvas c, Paint p, Path path, RectF r) {
         p.setStyle(Paint.Style.FILL);
@@ -237,7 +237,7 @@ public final class Decor {
         Toon.fill(p, SAGE);
         c.drawPath(path, p);
         Toon.line(p, LW);
-        p.setColor(0xFF7E9A5C);
+        p.setColor(Toon.LINE);
         c.drawPath(path, p);
         // 잎맥: 가운데에서 네 갈래
         Toon.line(p, LW * 0.8f);
@@ -431,7 +431,7 @@ public final class Decor {
 
     // ── 바닥 소품 ──
     private void drawCan(Canvas c, Paint p, Path path, RectF r) {
-        int can = 0xFFC3DAE6, canD = 0xFFA5C3D2;
+        int can = 0xFFCDE6F5, canD = 0xFFB0D2E8;
         floorShadow(c, p, r, 6, 28, 26.5f);
         // 손잡이
         r.set(12, 4, 25, 17);
@@ -531,7 +531,7 @@ public final class Decor {
 
     // ── 벽 ──
     private void drawWindow(Canvas c, Paint p, Path path, RectF r) {
-        int frame = 0xFFF2C88A;
+        int frame = 0xFFFCDDA8;
         path.reset();
         path.moveTo(2, 34);
         path.lineTo(2, 15);
