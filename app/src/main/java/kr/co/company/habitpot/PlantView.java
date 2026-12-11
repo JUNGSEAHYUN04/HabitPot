@@ -170,6 +170,7 @@ public class PlantView extends View {
         canvas.restore();
 
         drawPot(canvas);
+        drawFace(canvas);
         if (waterProgress > 0f && waterProgress < 1f) drawWater(canvas);
     }
 
@@ -208,7 +209,7 @@ public class PlantView extends View {
     }
 
     /** 게임풍 외곽선: 방금 채운 path 를 갈색 선으로 한 번 더 그린다 */
-    private static final int OUTLINE = 0xFF6B4A32;
+    private static final int OUTLINE = 0xFF7B5640;
     private static final float OUTLINE_W = 1.8f;
 
     private void outline(Canvas canvas) {
@@ -217,6 +218,53 @@ public class PlantView extends View {
         paint.setStrokeWidth(OUTLINE_W * u);
         paint.setColor(OUTLINE);
         canvas.drawPath(path, paint);
+        paint.setStyle(Paint.Style.FILL);
+    }
+
+    /** 화분 얼굴: 건강하면 웃고, 목마르면 입을 동그랗게 + 땀방울, 시들면 눈을 감고 시무룩 */
+    private void drawFace(Canvas canvas) {
+        float ey = 85.5f;
+        paint.setStyle(Paint.Style.FILL);
+        // 볼터치
+        paint.setColor(0x66FF8FA3);
+        rect.set(X(35.5f), Y(88), X(41.5f), Y(91.2f));
+        canvas.drawOval(rect, paint);
+        rect.set(X(58.5f), Y(88), X(64.5f), Y(91.2f));
+        canvas.drawOval(rect, paint);
+        paint.setColor(OUTLINE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        if (health == HEALTH_WILTED) {
+            // 감은 눈 (∩ 모양 대신 짧은 선)
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeWidth(1.4f * u);
+            canvas.drawLine(X(42), Y(ey), X(46), Y(ey + 1), paint);
+            canvas.drawLine(X(58), Y(ey), X(54), Y(ey + 1), paint);
+            rect.set(X(46.5f), Y(90.5f), X(53.5f), Y(94.5f));
+            canvas.drawArc(rect, 200, 140, false, paint);           // 시무룩한 입
+        } else {
+            canvas.drawCircle(X(44), Y(ey), 1.7f * u, paint);
+            canvas.drawCircle(X(56), Y(ey), 1.7f * u, paint);
+            paint.setColor(0xFFFFFFFF);
+            canvas.drawCircle(X(44.6f), Y(ey - 0.6f), 0.55f * u, paint);
+            canvas.drawCircle(X(56.6f), Y(ey - 0.6f), 0.55f * u, paint);
+            paint.setColor(OUTLINE);
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeWidth(1.4f * u);
+            if (health == HEALTH_THIRSTY) {
+                canvas.drawCircle(X(50), Y(90.5f), 1.3f * u, paint);   // "오" 입
+                // 땀방울
+                paint.setStyle(Paint.Style.FILL);
+                paint.setColor(0xFF8FD0F2);
+                path.reset();
+                path.moveTo(X(66), Y(78.5f));
+                path.quadTo(X(68.6f), Y(82.5f), X(66), Y(83.2f));
+                path.quadTo(X(63.4f), Y(82.5f), X(66), Y(78.5f));
+                canvas.drawPath(path, paint);
+            } else {
+                rect.set(X(47), Y(87.6f), X(53), Y(91.6f));
+                canvas.drawArc(rect, 20, 140, false, paint);            // 웃는 입
+            }
+        }
         paint.setStyle(Paint.Style.FILL);
     }
 

@@ -264,6 +264,10 @@ public class VerandaView extends ViewGroup {
         paint.setColor(0xFFF9E3C6);
         c.drawRect(X(93), Y(floorBack - 26), w, h, paint);
 
+        // 몽실몽실 구름
+        drawCloud(c, 89f, floorBack - 46f, 1f);
+        drawCloud(c, 96f, floorBack - 30f, 0.75f);
+
         // 오른쪽 천장 슬래브
         paint.setColor(0xFFEBD9BE);
         path.reset();
@@ -300,6 +304,14 @@ public class VerandaView extends ViewGroup {
         c.drawRect(X(WALL_L), Y(backTop), X(WALL_R), Y(backTop + 0.6f), paint);
         c.drawRect(X(WALL_L), Y(backTop), X(WALL_L + 0.6f), Y(floorBack), paint);
         c.drawRect(X(WALL_R - 0.6f), Y(backTop), X(WALL_R), Y(floorBack), paint);
+        // 작은 물방울무늬 벽지
+        paint.setColor(0x22E3A877);
+        boolean odd = false;
+        for (float y = backTop + 4f; y < floorBack - 3f; y += 5f) {
+            for (float x = WALL_L + (odd ? 5.5f : 3f); x < WALL_R - 1.5f; x += 5f)
+                c.drawCircle(X(x), Y(y), 0.55f * u, paint);
+            odd = !odd;
+        }
         // 오른쪽에서 비스듬히 들어오는 햇살
         paint.setColor(0x26FFE3A0);
         drawQuad(c, WALL_R, backTop + 8f, WALL_R, backTop + 30f, 46f, floorBack, 30f, floorBack);
@@ -351,7 +363,131 @@ public class VerandaView extends ViewGroup {
         c.drawPath(path, paint);
 
         drawRailing(c, bottom);
+        drawWallFrame(c);
+        drawFloorFlowers(c);
+        drawBunting(c);
         drawHangingIvy(c);
+        drawSparkles(c);
+    }
+
+    private void drawCloud(Canvas c, float cx, float cy, float k) {
+        paint.setStyle(Paint.Style.FILL);
+        paint.setColor(0xF2FFFFFF);
+        c.drawCircle(X(cx - 3.2f * k), Y(cy + 0.6f * k), 2.6f * k * u, paint);
+        c.drawCircle(X(cx), Y(cy - 0.8f * k), 3.4f * k * u, paint);
+        c.drawCircle(X(cx + 3.4f * k), Y(cy + 0.6f * k), 2.4f * k * u, paint);
+        rect.set(X(cx - 5.6f * k), Y(cy), X(cx + 5.6f * k), Y(cy + 3f * k));
+        c.drawRoundRect(rect, 1.5f * k * u, 1.5f * k * u, paint);
+    }
+
+    /** 왼쪽 옆벽의 작은 하트 액자 */
+    private void drawWallFrame(Canvas c) {
+        float l = 4f, t = floorBack - 44f, r = 12f, b = floorBack - 35f;
+        if (t < visTop + 2f) return;
+        paint.setStyle(Paint.Style.FILL);
+        paint.setColor(0xFFE9C79A);
+        rect.set(X(l), Y(t), X(r), Y(b));
+        c.drawRoundRect(rect, 1.2f * u, 1.2f * u, paint);
+        paint.setColor(0xFFFFFBF2);
+        rect.set(X(l + 1.2f), Y(t + 1.2f), X(r - 1.2f), Y(b - 1.2f));
+        c.drawRoundRect(rect, 0.6f * u, 0.6f * u, paint);
+        stroke(c);
+        rect.set(X(l), Y(t), X(r), Y(b));
+        c.drawRoundRect(rect, 1.2f * u, 1.2f * u, paint);
+        paint.setStyle(Paint.Style.FILL);
+        // 하트
+        float cx = (l + r) / 2f, cy = (t + b) / 2f + 0.3f;
+        paint.setColor(0xFFF59AAE);
+        c.drawCircle(X(cx - 1f), Y(cy - 0.7f), 1.1f * u, paint);
+        c.drawCircle(X(cx + 1f), Y(cy - 0.7f), 1.1f * u, paint);
+        path.reset();
+        path.moveTo(X(cx - 2.05f), Y(cy - 0.4f));
+        path.lineTo(X(cx + 2.05f), Y(cy - 0.4f));
+        path.lineTo(X(cx), Y(cy + 2f));
+        path.close();
+        c.drawPath(path, paint);
+    }
+
+    /** 바닥과 벽이 만나는 곳의 작은 꽃·풀 */
+    private void drawFloorFlowers(Canvas c) {
+        float[] xs = {18.5f, 21.5f, 77f};
+        int[] petals = {0xFFF59AAE, 0xFFFFD66B, 0xFFB9DDF5};
+        for (int f = 0; f < xs.length; f++) {
+            float x = xs[f], y = floorBack + 0.6f;
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeWidth(0.35f * u);
+            paint.setColor(0xFF7DB86A);
+            c.drawLine(X(x), Y(y), X(x), Y(y - 3f), paint);
+            paint.setStyle(Paint.Style.FILL);
+            paint.setColor(0xFF8BC77A);
+            rect.set(X(x - 1.6f), Y(y - 1.6f), X(x), Y(y - 0.6f));
+            c.drawOval(rect, paint);
+            paint.setColor(petals[f]);
+            for (int i = 0; i < 5; i++) {
+                double a = Math.PI * 2 * i / 5;
+                c.drawCircle(X(x + (float) Math.cos(a) * 0.9f), Y(y - 3.6f + (float) Math.sin(a) * 0.9f), 0.65f * u, paint);
+            }
+            paint.setColor(0xFFFFF2B0);
+            c.drawCircle(X(x), Y(y - 3.6f), 0.45f * u, paint);
+        }
+    }
+
+    /** 타공판 아래로 늘어진 알록달록 가랜드 */
+    private void drawBunting(Canvas c) {
+        float y0 = (hasPeg ? pegBottom : topBoard - shelfPot - 4f) + 2f;
+        if (y0 < visTop + 1f) return;
+        float l = WALL_L + 1f, r = WALL_R - 1f, sag = 2.5f;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(Math.max(1f, 0.25f * u));
+        paint.setColor(0xFF9C7A5E);
+        path.reset();
+        path.moveTo(X(l), Y(y0));
+        path.quadTo(X((l + r) / 2f), Y(y0 + sag * 2f), X(r), Y(y0));
+        c.drawPath(path, paint);
+        int[] colors = {0xFFF6B6C1, 0xFFFFE08A, 0xFFB5E3C3, 0xFFB9DDF5};
+        int n = 9;
+        for (int i = 0; i < n; i++) {
+            float t = (i + 0.5f) / n, x = l + (r - l) * t;
+            float y = y0 + sag * 4f * t * (1f - t);      // 늘어진 줄 위의 높이
+            path.reset();
+            path.moveTo(X(x - 2f), Y(y));
+            path.lineTo(X(x + 2f), Y(y));
+            path.lineTo(X(x), Y(y + 3.4f));
+            path.close();
+            paint.setStyle(Paint.Style.FILL);
+            paint.setColor(colors[i % colors.length]);
+            c.drawPath(path, paint);
+            stroke(c);
+            paint.setStrokeWidth(Math.max(1f, 0.25f * u));
+            c.drawPath(path, paint);
+        }
+        paint.setStyle(Paint.Style.FILL);
+    }
+
+    /** 햇빛 속 반짝이 */
+    private void drawSparkles(Canvas c) {
+        float[][] at = {{58f, floorBack + 8f, 1f}, {40f, floorBack + 16f, 0.7f}, {70f, floorBack - 20f, 0.8f}, {34f, floorBack - 6f, 0.6f}};
+        paint.setStyle(Paint.Style.FILL);
+        paint.setColor(0xE6FFFFFF);
+        for (float[] a : at) {
+            float x = a[0], y = a[1], k = a[2] * 1.6f;
+            if (y < visTop) continue;
+            path.reset();
+            path.moveTo(X(x), Y(y - k));
+            path.quadTo(X(x), Y(y), X(x + k), Y(y));
+            path.quadTo(X(x), Y(y), X(x), Y(y + k));
+            path.quadTo(X(x), Y(y), X(x - k), Y(y));
+            path.quadTo(X(x), Y(y), X(x), Y(y - k));
+            c.drawPath(path, paint);
+        }
+    }
+
+    /** 외곽선 붓 준비 */
+    private void stroke(Canvas c) {
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeWidth(Math.max(1.5f, 0.4f * u));
+        paint.setColor(OUTLINE);
     }
 
     /** 왼쪽 위 천장에 매달린 덩굴 화분 (장식, 누를 수 없음) */
@@ -437,8 +573,10 @@ public class VerandaView extends ViewGroup {
         paint.setStyle(Paint.Style.FILL);
         paint.setColor(0xFFFFFBF2);
         rect.set(X(l), Y(pegTop), X(r), Y(pegBottom));
-        c.drawRect(rect, paint);
-        strokeRect(c, l, pegTop, r, pegBottom);
+        c.drawRoundRect(rect, 1.6f * u, 1.6f * u, paint);
+        stroke(c);
+        c.drawRoundRect(rect, 1.6f * u, 1.6f * u, paint);
+        paint.setStyle(Paint.Style.FILL);
         paint.setColor(0xFFE2D2BA);
         for (float y = pegTop + 2f; y < pegBottom - 1f; y += 2.6f)
             for (float x = l + 2f; x < r - 1f; x += 2.6f) c.drawCircle(X(x), Y(y), 0.32f * u, paint);
@@ -468,32 +606,33 @@ public class VerandaView extends ViewGroup {
         rect.set(X(l - 1), Y(floorBack - 0.5f), X(r + 2), Y(floorBack + 2.2f));
         c.drawOval(rect, paint);
         // 기둥
-        paint.setColor(0xFFC08E55);
-        c.drawRect(X(l + 0.5f), Y(topBoard - 1f), X(l + 2.2f), Y(floorBack + 0.8f), paint);
-        c.drawRect(X(r - 2.2f), Y(topBoard - 1f), X(r - 0.5f), Y(floorBack + 0.8f), paint);
-        strokeRect(c, l + 0.5f, topBoard - 1f, l + 2.2f, floorBack + 0.8f);
-        strokeRect(c, r - 2.2f, topBoard - 1f, r - 0.5f, floorBack + 0.8f);
+        float pr = 0.8f * u;
+        for (float px : new float[]{l + 0.5f, r - 2.2f}) {
+            paint.setColor(0xFFD3A26C);
+            rect.set(X(px), Y(topBoard - 1f), X(px + 1.7f), Y(floorBack + 0.8f));
+            c.drawRoundRect(rect, pr, pr, paint);
+            stroke(c);
+            c.drawRoundRect(rect, pr, pr, paint);
+            paint.setStyle(Paint.Style.FILL);
+        }
         for (int k = 0; k < tiers; k++) drawBoard(c, l, r, floorBack - 3f - k * tierGap, 2.2f);
     }
 
     /** 게임풍 외곽선 (갈색) */
-    private static final int OUTLINE = 0xFF6B4A32;
-
-    private void strokeRect(Canvas c, float l, float t, float r, float b) {
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeWidth(Math.max(1.5f, 0.45f * u));
-        paint.setColor(OUTLINE);
-        c.drawRect(X(l), Y(t), X(r), Y(b), paint);
-        paint.setStyle(Paint.Style.FILL);
-    }
+    private static final int OUTLINE = 0xFF7B5640;
 
     private void drawBoard(Canvas c, float l, float r, float y, float thick) {
-        paint.setColor(0xFFE6BF86);
-        c.drawRect(X(l), Y(y - 1.2f), X(r), Y(y), paint);        // 윗면
-        paint.setColor(0xFFCF9F62);
-        c.drawRect(X(l), Y(y), X(r), Y(y + thick), paint);        // 앞면
-        strokeRect(c, l, y - 1.2f, r, y + thick);
+        float rr = 0.9f * u;
+        paint.setColor(0xFFEFCC98);
+        rect.set(X(l), Y(y - 1.2f), X(r), Y(y + thick));
+        c.drawRoundRect(rect, rr, rr, paint);                     // 윗면
+        paint.setColor(0xFFDDB07A);
+        rect.set(X(l), Y(y), X(r), Y(y + thick));
+        c.drawRoundRect(rect, rr, rr, paint);                     // 앞면
+        stroke(c);
+        rect.set(X(l), Y(y - 1.2f), X(r), Y(y + thick));
+        c.drawRoundRect(rect, rr, rr, paint);
+        paint.setStyle(Paint.Style.FILL);
         paint.setColor(0x14000000);
         c.drawRect(X(l), Y(y + thick), X(r), Y(y + thick + 0.8f), paint);
     }
@@ -577,6 +716,11 @@ public class VerandaView extends ViewGroup {
             path.lineTo(cx + 0.4f * s, cy + r - 0.4f * s);
             path.close();
             c.drawPath(path, paint);
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeWidth(Math.max(1.2f, 0.9f * s));
+            paint.setColor(OUTLINE);
+            c.drawCircle(cx, cy, r, paint);
+            paint.setStyle(Paint.Style.FILL);
             paint.setColor(0xFF6FB3E0);
             path.reset();
             path.moveTo(cx, cy - 2.6f * s);

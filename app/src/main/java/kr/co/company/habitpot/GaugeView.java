@@ -58,10 +58,15 @@ public class GaugeView extends View {
             paint.setColor(0x55FFFFFF);
             rect.set(pad + 2 * d, bottom - full * progress + 3 * d, pad + 4.5f * d, bottom - 3 * d);
             if (rect.height() > 0) c.drawRoundRect(rect, 2 * d, 2 * d, paint);
+            // 보글보글 기포
+            float wt = bottom - full * progress;
+            paint.setColor(0xB3FFFFFF);
+            if (bottom - wt > 18 * d) c.drawCircle(w * 0.6f, bottom - (bottom - wt) * 0.35f, 2.2f * d, paint);
+            if (bottom - wt > 30 * d) c.drawCircle(w * 0.42f, bottom - (bottom - wt) * 0.7f, 1.5f * d, paint);
         }
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeWidth(2 * d);
-        paint.setColor(0xFF6B4A32);
+        paint.setColor(0xFF7B5640);
         rect.set(in, top + in, w - in, h - in);
         c.drawRoundRect(rect, r - in, r - in, paint);
 
@@ -76,7 +81,7 @@ public class GaugeView extends View {
         c.drawPath(path, paint);
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeWidth(1.8f * d);
-        paint.setColor(0xFF6B4A32);
+        paint.setColor(0xFF7B5640);
         c.drawPath(path, paint);
     }
 }

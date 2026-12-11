@@ -2,9 +2,9 @@
 <!-- 아이템 슬롯 그림: 물뿌리개 (물 주기) -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="36dp" android:height="36dp" android:viewportWidth="48" android:viewportHeight="48">
-    <path android:fillColor="#00000000" android:strokeColor="#6B4A32" android:strokeWidth="2.2" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M14,20C14,10 30,10 30,20" />
-    <path android:fillColor="#8CC8EC" android:strokeColor="#6B4A32" android:strokeWidth="2.2" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M32,25L42,15L45,18L34,32Z" />
-    <path android:fillColor="#9ED3F2" android:strokeColor="#6B4A32" android:strokeWidth="2.2" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M11,20h22v17a4,4 0,0 1,-4 4h-14a4,4 0,0 1,-4 -4z" />
+    <path android:fillColor="#00000000" android:strokeColor="#7B5640" android:strokeWidth="2.2" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M14,20C14,10 30,10 30,20" />
+    <path android:fillColor="#8CC8EC" android:strokeColor="#7B5640" android:strokeWidth="2.2" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M32,25L42,15L45,18L34,32Z" />
+    <path android:fillColor="#9ED3F2" android:strokeColor="#7B5640" android:strokeWidth="2.2" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M11,20h22v17a4,4 0,0 1,-4 4h-14a4,4 0,0 1,-4 -4z" />
     <path android:fillColor="#FFFFFF" android:fillAlpha="0.6" android:pathData="M15,24h3v12h-3z" />
-    <path android:fillColor="#7EC3EA" android:strokeColor="#6B4A32" android:strokeWidth="2.2" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M41,13l3,-3l4,4l-3,3z" />
+    <path android:fillColor="#7EC3EA" android:strokeColor="#7B5640" android:strokeWidth="2.2" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M41,13l3,-3l4,4l-3,3z" />
 </vector>
