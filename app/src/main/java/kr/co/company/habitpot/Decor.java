@@ -49,16 +49,12 @@ public final class Decor {
     /** 해금 레벨 순서 */
     public static final List<Decor> ALL = Arrays.asList(
             new Decor("rug_stripe", "클로버 러그", SLOT_RUG, 2, "네잎클로버 모양 초록 러그", 46, 70, 100, 44),
-            new Decor("chair", "라탄 의자", SLOT_LEFT, 3, "물 주고 잠깐 쉬어 가는 의자", 8, 44, 44, 52),
             new Decor("lights", "전구 줄 조명", SLOT_HANG, 4, "베란다 위에 반짝이는 전구", 0, 0, 200, 22),
             new Decor("can", "물뿌리개", SLOT_RIGHT, 5, "꾸준한 정원사의 필수품", 168, 70, 30, 28),
             new Decor("window", "아치 창문", SLOT_WALL, 5, "꽃이 내다보이는 창", 82, 4, 36, 36),
             new Decor("balloon", "유리 풍경", SLOT_HANG, 6, "바람이 불면 딸랑", 160, 2, 28, 46),
-            new Decor("cat", "버섯 스툴", SLOT_PET, 7, "노란 버섯 의자 두 개", 146, 76, 40, 24),
-            new Decor("sofa", "라탄 흔들의자", SLOT_LEFT, 8, "초록 쿠션 흔들의자", 2, 48, 54, 48),
             new Decor("birdhouse", "아이비 걸이 화분", SLOT_WALL, 8, "늘어진 아이비 덩굴", 86, 2, 30, 40),
             new Decor("rug_flower", "꽃 러그", SLOT_RUG, 9, "꽃을 피운 정원사의 러그", 46, 70, 100, 44),
-            new Decor("fountain", "금붕어 어항", SLOT_RIGHT, 9, "작은 장 위의 금붕어", 154, 54, 40, 44),
             new Decor("star_lamp", "나무 벽등", SLOT_HANG, 10, "밤에도 따뜻한 불빛", 166, 0, 24, 42),
             new Decor("puppy", "비글 강아지", SLOT_PET, 10, "베란다를 지키는 친구", 146, 72, 26, 24));
 
@@ -140,16 +136,12 @@ public final class Decor {
         switch (id) {
             case "rug_stripe": drawCloverRug(c, p, path, r); break;
             case "rug_flower": drawFlowerRug(c, p, path, r); break;
-            case "chair": drawRattanChair(c, p, path, r); break;
-            case "sofa": drawRocker(c, p, path, r); break;
             case "lights": drawLights(c, p, path, r); break;
             case "balloon": drawChime(c, p, path, r); break;
             case "star_lamp": drawWallLamp(c, p, path, r); break;
             case "can": drawCan(c, p, path, r); break;
-            case "fountain": drawFishbowl(c, p, path, r); break;
             case "window": drawWindow(c, p, path, r); break;
             case "birdhouse": drawIvyBasket(c, p, path, r); break;
-            case "cat": drawMushrooms(c, p, path, r); break;
             case "puppy": drawPuppy(c, p, path, r); break;
             default: break;
         }
@@ -268,90 +260,6 @@ public final class Decor {
     }
 
     // ── 의자 ──
-    private void drawRattanChair(Canvas c, Paint p, Path path, RectF r) {
-        floorShadow(c, p, r, 6, 38, 49);
-        // 다리
-        path.reset(); path.moveTo(10, 38); path.lineTo(9, 48); bar(c, p, path, 3.2f, WOOD_D);
-        path.reset(); path.moveTo(34, 38); path.lineTo(35, 48); bar(c, p, path, 3.2f, WOOD_D);
-        // 등받이: 나무 틀 + 라탄 격자
-        path.reset();
-        r.set(8, 4, 36, 32);
-        path.addRoundRect(r, 7, 7, Path.Direction.CW);
-        shape(c, p, path, WOOD);
-        path.reset();
-        r.set(11.5f, 7.5f, 32.5f, 29);
-        path.addRoundRect(r, 4.5f, 4.5f, Path.Direction.CW);
-        Toon.fill(p, RATTAN);
-        c.drawPath(path, p);
-        lattice(c, p, path, 11, 7, 33, 29, 5.5f);
-        Toon.line(p, LW * 0.8f);
-        c.drawPath(path, p);
-        // 앉는 판: 윗면 밝게, 앞면 띠
-        path.reset();
-        r.set(5, 27, 39, 39);
-        path.addRoundRect(r, 4, 4, Path.Direction.CW);
-        shapeBand(c, p, path, WOOD_L, 34, WOOD);
-        stitch(c, p, 9, 30, 35, 30);
-        // 팔걸이
-        box(c, p, r, 2.5f, 22, 9.5f, 36, 3.5f, WOOD);
-        box(c, p, r, 34.5f, 22, 41.5f, 36, 3.5f, WOOD);
-        // 아이비 몇 잎
-        ivyLeaf(c, p, path, 10, 7, 5.2f, -40, 0);
-        ivyLeaf(c, p, path, 8.5f, 12, 4.6f, -100, 1);
-        ivyLeaf(c, p, path, 15, 4.5f, 4.4f, 20, 2);
-        ivyLeaf(c, p, path, 40, 30, 4.6f, 120, 0);
-    }
-
-    private void drawRocker(Canvas c, Paint p, Path path, RectF r) {
-        floorShadow(c, p, r, 6, 50, 45);
-        // 흔들 받침
-        path.reset();
-        path.moveTo(3, 38);
-        path.quadTo(26, 47, 51, 36);
-        bar(c, p, path, 3f, WOOD_D);
-        path.reset(); path.moveTo(13, 34); path.lineTo(12, 41.5f); bar(c, p, path, 3f, WOOD_D);
-        path.reset(); path.moveTo(38, 34); path.lineTo(40, 40.5f); bar(c, p, path, 3f, WOOD_D);
-        // 기울어진 등받이
-        c.save();
-        c.rotate(16, 38, 20);
-        path.reset();
-        r.set(27, 2, 49, 34);
-        path.addRoundRect(r, 6, 6, Path.Direction.CW);
-        shape(c, p, path, WOOD);
-        path.reset();
-        r.set(30.5f, 5.5f, 45.5f, 31);
-        path.addRoundRect(r, 4, 4, Path.Direction.CW);
-        Toon.fill(p, RATTAN);
-        c.drawPath(path, p);
-        lattice(c, p, path, 30, 5, 46, 31, 5f);
-        Toon.line(p, LW * 0.8f);
-        c.drawPath(path, p);
-        // 초록 쿠션 + 흰 꽃
-        path.reset();
-        r.set(29, 9, 46, 30);
-        path.addRoundRect(r, 6, 6, Path.Direction.CW);
-        shapeBand(c, p, path, SAGE, 25, SAGE_D);
-        Toon.flower(c, p, 37.5f, 18.5f, 2.2f, 0xFFFFFFFF, LW * 0.5f);
-        c.restore();
-        // 앉는 판
-        path.reset();
-        path.moveTo(7, 27);
-        path.lineTo(39, 29);
-        path.quadTo(42, 29.5f, 41.5f, 32);
-        path.lineTo(41, 35.5f);
-        path.lineTo(7, 33.5f);
-        path.quadTo(4.5f, 33, 5, 30);
-        path.close();
-        shapeBand(c, p, path, WOOD_L, 31.5f, WOOD);
-        // 팔걸이
-        path.reset();
-        r.set(4, 20.5f, 34, 25.5f);
-        path.addRoundRect(r, 2.5f, 2.5f, Path.Direction.CW);
-        shape(c, p, path, WOOD);
-        box(c, p, r, 6, 24, 10, 30, 1.5f, WOOD);
-        stitch(c, p, 8, 22.2f, 30, 22.2f);
-    }
-
     // ── 매다는 것 ──
     private void drawLights(Canvas c, Paint p, Path path, RectF r) {
         Toon.line(p, LW * 0.7f);
@@ -464,69 +372,6 @@ public final class Decor {
         c.drawCircle(19.4f, 17.5f, 1.1f, p);
         path.reset(); path.moveTo(16.5f, 17.9f); path.lineTo(20.5f, 17.9f); path.lineTo(18.5f, 20.2f); path.close();
         c.drawPath(path, p);
-    }
-
-    private void drawFishbowl(Canvas c, Paint p, Path path, RectF r) {
-        floorShadow(c, p, r, 4, 36, 43);
-        // 작은 흰 장
-        Toon.circle(c, p, 8, 41, 2.2f, BUTTER_D, LW * 0.7f);
-        Toon.circle(c, p, 32, 41, 2.2f, BUTTER_D, LW * 0.7f);
-        path.reset();
-        r.set(3, 23, 37, 40);
-        path.addRoundRect(r, 3, 3, Path.Direction.CW);
-        shapeBand(c, p, path, CREAM, 35.5f, WOOD);
-        stitch(c, p, 6.5f, 26.5f, 33.5f, 26.5f);
-        box(c, p, r, 8, 29, 22, 34, 1.6f, CREAM_D);
-        Toon.circle(c, p, 27.5f, 31.5f, 1.3f, BUTTER_D, LW * 0.5f);
-        // 어항: 둥근 유리 + 물 + 금붕어
-        path.reset();
-        r.set(8, 3, 32, 25);
-        path.addOval(r, Path.Direction.CW);
-        Toon.fill(p, GLASS);
-        c.drawPath(path, p);
-        bandBelow(c, p, path, 10.5f, WATER);
-        int save = c.save();
-        c.clipPath(path);
-        Toon.line(p, LW * 0.6f);
-        p.setColor(0xFF9EC4D2);
-        c.drawLine(6, 10.5f, 34, 10.5f, p);
-        c.restoreToCount(save);
-        // 금붕어
-        path.reset();
-        path.moveTo(24.5f, 16); path.lineTo(28, 13.3f); path.lineTo(28, 18.7f); path.close();
-        Toon.shape(c, p, path, PEACH, LW * 0.6f);
-        r.set(15.5f, 13.4f, 25, 18.6f);
-        Toon.oval(c, p, r, PEACH, LW * 0.6f);
-        Toon.fill(p, Toon.LINE);
-        c.drawCircle(18, 15.6f, 0.7f, p);
-        // 수초
-        Toon.line(p, LW * 0.7f);
-        p.setColor(SAGE_D);
-        c.drawLine(12.5f, 23, 12, 17.5f, p);
-        c.drawLine(14.5f, 23.5f, 15.5f, 19, p);
-        Toon.line(p, LW);
-        r.set(8, 3, 32, 25);
-        c.drawOval(r, p);
-        r.set(13, 2, 27, 6);
-        Toon.oval(c, p, r, GLASS, LW * 0.8f);
-        Toon.dashArc(c, p, new RectF(11, 6, 29, 23), 190, 60, DW);
-        p.setPathEffect(null);
-    }
-
-    private void drawMushrooms(Canvas c, Paint p, Path path, RectF r) {
-        for (int i = 0; i < 2; i++) {
-            float ox = i * 20;
-            floorShadow(c, p, r, ox + 3, ox + 17, 23);
-            box(c, p, r, ox + 6, 12, ox + 14, 22.5f, 2.5f, CREAM);
-            path.reset();
-            r.set(ox + 1, 3, ox + 19, 15);
-            path.addOval(r, Path.Direction.CW);
-            shapeBand(c, p, path, BUTTER, 11.5f, BUTTER_D);
-            Toon.fill(p, 0xFFFFFFFF);
-            c.drawCircle(ox + 5.5f, 8, 1.4f, p);
-            c.drawCircle(ox + 11, 6.2f, 1.1f, p);
-            c.drawCircle(ox + 15, 9.4f, 1.3f, p);
-        }
     }
 
     // ── 벽 ──
