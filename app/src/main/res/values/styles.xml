@@ -25,93 +25,97 @@
         Number        27sp  새음           통계 숫자
     -->
     <style name="TextAppearance.HabitPot" parent="TextAppearance.AppCompat">
-        <item name="android:fontFamily">@font/suit_regular</item>
-        <item name="fontFamily">@font/suit_regular</item>
-        <item name="android:textSize">15sp</item>
+        <item name="android:fontFamily">@font/gangwon_saeeum</item>
+        <item name="fontFamily">@font/gangwon_saeeum</item>
+        <item name="android:textSize">17sp</item>
         <item name="android:textColor">@color/text_main</item>
     </style>
 
     <style name="TextAppearance.HabitPot.Display">
         <item name="android:fontFamily">@font/gangwon_saeeum</item>
         <item name="fontFamily">@font/gangwon_saeeum</item>
-        <item name="android:textSize">30sp</item>
+        <item name="android:textSize">34sp</item>
     </style>
 
     <style name="TextAppearance.HabitPot.Title">
         <item name="android:fontFamily">@font/gangwon_saeeum</item>
         <item name="fontFamily">@font/gangwon_saeeum</item>
-        <item name="android:textSize">25sp</item>
+        <item name="android:textSize">28sp</item>
     </style>
 
     <style name="TextAppearance.HabitPot.AppBar">
         <item name="android:fontFamily">@font/gangwon_saeeum</item>
         <item name="fontFamily">@font/gangwon_saeeum</item>
-        <item name="android:textSize">20sp</item>
+        <item name="android:textSize">24sp</item>
     </style>
 
     <style name="TextAppearance.HabitPot.Headline">
         <item name="android:fontFamily">@font/gangwon_saeeum</item>
         <item name="fontFamily">@font/gangwon_saeeum</item>
-        <item name="android:textSize">19sp</item>
+        <item name="android:textSize">22sp</item>
     </style>
 
     <style name="TextAppearance.HabitPot.Subtitle">
-        <item name="android:fontFamily">@font/suit_bold</item>
-        <item name="fontFamily">@font/suit_bold</item>
-        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">@font/gangwon_saeeum</item>
+        <item name="fontFamily">@font/gangwon_saeeum</item>
+        <item name="android:textSize">19sp</item>
     </style>
 
     <style name="TextAppearance.HabitPot.Label">
-        <item name="android:fontFamily">@font/suit_bold</item>
-        <item name="fontFamily">@font/suit_bold</item>
-        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">@font/gangwon_saeeum</item>
+        <item name="fontFamily">@font/gangwon_saeeum</item>
+        <item name="android:textSize">18sp</item>
     </style>
 
     <style name="TextAppearance.HabitPot.Label.Small">
-        <item name="android:fontFamily">@font/suit_semibold</item>
-        <item name="fontFamily">@font/suit_semibold</item>
-        <item name="android:textSize">14sp</item>
+        <item name="android:fontFamily">@font/gangwon_saeeum</item>
+        <item name="fontFamily">@font/gangwon_saeeum</item>
+        <item name="android:textSize">16sp</item>
     </style>
 
     <style name="TextAppearance.HabitPot.BodyStrong">
-        <item name="android:fontFamily">@font/suit_semibold</item>
-        <item name="fontFamily">@font/suit_semibold</item>
-        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">@font/gangwon_saeeum</item>
+        <item name="fontFamily">@font/gangwon_saeeum</item>
+        <item name="android:textSize">17sp</item>
     </style>
 
     <style name="TextAppearance.HabitPot.Body">
-        <item name="android:textSize">15sp</item>
+        <item name="android:textSize">17sp</item>
         <item name="android:lineSpacingExtra">4dp</item>
     </style>
 
     <style name="TextAppearance.HabitPot.Body.Small">
-        <item name="android:textSize">14sp</item>
+        <item name="android:textSize">16sp</item>
         <item name="android:lineSpacingExtra">3dp</item>
         <item name="android:textColor">@color/text_sub</item>
     </style>
 
     <style name="TextAppearance.HabitPot.Caption">
-        <item name="android:fontFamily">@font/suit_medium</item>
-        <item name="fontFamily">@font/suit_medium</item>
-        <item name="android:textSize">12sp</item>
+        <item name="android:fontFamily">@font/gangwon_saeeum</item>
+        <item name="fontFamily">@font/gangwon_saeeum</item>
+        <item name="android:textSize">14sp</item>
         <item name="android:textColor">@color/text_sub</item>
     </style>
 
     <style name="TextAppearance.HabitPot.Caption.Strong">
-        <item name="android:fontFamily">@font/suit_bold</item>
-        <item name="fontFamily">@font/suit_bold</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">@font/gangwon_saeeum</item>
+        <item name="fontFamily">@font/gangwon_saeeum</item>
     </style>
 
     <style name="TextAppearance.HabitPot.Caption.Small">
-        <item name="android:textSize">11sp</item>
+        <item name="android:textSize">13sp</item>
         <item name="android:textColor">@color/text_hint</item>
     </style>
 
     <style name="TextAppearance.HabitPot.Number">
         <item name="android:fontFamily">@font/gangwon_saeeum</item>
         <item name="fontFamily">@font/gangwon_saeeum</item>
-        <item name="android:textSize">27sp</item>
-        <item name="android:textColor">@color/leaf</item>
+        <item name="android:textSize">29sp</item>
+        <item name="android:textColor">@color/leaf_dark</item>
     </style>
 
     <!-- ───────── 컴포넌트 스타일 (글자는 위 단계를 상속) ───────── -->
@@ -192,7 +196,7 @@
         <item name="android:background">@drawable/bg_input</item>
         <item name="android:paddingStart">16dp</item>
         <item name="android:paddingEnd">16dp</item>
-        <item name="android:textSize">16sp</item>
+        <item name="android:textSize">18sp</item>
         <item name="android:lineSpacingExtra">0dp</item>
         <item name="android:textColorHint">@color/text_hint</item>
     </style>
@@ -206,7 +210,7 @@
         <item name="android:button">@null</item>
         <item name="android:gravity">center</item>
         <item name="android:textColor">@color/choice_text</item>
-        <item name="android:textSize">13sp</item>
+        <item name="android:textSize">15sp</item>
         <item name="android:padding">0dp</item>
     </style>
 
@@ -253,7 +257,7 @@
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:gravity">center</item>
-        <item name="android:textColor">@color/leaf</item>
+        <item name="android:textColor">@color/leaf_dark</item>
         <item name="android:fontFeatureSettings">tnum</item>
     </style>
     <!-- 게임풍 HUD 슬롯 이름 -->
