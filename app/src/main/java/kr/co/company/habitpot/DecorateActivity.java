@@ -136,7 +136,6 @@ public class DecorateActivity extends AppCompatActivity {
         switch (slot) {
             case Decor.SLOT_WALL: return "벽";
             case Decor.SLOT_HANG: return "벽 위";
-            case Decor.SLOT_SIDE: return "옆벽";
             default: return "친구";
         }
     }

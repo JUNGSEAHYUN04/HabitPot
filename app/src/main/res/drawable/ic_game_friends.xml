@@ -1,9 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 친구 버튼: 얼굴 없는 두 사람 실루엣 -->
+<!-- 친구: 두 사람 (선 아이콘: 갈색 선만, 채우기 없음) -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="28dp" android:height="28dp" android:viewportWidth="48" android:viewportHeight="48">
-    <path android:fillColor="#E1D5F5" android:strokeColor="#8A6F60" android:strokeWidth="2.4" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M26,41c0,-7 4,-11.5 9,-11.5s9,4.5 9,11.5z" />
-    <path android:fillColor="#FFFBF3" android:strokeColor="#8A6F60" android:strokeWidth="2.4" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M29.5,22.5a5.5,5.5 0,1 1,11 0a5.5,5.5 0,1 1,-11 0z" />
-    <path android:fillColor="#F9CDD3" android:strokeColor="#8A6F60" android:strokeWidth="2.4" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M4,41c0,-8.5 5,-14 11,-14s11,5.5 11,14z" />
-    <path android:fillColor="#FFFBF3" android:strokeColor="#8A6F60" android:strokeWidth="2.4" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M8.5,19a6.5,6.5 0,1 1,13 0a6.5,6.5 0,1 1,-13 0z" />
+    <path android:fillColor="#00000000" android:strokeColor="#8A6F60" android:strokeWidth="2.8" android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M10.5,20a6.5,6.5 0,1 0,13 0a6.5,6.5 0,1 0,-13 0z M5,41c0,-7 5.4,-12 12,-12s12,5 12,12 M28,20.5a5,5 0,1 0,10 0a5,5 0,1 0,-10 0z M31,28.5c6.5,-0.5 11.5,4 12,10.5" />
 </vector>
