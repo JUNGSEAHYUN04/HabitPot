@@ -36,7 +36,7 @@ public class VerandaView extends ViewGroup {
     private static final float PERSPECTIVE = 0.55f;             // 바닥 옆선 기울기
     private static final float FLOOR_DEPTH = 26f;               // 보이는 바닥 깊이
     private static final float FLOOR_POT = 36f, PEG_POT = 14f;
-    private static final float[] SHELF_X = {50f, 28.5f, 71.5f};
+    private static final float[] SHELF_X = {50f, 24f, 76f};      // 2단 × 3칸, 큰 화분
     private static final float[] SHELF_X4 = {40.5f, 59.5f, 22f, 78f};     // 가운데부터 채운다
 
     public interface OnPotClickListener {
@@ -167,21 +167,19 @@ public class VerandaView extends ViewGroup {
         // 천장선은 위쪽 제목 뒤로 숨겨, 보이는 곳은 벽(타공판)으로 채운다
         backTop = Math.max(3f, Math.min(visTop * 0.3f, floorBack - 60f));
 
-        // 화분은 선반장에만 놓는다 (바닥·타공판에는 놓지 않는다). 기본 2단 × 3칸,
-        // 화분이 많으면 한 단에 4칸, 그래도 넘치면 3단
-        int n = getChildCount();
-        int perTier = n > 6 ? 4 : 3;
+        // 화분은 선반장에만 놓는다 (바닥·타공판에는 놓지 않는다). 항상 2단 × 3칸에
+        // 큰 화분으로 가까이 보여 준다. 넘치는 화분은 hiddenCount 로 따로 알린다.
+        // 화면이 아주 낮을 때만 1단으로 줄인다.
+        int perTier = 3;
         float avail = floorBack - visTop;
-        tiers = n > 8 ? 3 : 2;
-        tierGap = Math.min(39f, (avail - 16f) / tiers);
-        if (tiers == 3 && tierGap < 20f) tiers = 2;
-        tierGap = Math.min(39f, (avail - 16f) / 2f);
+        tiers = 2;
+        tierGap = Math.min(44f, (avail - 16f) / 2f);
         if (tierGap < 17f) {
             tiers = 1;
-            tierGap = Math.min(39f, avail - 16f);
+            tierGap = Math.min(44f, avail - 16f);
         }
         tierGap = Math.max(14f, tierGap);
-        shelfPot = Math.min(perTier == 4 ? 22f : 31f, tierGap - 5f);
+        shelfPot = Math.min(35f, tierGap - 5f);
         topBoard = floorBack - 3f - (tiers - 1) * tierGap;
         pegTop = backTop + 5f;
         pegBottom = Math.min(topBoard - shelfPot - 4f, pegTop + 60f);
@@ -191,7 +189,7 @@ public class VerandaView extends ViewGroup {
         slotOnFloor.clear();
         for (int k = 0; k < tiers; k++) {
             float board = floorBack - 3f - k * tierGap;
-            for (float cx : perTier == 4 ? SHELF_X4 : SHELF_X) addSlot(cx, board, shelfPot, false);
+            for (float cx : SHELF_X) addSlot(cx, board, shelfPot, false);
         }
     }
 
@@ -552,9 +550,9 @@ public class VerandaView extends ViewGroup {
         Toon.shape(c, paint, path, Toon.SKY, lw() * 0.7f);
     }
 
-    /** 나무 선반장 (단 수는 화면 높이에 따라 1~3) */
+    /** 나무 선반장 (기본 2단, 화면이 아주 낮으면 1단) */
     private void drawShelfUnit(Canvas c) {
-        float l = 14f, r = 86f;
+        float l = 7f, r = 93f;
         rect.set(X(l - 1), Y(floorBack - 0.6f), X(r + 2), Y(floorBack + 2.4f));
         Toon.shadow(c, paint, rect);
         float pr = 0.9f * u;
@@ -654,9 +652,10 @@ public class VerandaView extends ViewGroup {
             path.reset();
             path.addCircle(cx, cy, r, Path.Direction.CW);
             tail.reset();
-            tail.moveTo(cx - 2.2f * s, cy + r * 0.6f);
-            tail.lineTo(cx - 3.6f * s, cy + r + 1.6f * s);
-            tail.lineTo(cx + 0.2f * s, cy + r * 0.85f);
+            // 꼬리: 왼쪽 변은 수직, 윗변은 수평인 직각 삼각형 (곧게 아래로)
+            tail.moveTo(cx - 1.8f * s, cy + r * 0.5f);
+            tail.lineTo(cx - 1.8f * s, cy + r + 1.8f * s);
+            tail.lineTo(cx + 0.8f * s, cy + r * 0.5f);
             tail.close();
             path.op(tail, Path.Op.UNION);
             Toon.shape(c, paint, path, 0xFFFFFFFF, Math.max(1.4f, 0.6f * s));
