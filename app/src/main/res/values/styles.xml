@@ -1,16 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!--
-        ───────── 글자 위계 (SUIT) ─────────
+        ───────── 글자 위계 (강원교육새음 + SUIT) ─────────
+        제목·숫자처럼 "목소리"가 필요한 단계는 손글씨 느낌의 강원교육새음(gangwon_saeeum, 한 굵기),
+        긴 본문·버튼·캡션은 읽기 쉬운 SUIT 를 쓴다. 새음은 같은 sp 에서 작아 보여 2~3sp 크게 잡는다. (DESIGN.md 3장)
         화면의 모든 글자는 아래 단계 중 하나를 쓴다. 레이아웃에서는 style="@style/TextAppearance.HabitPot.X",
         코드에서는 TextViewCompat.setTextAppearance(tv, R.style.TextAppearance_HabitPot_X) 로 적용.
         (테마의 fontFamily 보다 우선하도록 레이아웃에서는 textAppearance 대신 style 로 건다)
 
         단계          크기   굵기          쓰임
-        Display       26sp  ExtraBold 800  메인 인사말
-        Title         22sp  ExtraBold 800  상세 화면 화분 이름
-        AppBar        18sp  Bold 700       툴바 제목
-        Headline      17sp  Bold 700       섹션 제목, 강조 한 줄
+        Display       30sp  새음           메인 인사말
+        Title         25sp  새음           상세 화면 화분 이름
+        AppBar        20sp  새음           툴바 제목
+        Headline      19sp  새음           섹션 제목, 강조 한 줄
         Subtitle      15sp  Bold 700       카드 제목, 탭
         Label         16sp  Bold 700       큰 버튼
         Label.Small   14sp  SemiBold 600   칩·보조 버튼
@@ -20,7 +22,7 @@
         Caption       12sp  Medium 500     메타 정보
         Caption.Strong 12sp Bold 700       작은 상태 표시
         Caption.Small 11sp  Medium 500     힌트
-        Number        24sp  ExtraBold 800  통계 숫자
+        Number        27sp  새음           통계 숫자
     -->
     <style name="TextAppearance.HabitPot" parent="TextAppearance.AppCompat">
         <item name="android:fontFamily">@font/suit_regular</item>
@@ -30,29 +32,27 @@
     </style>
 
     <style name="TextAppearance.HabitPot.Display">
-        <item name="android:fontFamily">@font/suit_extrabold</item>
-        <item name="fontFamily">@font/suit_extrabold</item>
-        <item name="android:textSize">26sp</item>
-        <item name="android:letterSpacing">-0.02</item>
+        <item name="android:fontFamily">@font/gangwon_saeeum</item>
+        <item name="fontFamily">@font/gangwon_saeeum</item>
+        <item name="android:textSize">30sp</item>
     </style>
 
     <style name="TextAppearance.HabitPot.Title">
-        <item name="android:fontFamily">@font/suit_extrabold</item>
-        <item name="fontFamily">@font/suit_extrabold</item>
-        <item name="android:textSize">22sp</item>
-        <item name="android:letterSpacing">-0.02</item>
+        <item name="android:fontFamily">@font/gangwon_saeeum</item>
+        <item name="fontFamily">@font/gangwon_saeeum</item>
+        <item name="android:textSize">25sp</item>
     </style>
 
     <style name="TextAppearance.HabitPot.AppBar">
-        <item name="android:fontFamily">@font/suit_bold</item>
-        <item name="fontFamily">@font/suit_bold</item>
-        <item name="android:textSize">18sp</item>
+        <item name="android:fontFamily">@font/gangwon_saeeum</item>
+        <item name="fontFamily">@font/gangwon_saeeum</item>
+        <item name="android:textSize">20sp</item>
     </style>
 
     <style name="TextAppearance.HabitPot.Headline">
-        <item name="android:fontFamily">@font/suit_bold</item>
-        <item name="fontFamily">@font/suit_bold</item>
-        <item name="android:textSize">17sp</item>
+        <item name="android:fontFamily">@font/gangwon_saeeum</item>
+        <item name="fontFamily">@font/gangwon_saeeum</item>
+        <item name="android:textSize">19sp</item>
     </style>
 
     <style name="TextAppearance.HabitPot.Subtitle">
@@ -108,9 +108,9 @@
     </style>
 
     <style name="TextAppearance.HabitPot.Number">
-        <item name="android:fontFamily">@font/suit_extrabold</item>
-        <item name="fontFamily">@font/suit_extrabold</item>
-        <item name="android:textSize">24sp</item>
+        <item name="android:fontFamily">@font/gangwon_saeeum</item>
+        <item name="fontFamily">@font/gangwon_saeeum</item>
+        <item name="android:textSize">27sp</item>
         <item name="android:textColor">@color/leaf</item>
     </style>
 
