@@ -18,18 +18,22 @@ import java.util.Set;
  * checkins : 날짜별 물 주기 기록 (habit_id + day 가 중복되지 않도록 UNIQUE)
  * xp_log   : 경험치 기록 (v2). 화분을 치워도 쌓은 경험치는 남도록 habits 와 외래키로 묶지 않는다.
  *
+ * friends  : 추가한 친구 (v3)
+ * inbox    : 친구에게 받은 응원·물방울·콕 찌르기 (v3)
+ *
  * v1 → v2 (onUpgrade): habits 에 target_date(꽃 피울 목표일) 열 추가, xp_log 테이블 추가 후
  * 기존 물 주기·개화 기록으로 경험치를 채워 넣는다. 기존 데이터는 지우지 않는다.
  */
 public class HabitDbHelper extends SQLiteOpenHelper {
     private static final String DATABASE_NAME = "habitpot.db";
-    private static final int DATABASE_VERSION = 2;
+    private static final int DATABASE_VERSION = 3;
 
     // 경험치 종류 (xp_log.kind)
     public static final String XP_WATER = "water";
     public static final String XP_MEMO = "memo";
     public static final String XP_STREAK = "streak";
     public static final String XP_BLOOM = "bloom";
+    public static final String XP_FRIEND = "friend";
 
     private static HabitDbHelper instance;
 
@@ -66,6 +70,23 @@ public class HabitDbHelper extends SQLiteOpenHelper {
                 + "memo TEXT, "
                 + "UNIQUE(habit_id, day));");
         createXpLog(db);
+        createSocial(db);
+    }
+
+    private static void createSocial(SQLiteDatabase db) {
+        db.execSQL("CREATE TABLE friends ("
+                + "code TEXT PRIMARY KEY, "
+                + "nickname TEXT NOT NULL, "
+                + "added_at INTEGER NOT NULL);");
+        db.execSQL("CREATE TABLE inbox ("
+                + "_id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + "remote_id TEXT UNIQUE, "
+                + "from_code TEXT, "
+                + "from_name TEXT, "
+                + "kind TEXT NOT NULL, "
+                + "pot_name TEXT, "
+                + "message TEXT, "
+                + "created_at INTEGER NOT NULL);");
     }
 
     private static void createXpLog(SQLiteDatabase db) {
@@ -94,6 +115,7 @@ public class HabitDbHelper extends SQLiteOpenHelper {
                     + "SELECT _id, name, date(bloomed_at / 1000, 'unixepoch', 'localtime'), '" + XP_BLOOM + "', "
                     + Level.XP_BLOOM + ", bloomed_at FROM habits WHERE bloomed_at > 0");
         }
+        if (oldVersion < 3) createSocial(db);
     }
 
     // ───────────── habits ─────────────
@@ -151,6 +173,7 @@ public class HabitDbHelper extends SQLiteOpenHelper {
         getWritableDatabase().execSQL("DELETE FROM checkins");
         getWritableDatabase().execSQL("DELETE FROM habits");
         getWritableDatabase().execSQL("DELETE FROM xp_log");
+        getWritableDatabase().execSQL("DELETE FROM inbox");
     }
 
     // ───────────── checkins ─────────────
@@ -237,6 +260,61 @@ public class HabitDbHelper extends SQLiteOpenHelper {
         int n = c.moveToFirst() ? c.getInt(0) : 0;
         c.close();
         return n;
+    }
+
+    // ───────────── friends / inbox (친구) ─────────────
+    public void addFriend(String code, String nickname) {
+        ContentValues v = new ContentValues();
+        v.put("code", code);
+        v.put("nickname", nickname);
+        v.put("added_at", System.currentTimeMillis());
+        getWritableDatabase().insertWithOnConflict("friends", null, v, SQLiteDatabase.CONFLICT_REPLACE);
+    }
+
+    public void removeFriend(String code) {
+        getWritableDatabase().delete("friends", "code = ?", new String[]{code});
+    }
+
+    public boolean isFriend(String code) {
+        Cursor c = getReadableDatabase().rawQuery("SELECT 1 FROM friends WHERE code = ?", new String[]{code});
+        boolean yes = c.moveToFirst();
+        c.close();
+        return yes;
+    }
+
+    /** [code, nickname] 목록, 최근 추가 순 */
+    public List<String[]> getFriends() {
+        List<String[]> list = new ArrayList<>();
+        Cursor c = getReadableDatabase().rawQuery("SELECT code, nickname FROM friends ORDER BY added_at DESC", null);
+        while (c.moveToNext()) list.add(new String[]{c.getString(0), c.getString(1)});
+        c.close();
+        return list;
+    }
+
+    /** 받은 항목 저장. 이미 받은 것(remote_id 중복)이면 false */
+    public boolean insertInbox(String remoteId, String fromCode, String fromName, String kind,
+                               String potName, String message, long createdAt) {
+        ContentValues v = new ContentValues();
+        v.put("remote_id", remoteId);
+        v.put("from_code", fromCode);
+        v.put("from_name", fromName);
+        v.put("kind", kind);
+        v.put("pot_name", potName);
+        v.put("message", message);
+        v.put("created_at", createdAt);
+        return getWritableDatabase().insertWithOnConflict("inbox", null, v, SQLiteDatabase.CONFLICT_IGNORE) != -1;
+    }
+
+    /** 받은 응원 목록 커서 (SimpleCursorAdapter 용) */
+    public Cursor inboxCursor() {
+        return getReadableDatabase().rawQuery(
+                "SELECT _id, from_name, kind, pot_name, message, created_at FROM inbox ORDER BY created_at DESC LIMIT 100",
+                null);
+    }
+
+    /** 친구에게 응원·물방울을 받았을 때 경험치 */
+    public void addFriendXp(String friendName, int amount) {
+        addXp(0, friendName, XP_FRIEND, amount);
     }
 
     // ───────────── 내부 ─────────────

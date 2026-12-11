@@ -66,9 +66,9 @@ public class GreenhouseFragment extends Fragment {
     public void onCreateContextMenu(ContextMenu menu, View v, ContextMenu.ContextMenuInfo menuInfo) {
         super.onCreateContextMenu(menu, v, menuInfo);
         AdapterView.AdapterContextMenuInfo info = (AdapterView.AdapterContextMenuInfo) menuInfo;
-        menu.setHeaderTitle("🌸 " + items.get(info.position).name);
-        menu.add(GROUP_GREENHOUSE, MENU_SHARE, 0, "📤 자랑하기");
-        menu.add(GROUP_GREENHOUSE, MENU_DELETE, 1, "🗑 온실에서 빼기");
+        menu.setHeaderTitle("" + items.get(info.position).name);
+        menu.add(GROUP_GREENHOUSE, MENU_SHARE, 0, "자랑하기");
+        menu.add(GROUP_GREENHOUSE, MENU_DELETE, 1, "온실에서 빼기");
     }
 
     @Override

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 홈 위쪽: 툴바(친구·더보기) + 굵은 제목 2줄 + 회색 캡션 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/header"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        app:contentInsetStart="20dp"
+        app:popupTheme="@style/ThemeOverlay.HabitPot.Popup">
+
+        <TextView
+            style="@style/TextAppearance.HabitPot.Subtitle"
+            android:id="@+id/tvOwner"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/text_sub" />
+    </androidx.appcompat.widget.Toolbar>
+
+    <TextView
+        style="@style/TextAppearance.HabitPot.Display"
+        android:id="@+id/tvHeadline"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="20dp"
+        android:layout_marginRight="20dp"
+        android:lineSpacingExtra="4dp"
+        android:maxLines="2" />
+
+    <TextView
+        style="@style/TextAppearance.HabitPot.Caption"
+        android:id="@+id/tvCountdown"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="20dp"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_pill"
+        android:fontFeatureSettings="tnum"
+        android:paddingLeft="10dp"
+        android:paddingTop="4dp"
+        android:paddingRight="10dp"
+        android:paddingBottom="4dp" />
+</LinearLayout>

@@ -92,7 +92,7 @@ public class SettingsActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 new AlertDialog.Builder(SettingsActivity.this)
-                        .setTitle("⚠️ 모든 화분 치우기")
+                        .setTitle("모든 화분 치우기")
                         .setMessage("베란다와 온실의 모든 화분, 물 준 기록, 경험치와 꾸민 오브젝트가 사라집니다.\n되돌릴 수 없어요.")
                         .setPositiveButton("모두 치우기", (d, w) -> {
                             HabitDbHelper.getInstance(SettingsActivity.this).deleteAll();

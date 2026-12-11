@@ -131,8 +131,8 @@ public class ShelfFragment extends Fragment {
             Toast.makeText(getActivity(), "고른 화분은 오늘 이미 물을 마셨어요.", Toast.LENGTH_SHORT).show();
             return;
         }
-        String msg = "💧 화분 " + watered + "개에 물을 줬어요. +" + xp + " XP";
-        if (bloomed > 0) msg += "\n🌸 " + bloomed + "개가 꽃을 피워 온실로 옮겼어요!";
+        String msg = "화분 " + watered + "개에 물을 줬어요. +" + xp + " XP";
+        if (bloomed > 0) msg += "\n" + bloomed + "개가 꽃을 피워 온실로 옮겼어요!";
         Toast.makeText(getActivity(), msg, Toast.LENGTH_LONG).show();
         if (after > before && getActivity() != null) Garden.showLevelUp(getActivity(), before, after);
     }

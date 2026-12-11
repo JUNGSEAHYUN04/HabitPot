@@ -15,8 +15,8 @@
         android:layout_height="wrap_content"
         android:numStars="5"
         android:progressBackgroundTint="@color/line"
-        android:progressTint="@color/pot"
-        android:secondaryProgressTint="@color/pot"
+        android:progressTint="@color/leaf"
+        android:secondaryProgressTint="@color/leaf"
         android:stepSize="0.5" />
 
     <TextView

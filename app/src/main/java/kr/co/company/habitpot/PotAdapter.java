@@ -52,27 +52,24 @@ public class PotAdapter extends BaseAdapter {
         vh.plant.setPlant(h.growth(), h.health(), h.plantType);
         vh.name.setText(h.name);
         vh.streak.setText(h.streak > 0 ? h.streak + "일 연속" : "연속 기록 없음");
-        SystemBars.iconStart(vh.streak, h.streak > 0 ? R.drawable.ic_flame : 0, 13, context.getColor(R.color.pot));
         vh.growth.setMax(h.goalDays);
         vh.growth.setProgress(h.total);
 
         if (h.checkedToday) {
-            setStatus(vh.status, "오늘 완료", R.drawable.ic_check_circle, R.color.leaf);
+            setStatus(vh.status, "오늘 완료", R.color.leaf);
         } else if (h.health() == PlantView.HEALTH_WILTED) {
-            setStatus(vh.status, "시듦", R.drawable.ic_wilt, R.color.wilt);
+            setStatus(vh.status, "시들었어요", R.color.text_main);
         } else if (h.health() == PlantView.HEALTH_THIRSTY) {
-            setStatus(vh.status, "목마름", R.drawable.ic_alert, R.color.warn);
+            setStatus(vh.status, "목말라요", R.color.text_main);
         } else {
-            setStatus(vh.status, "물 주기 전", R.drawable.ic_drop, R.color.text_sub);
+            setStatus(vh.status, "물 주기 전", R.color.text_sub);
         }
         return convertView;
     }
 
-    /** 상태 글자 + 같은 색 선 아이콘 */
-    private void setStatus(TextView tv, String text, int icon, int colorRes) {
-        int color = context.getColor(colorRes);
+    /** 상태는 아이콘 없이 글자로만 (DESIGN.md: 경고 상태는 색이 아니라 문구로) */
+    private void setStatus(TextView tv, String text, int colorRes) {
         tv.setText(text);
-        tv.setTextColor(color);
-        SystemBars.iconStart(tv, icon, 14, color);
+        tv.setTextColor(context.getColor(colorRes));
     }
 }

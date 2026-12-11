@@ -30,6 +30,6 @@
     <color name="circle_soft">#EEF2E6</color>
     <color name="pill">#EEEEEA</color>
     <color name="segment">#ECEEE6</color>
-    <color name="sprout">#7CB955</color>        <!-- 레벨·경험치 강조 (밝은 새싹색) -->
+    <color name="tile">#F3F4F0</color>         <!-- 행동 타일 바탕 -->
     <color name="nav_bar_legacy">#1F2421</color>
 </resources>

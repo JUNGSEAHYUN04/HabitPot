@@ -76,7 +76,7 @@ public class DecorateActivity extends AppCompatActivity {
         if (!d.unlocked(level)) {
             previewing = d;
             veranda.setPreview(d);
-            Toast.makeText(this, "🔒 Lv." + d.level + "이 되면 쓸 수 있어요. 미리 보여드릴게요!",
+            Toast.makeText(this, "Lv." + d.level + "이 되면 쓸 수 있어요. 미리 보여드릴게요!",
                     Toast.LENGTH_SHORT).show();
             return;
         }

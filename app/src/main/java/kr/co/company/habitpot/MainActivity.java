@@ -19,8 +19,6 @@ import android.widget.Toast;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
-import androidx.fragment.app.Fragment;
-import androidx.fragment.app.FragmentTransaction;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -31,29 +29,24 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * 메인 화면 "베란다".
- * - 오늘 물 준 화분 수 + 자정까지 남은 시간(작업 스레드로 1초마다 갱신)
- * - 베란다 / 온실 탭 = 프래그먼트 교체
- * - 나의 베란다 카드: 레벨·경험치와 꾸민 장면(VerandaView). 누르면 꾸미기 화면 (startActivityForResult)
- * - 옵션 메뉴: 베란다 꾸미기, 성장 기록, 일지 내보내기(AsyncTask + 내부/외부 파일), 일지 보기, 설정, 앱 정보
- * - 새 화분 심기 = startActivityForResult
+ * 홈 화면 "나의 베란다" (DESIGN.md 6장).
+ * - 위: 굵은 제목 2줄(오늘 상태) + 자정까지 남은 시간(작업 스레드로 1초마다 갱신, 11장)
+ * - 가운데: 베란다 장면 전체(VerandaView). 화분을 누르면 상세 화면, 화분이 없으면 가운데 빈 상태 카드
+ * - 아래 바텀 카드: 레벨·경험치 진행, 행동 타일(내 화분 / 베란다 꾸미기), 새 화분 심기
+ * - 툴바: 친구(원형 버튼) + 옵션 메뉴(성장 기록, 일지 내보내기·보기, 설정, 앱 정보)
+ * - 처음 실행이면 별명 계정 만들기 화면으로 보낸다
  */
 public class MainActivity extends AppCompatActivity {
     private static final String TAG = "LifeCycle";
     static final int REQ_ADD = 1;
     static final int REQ_DECORATE = 2;
     static final String JOURNAL_FILE = "habitpot_journal.txt";
-    private static final String STATE_TAB = "showingShelf";
 
-    private TextView tvGreeting, tvDate, tvToday, tvCountdown;
-    private TextView tvLevel, tvLevelTitle, tvXp, tvNextDecor;
+    private TextView tvOwner, tvHeadline, tvCountdown;
+    private TextView tvLevelTitle, tvPercent, tvNextDecor, tvPotsDesc, tvDecorDesc;
     private ProgressBar pbXp;
     private VerandaView veranda;
-    private View dotNewDecor;
-    private ProgressBar pbToday;
-    private View btnTabShelf, btnTabGreenhouse;
-    private boolean showingShelf = true;
-    private Fragment current;
+    private View emptyCard;
     private HabitDbHelper db;
 
     // 자정 카운트다운 스레드
@@ -64,66 +57,68 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (!Account.exists(this)) {                       // 계정이 없으면 별명부터
+            startActivity(new Intent(this, OnboardingActivity.class));
+            finish();
+            return;
+        }
         setContentView(R.layout.activity_main);
         Log.i(TAG, "MainActivity onCreate() 호출");
         setupBars();
 
         db = HabitDbHelper.getInstance(this);
-        tvGreeting = findViewById(R.id.tvGreeting);
-        tvDate = findViewById(R.id.tvDate);
-        veranda = findViewById(R.id.veranda);
-        tvLevel = findViewById(R.id.tvLevel);
+        tvOwner = findViewById(R.id.tvOwner);
+        tvHeadline = findViewById(R.id.tvHeadline);
+        tvCountdown = findViewById(R.id.tvCountdown);
         tvLevelTitle = findViewById(R.id.tvLevelTitle);
-        tvXp = findViewById(R.id.tvXp);
+        tvPercent = findViewById(R.id.tvPercent);
         pbXp = findViewById(R.id.pbXp);
         tvNextDecor = findViewById(R.id.tvNextDecor);
-        dotNewDecor = findViewById(R.id.dotNewDecor);
-        tvToday = findViewById(R.id.tvToday);
-        tvCountdown = findViewById(R.id.tvCountdown);
-        pbToday = findViewById(R.id.pbToday);
-        btnTabShelf = findViewById(R.id.btnTabShelf);
-        btnTabGreenhouse = findViewById(R.id.btnTabGreenhouse);
+        tvPotsDesc = findViewById(R.id.tvPotsDesc);
+        tvDecorDesc = findViewById(R.id.tvDecorDesc);
+        veranda = findViewById(R.id.veranda);
+        emptyCard = findViewById(R.id.emptyCard);
 
-        btnTabShelf.setOnClickListener(new View.OnClickListener() {
+        // 장면 속 화분 → 상세 화면 (명시적 인텐트 + extra, 8장)
+        veranda.setOnPotClickListener(new VerandaView.OnPotClickListener() {
             @Override
-            public void onClick(View v) {
-                showTab(true);
+            public void onPotClick(Habit habit) {
+                Intent intent = new Intent(MainActivity.this, DetailActivity.class);
+                intent.putExtra(DetailActivity.EXTRA_HABIT_ID, habit.id);
+                startActivity(intent);
             }
         });
-        btnTabGreenhouse.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                showTab(false);
-            }
-        });
-        // 베란다 카드나 꾸미기 버튼 → 꾸미기 화면 (명시적 인텐트 + 결과 받기, 8장)
-        View.OnClickListener openDecorate = new View.OnClickListener() {
-            @Override
-            @SuppressWarnings("deprecation")
-            public void onClick(View v) {
-                startActivityForResult(new Intent(MainActivity.this, DecorateActivity.class), REQ_DECORATE);
-            }
-        };
-        findViewById(R.id.btnDecorate).setOnClickListener(openDecorate);
-        veranda.setOnClickListener(openDecorate);
 
-        findViewById(R.id.btnAdd).setOnClickListener(new View.OnClickListener() {
+        View.OnClickListener openAdd = new View.OnClickListener() {
             @Override
             @SuppressWarnings("deprecation")
             public void onClick(View v) {
                 startActivityForResult(new Intent(MainActivity.this, AddHabitActivity.class), REQ_ADD);
             }
-        });
+        };
+        findViewById(R.id.btnAdd).setOnClickListener(openAdd);
+        findViewById(R.id.btnEmptyAdd).setOnClickListener(openAdd);
 
-        if (savedInstanceState != null) showingShelf = savedInstanceState.getBoolean(STATE_TAB, true);
-        showTab(showingShelf);
+        findViewById(R.id.tilePots).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(MainActivity.this, PotsActivity.class));
+            }
+        });
+        findViewById(R.id.tileDecorate).setOnClickListener(new View.OnClickListener() {
+            @Override
+            @SuppressWarnings("deprecation")
+            public void onClick(View v) {
+                startActivityForResult(new Intent(MainActivity.this, DecorateActivity.class), REQ_DECORATE);
+            }
+        });
 
         NotificationHelper.createChannel(this);
         requestNotificationPermission();
         NotificationHelper.applySchedule(this);
     }
 
-    /** 디자인: 툴바(옵션 메뉴) + 상태바·내비게이션 바와 겹치지 않게 여백 */
+    /** 툴바(옵션 메뉴) + 상태바·내비게이션 바와 겹치지 않게 여백 */
     private void setupBars() {
         SystemBars.edgeToEdge(this, false);   // 밝은 배경 → 상태바 아이콘은 어둡게
         Toolbar toolbar = findViewById(R.id.toolbar);
@@ -134,62 +129,52 @@ public class MainActivity extends AppCompatActivity {
         toolbar.setOverflowIcon(more);
         SystemBars.padTop(findViewById(R.id.header));
         View rightPane = findViewById(R.id.rightPane);          // 가로 화면에만 있음
-        if (rightPane != null) SystemBars.padTop(rightPane);
-        SystemBars.padBottom(findViewById(R.id.bottomBar), false);
+        if (rightPane != null) SystemBars.padTop(findViewById(R.id.sceneArea));
+        SystemBars.padBottom(findViewById(R.id.bottomCard), false);
     }
 
-    @Override
-    protected void onSaveInstanceState(Bundle outState) {
-        super.onSaveInstanceState(outState);
-        outState.putBoolean(STATE_TAB, showingShelf);
-    }
-
-    private void showTab(boolean shelf) {
-        showingShelf = shelf;
-        current = shelf ? new ShelfFragment() : new GreenhouseFragment();
-        FragmentTransaction ft = getSupportFragmentManager().beginTransaction();
-        ft.replace(R.id.fragmentContainer, current);
-        ft.commit();
-        btnTabShelf.setSelected(shelf);
-        btnTabGreenhouse.setSelected(!shelf);
-    }
-
-    /** 상단: 인사말 + 오늘 물 준 화분 수 */
+    /** 제목·장면·바텀 카드 전체 갱신 */
     public void refreshHeader() {
-        tvGreeting.setText(getString(R.string.greeting_fmt, Prefs.nickname(this)));
-        tvDate.setText(DayUtil.pretty(System.currentTimeMillis()));
         List<Habit> growing = db.getGrowing();
-        veranda.setPlants(growing);
-        veranda.reloadDecor();
-        refreshLevel();
         int done = 0;
         for (Habit h : growing) if (h.checkedToday) done++;
+        int left = growing.size() - done;
+
+        tvOwner.setText(getString(R.string.greeting_fmt, Account.nickname(this)));
         if (growing.isEmpty()) {
-            tvToday.setText(R.string.today_empty);
-            pbToday.setMax(1);
-            pbToday.setProgress(0);
+            tvHeadline.setText("첫 화분을 심고\n베란다를 채워 보세요");
+        } else if (left == 0) {
+            tvHeadline.setText("오늘 물을 다 줬어요\n화분들이 쑥쑥 자라요");
         } else {
-            tvToday.setText(getString(R.string.today_fmt, done, growing.size()));
-            pbToday.setMax(growing.size());
-            pbToday.setProgress(done);
+            tvHeadline.setText("오늘 물 줄 화분이\n" + left + "개 남았어요");
         }
+        tvCountdown.setVisibility(growing.isEmpty() || left == 0 ? View.GONE : View.VISIBLE);
+
+        veranda.setPlants(growing);
+        veranda.reloadDecor();
+        emptyCard.setVisibility(growing.isEmpty() ? View.VISIBLE : View.GONE);
+
+        int bloomed = db.getBloomed().size();
+        tvPotsDesc.setText(growing.size() + "개 키우는 중" + (bloomed > 0 ? " · 꽃 " + bloomed + "개" : ""));
+        refreshLevel();
         shownDay = DayUtil.today();
     }
 
-    /** 레벨·경험치 바 + 다음 해금 안내 + 새 오브젝트 알림 점 */
+    /** 레벨·경험치 진행 + 다음 해금 안내 */
     private void refreshLevel() {
         Level lv = Level.of(db.totalXp());
-        tvLevel.setText("Lv." + lv.level);
-        tvLevelTitle.setText(lv.title());
-        tvXp.setText(lv.into + " / " + lv.need + " XP");
+        tvLevelTitle.setText("레벨 " + lv.level + " " + lv.title());
+        tvPercent.setText((lv.into * 100 / lv.need) + "%");
         pbXp.setMax(lv.need);
         pbXp.setProgress(lv.into);
         Decor next = Decor.nextLocked(lv.level);
         tvNextDecor.setText(next == null
-                ? "모든 오브젝트를 해금했어요! 마음껏 꾸며 보세요"
-                : "Lv." + next.level + "에 「" + next.name + "」 해금 · " + lv.remaining() + " XP 남음");
+                ? "모든 오브젝트를 해금했어요"
+                : "다음 레벨까지 " + lv.remaining() + " XP · 레벨 " + next.level + "에 " + next.name);
         int seen = Prefs.get(this).getInt(Prefs.SEEN_LEVEL, 1);
-        dotNewDecor.setVisibility(Decor.unlockedBetween(seen, lv.level).isEmpty() ? View.GONE : View.VISIBLE);
+        boolean fresh = !Decor.unlockedBetween(seen, lv.level).isEmpty();
+        tvDecorDesc.setText(fresh ? "새 오브젝트가 생겼어요" : Decor.placedCount(this) + "개 놓는 중");
+        tvDecorDesc.setTextColor(getColor(fresh ? R.color.leaf : R.color.text_sub));
     }
 
     // ───────────── 11장: 자정 카운트다운 작업 스레드 ─────────────
@@ -225,8 +210,7 @@ public class MainActivity extends AppCompatActivity {
 
     private void onDayChanged() {
         refreshHeader();
-        if (current instanceof ShelfFragment) ((ShelfFragment) current).reload();
-        Toast.makeText(this, "🌅 새로운 하루! 화분들이 물을 기다려요.", Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, "새로운 하루예요. 화분들이 물을 기다려요.", Toast.LENGTH_SHORT).show();
     }
 
     // ───────────── 8장: 결과 받기 ─────────────
@@ -237,13 +221,12 @@ public class MainActivity extends AppCompatActivity {
         if (requestCode == REQ_ADD && resultCode == RESULT_OK && data != null) {
             String name = data.getStringExtra(AddHabitActivity.RESULT_NAME);
             int goal = data.getIntExtra(AddHabitActivity.RESULT_GOAL, 0);
-            Toast.makeText(this, "🌱 「" + name + "」 화분을 심었어요!\n" + goal + "번 물을 주면 꽃이 펴요.",
+            Toast.makeText(this, "「" + name + "」 화분을 심었어요. " + goal + "번 물을 주면 꽃이 펴요.",
                     Toast.LENGTH_LONG).show();
-            if (!showingShelf) showTab(true);
         } else if (requestCode == REQ_DECORATE && resultCode == RESULT_OK && data != null) {
             int placed = data.getIntExtra(DecorateActivity.RESULT_PLACED, 0);
             Toast.makeText(this, placed > 0
-                    ? "🛋 베란다에 오브젝트 " + placed + "개를 놓았어요."
+                    ? "베란다에 오브젝트 " + placed + "개를 놓았어요."
                     : "베란다를 깔끔하게 비웠어요.", Toast.LENGTH_SHORT).show();
         }
     }
@@ -252,6 +235,7 @@ public class MainActivity extends AppCompatActivity {
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.menu_main, menu);
+        menu.findItem(R.id.action_friends).getIcon().mutate().setTint(getColor(R.color.text_main));
         return true;
     }
 
@@ -259,8 +243,8 @@ public class MainActivity extends AppCompatActivity {
     @SuppressWarnings("deprecation")
     public boolean onOptionsItemSelected(MenuItem item) {
         int id = item.getItemId();
-        if (id == R.id.action_decorate) {
-            startActivityForResult(new Intent(this, DecorateActivity.class), REQ_DECORATE);
+        if (id == R.id.action_friends) {
+            startActivity(new Intent(this, FriendsActivity.class));
             return true;
         } else if (id == R.id.action_growth_log) {
             startActivity(new Intent(this, GrowthLogActivity.class));
@@ -276,13 +260,14 @@ public class MainActivity extends AppCompatActivity {
             return true;
         } else if (id == R.id.action_about) {
             new AlertDialog.Builder(this)
-                    .setTitle("🪴 습관 화분")
+                    .setTitle("습관 화분")
                     .setMessage("습관 하나 = 화분 하나.\n\n"
                             + "하루에 한 번 습관을 지키면 물을 줄 수 있어요. 물을 줄수록 식물이 자라고, "
-                            + "목표 횟수를 채우면 꽃이 피어 온실로 옮겨져요.\n\n"
+                            + "목표 횟수를 채우면 꽃이 피어요.\n\n"
                             + "이틀 동안 물을 못 받으면 목이 마르고, 사흘이 지나면 시들어요. "
                             + "그래도 다시 물을 주면 살아나요.\n\n"
-                            + "물을 주면 경험치가 쌓이고, 레벨이 오를 때마다 베란다를 꾸밀 오브젝트가 해금돼요.\n\n버전 2.0")
+                            + "물을 주면 경험치가 쌓이고, 레벨이 오를 때마다 베란다를 꾸밀 오브젝트가 해금돼요. "
+                            + "친구를 추가하면 친구 베란다에 놀러 가서 물을 주거나 응원을 남길 수 있어요.\n\n버전 3.0")
                     .setPositiveButton("확인", null)
                     .show();
             return true;
@@ -313,7 +298,7 @@ public class MainActivity extends AppCompatActivity {
             List<Habit> all = new ArrayList<>(db.getGrowing());
             all.addAll(db.getBloomed());
             StringBuilder sb = new StringBuilder();
-            sb.append("습관 화분 일지 — ").append(Prefs.nickname(MainActivity.this)).append("\n");
+            sb.append("습관 화분 일지 — ").append(Account.nickname(MainActivity.this)).append("\n");
             sb.append("작성일: ").append(DayUtil.pretty(System.currentTimeMillis())).append("\n");
             Level lv = Level.of(db.totalXp());
             sb.append("정원사 레벨: Lv.").append(lv.level).append(" ").append(lv.title())
@@ -321,14 +306,14 @@ public class MainActivity extends AppCompatActivity {
 
             for (int i = 0; i < all.size(); i++) {
                 Habit h = all.get(i);
-                sb.append("\n").append(h.isBloomed() ? "🌸 " : "🪴 ").append(h.name)
+                sb.append("\n").append(h.isBloomed() ? "[꽃] " : "[화분] ").append(h.name)
                   .append(" [").append(h.category).append("]\n");
                 sb.append("물 준 횟수 ").append(h.total).append(" / ").append(h.goalDays)
                   .append(" · 현재 ").append(h.streak).append("일 연속 · 최고 ")
                   .append(h.bestStreak).append("일\n");
                 for (CheckIn c : db.getCheckIns(h.id)) {
                     sb.append("  - ").append(c.day);
-                    if (c.rating > 0) sb.append(" ★").append(c.rating);
+                    if (c.rating > 0) sb.append(" 별점 ").append(c.rating);
                     if (c.memo != null && !c.memo.isEmpty()) sb.append(" ").append(c.memo);
                     sb.append("\n");
                 }
@@ -385,7 +370,7 @@ public class MainActivity extends AppCompatActivity {
             text = "아직 저장된 일지가 없어요.\n메뉴의 '일지 내보내기'를 먼저 눌러 주세요.";
         }
         new AlertDialog.Builder(this)
-                .setTitle("📓 " + JOURNAL_FILE)
+                .setTitle(JOURNAL_FILE)
                 .setMessage(text)
                 .setPositiveButton("닫기", null)
                 .show();
@@ -411,6 +396,17 @@ public class MainActivity extends AppCompatActivity {
         super.onResume();
         Log.i(TAG, "MainActivity onResume() 호출");
         refreshHeader();
+        // 친구 기능: 내 베란다를 올리고, 받은 응원을 내려받는다 (작업 스레드)
+        FriendStore store = FriendStore.get(this);
+        store.publishMyVeranda();
+        store.syncInbox(new FriendStore.Callback<Integer>() {
+            @Override
+            public void onResult(Integer fresh, String error) {
+                if (fresh == null || fresh == 0) return;
+                Toast.makeText(MainActivity.this, "친구에게서 응원 " + fresh + "개가 도착했어요.", Toast.LENGTH_SHORT).show();
+                refreshLevel();
+            }
+        });
         startClock();
     }
 

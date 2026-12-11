@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 별명으로 계정 만들기: 굵은 제목 2줄 + 씨앗 그림 + 입력 칸 + 주 버튼 하나 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:paddingLeft="24dp"
+    android:paddingRight="24dp">
+
+    <TextView
+        style="@style/TextAppearance.HabitPot.Display"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="48dp"
+        android:lineSpacingExtra="4dp"
+        android:text="@string/onboard_title" />
+
+    <TextView
+        style="@style/TextAppearance.HabitPot.Body.Small"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="@string/onboard_desc" />
+
+    <kr.co.company.habitpot.PlantView
+        android:id="@+id/seed"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:importantForAccessibility="no" />
+
+    <EditText
+        android:id="@+id/etNickname"
+        style="@style/InputField"
+        android:hint="@string/onboard_hint"
+        android:imeOptions="actionDone"
+        android:importantForAutofill="no"
+        android:inputType="textPersonName"
+        android:maxLength="10" />
+
+    <TextView
+        style="@style/TextAppearance.HabitPot.Caption"
+        android:id="@+id/tvError"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:layout_marginStart="4dp"
+        android:text="@string/onboard_rule" />
+
+    <Button
+        android:id="@+id/btnStart"
+        style="@style/BigButton"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="16dp"
+        android:text="@string/onboard_start" />
+</LinearLayout>

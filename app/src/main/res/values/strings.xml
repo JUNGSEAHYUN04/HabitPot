@@ -9,8 +9,12 @@
     <string name="today_fmt">오늘 물 준 화분 %1$d / %2$d</string>
     <string name="today_empty">아직 화분이 없어요. 첫 습관을 심어 보세요!</string>
     <string name="countdown_fmt">오늘 물 주기 마감까지 %1$s</string>
-    <string name="tab_shelf">베란다</string>
-    <string name="tab_greenhouse">온실</string>
+    <string name="tab_shelf">키우는 중</string>
+    <string name="tab_greenhouse">꽃 핀 화분</string>
+    <string name="title_pots">내 화분</string>
+    <string name="tile_pots">내 화분</string>
+    <string name="empty_title">아직 화분이 없어요</string>
+    <string name="empty_desc">키우고 싶은 습관 하나를 화분에 심어 보세요.\n하루에 한 번 지킬 때마다 물을 줄 수 있어요.</string>
     <string name="btn_add">새 화분 심기</string>
     <string name="empty_shelf">베란다가 비어 있어요.\n\n키우고 싶은 습관 하나를 화분에 심어 보세요.\n하루에 한 번 지킬 때마다 물을 줄 수 있어요.</string>
     <string name="empty_greenhouse">아직 꽃이 핀 화분이 없어요.\n\n목표 횟수만큼 물을 주면\n꽃이 피어 이곳으로 옮겨져요.</string>
@@ -28,9 +32,35 @@
     <string name="target_none">목표일 정하기</string>
     <string name="share_to_plant">습관 화분에 심기</string>
 
+    <!-- 계정 -->
+    <string name="onboard_title">반가워요!\n뭐라고 불러 드릴까요?</string>
+    <string name="onboard_desc">별명으로 계정을 만들어요. 친구에게 보이는 이름이고, 나중에 설정에서 바꿀 수 있어요.</string>
+    <string name="onboard_hint">별명 (2~10자)</string>
+    <string name="onboard_rule">두 글자 이상, 열 글자까지</string>
+    <string name="onboard_start">시작하기</string>
+
+    <!-- 친구 -->
+    <string name="title_friends">친구</string>
+    <string name="my_code">내 친구 코드</string>
+    <string name="copy_code">코드 복사</string>
+    <string name="share_code">코드 보내기</string>
+    <string name="add_friend">친구 추가</string>
+    <string name="hint_code">친구 코드 6자리</string>
+    <string name="add">추가</string>
+    <string name="friend_list">친구 베란다</string>
+    <string name="friend_list_empty">아직 친구가 없어요. 친구에게 내 코드를 보내 보세요.</string>
+    <string name="friends_setup_title">친구 기능을 준비 중이에요</string>
+    <string name="friends_setup_desc">친구 베란다에 놀러 가려면 Firebase 설정이 필요해요. 프로젝트의 FRIENDS_SETUP.md 를 따라 local.properties 에 프로젝트 ID와 웹 API 키를 넣고 다시 빌드해 주세요.</string>
+    <string name="friend_tap_hint">화분을 누르면 응원 물방울을 줄 수 있어요</string>
+    <string name="loading_veranda">친구 베란다에 가는 중</string>
+    <string name="tile_cheer">응원 남기기</string>
+    <string name="tile_cheer_desc">한마디 보내기</string>
+    <string name="tile_nudge">콕 찌르기</string>
+
     <!-- 메뉴 -->
     <string name="menu_decorate">베란다 꾸미기</string>
     <string name="menu_growth_log">성장 기록</string>
+    <string name="menu_friends">친구</string>
     <string name="menu_export">일지 내보내기</string>
     <string name="menu_view_journal">저장된 일지 보기</string>
     <string name="menu_settings">설정</string>
@@ -98,5 +128,6 @@
         <item>메모</item>
         <item>연속 보너스</item>
         <item>꽃 피우기</item>
+        <item>친구 응원</item>
     </string-array>
 </resources>

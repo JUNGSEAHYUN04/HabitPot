@@ -1,34 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    메인 화면 (세로). 밝은 배경 + 둥근 카드 + 연두색 원형 버튼 (레퍼런스 디자인).
-    가로 화면은 layout-land/activity_main.xml 에서 왼쪽 베란다 / 오른쪽 목록으로 나눈다 (7장).
+    홈 (세로): 굵은 제목 → 베란다 장면(화면 대부분) → 바텀 카드. DESIGN.md 6장 참고.
+    가로 화면은 layout-land/activity_main.xml (왼쪽 장면 / 오른쪽 정보) (7장).
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical">
 
-    <!-- 상단: 상태바 높이만큼은 코드(SystemBars)에서 위쪽 여백으로 더한다 -->
-    <LinearLayout
-        android:id="@+id/header"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:paddingBottom="12dp">
+    <include layout="@layout/view_home_top" />
 
-        <include layout="@layout/view_main_toolbar" />
-
-        <include layout="@layout/view_veranda_card" />
-
-        <include layout="@layout/view_today_tabs" />
-    </LinearLayout>
-
-    <FrameLayout
-        android:id="@+id/fragmentContainer"
+    <include
+        layout="@layout/view_home_scene"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1" />
 
-    <include layout="@layout/view_add_button" />
+    <include layout="@layout/view_home_bottom" />
 </LinearLayout>

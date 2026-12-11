@@ -1,6 +1,16 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
 }
+
+// 친구 기능(Firebase)의 프로젝트 ID와 웹 API 키는 git 에 올라가지 않는 local.properties 에서 읽는다.
+// 비어 있으면 앱은 친구 기능 없이 동작하고, 친구 화면에 설정 안내가 나온다.
+val localProps = Properties().apply {
+    val f = rootProject.file("local.properties")
+    if (f.exists()) f.inputStream().use { load(it) }
+}
+fun localProp(key: String): String = (localProps.getProperty(key) ?: "").trim()
 
 android {
     namespace = "kr.co.company.habitpot"
@@ -10,8 +20,14 @@ android {
         applicationId = "kr.co.company.habitpot"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 3
+        versionName = "3.0"
+        buildConfigField("String", "FIREBASE_PROJECT_ID", "\"${localProp("FIREBASE_PROJECT_ID")}\"")
+        buildConfigField("String", "FIREBASE_API_KEY", "\"${localProp("FIREBASE_API_KEY")}\"")
+    }
+
+    buildFeatures {
+        buildConfig = true
     }
 
     buildTypes {

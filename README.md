@@ -1,4 +1,4 @@
-# 🪴 습관 화분 (HabitPot)
+# 습관 화분 (HabitPot)
 
 > 습관 하나 = 화분 하나.
 > 하루에 한 번 습관을 지키면 **물을 줄 수 있고**, 물을 줄수록 식물이 **씨앗 → 새싹 → 떡잎 → 줄기 → 꽃봉오리 → 꽃**으로 자란다.
@@ -53,6 +53,23 @@
 | (확장) | BroadcastReceiver, AlarmManager, 런타임 권한 | 매일 정한 시각에 **물을 못 받은 화분이 있을 때만** 알림. 재부팅(BOOT_COMPLETED) 시 알람 재등록 |
 
 ---
+
+### (v3) 별명 계정 · 친구 베란다 · 디자인 정리
+
+| 강의 내용 | 앱에서 쓰인 곳 |
+|---|---|
+| 4장 이벤트 처리 (TextWatcher, OnEditorActionListener) | 별명 만들기 화면: 입력하는 동안 2~10자 규칙을 바로 검사, 키보드 완료로 시작 |
+| 12장 SharedPreferences | 별명 계정과 6자리 친구 코드 저장 (`Account`) |
+| 11장 스레드·Handler (ExecutorService) | 친구 베란다 읽기·응원 보내기·받은 응원 내려받기를 작업 스레드에서 하고 Handler 로 화면에 반영 (`FriendStore`) |
+| 네트워크 (HttpURLConnection + JSON) | Firebase 익명 로그인과 Firestore 를 SDK 없이 REST 로 호출 (`FirebaseRest`) |
+| 12장 SQLite (DB v3, onUpgrade) | `friends`(친구 목록), `inbox`(받은 응원) 테이블 추가, 기존 데이터 유지 |
+| 7장 ListView + 헤더 뷰 + 커스텀 어댑터 | 친구 화면: 내 코드 카드·친구 추가를 헤더로, 친구 목록을 BaseAdapter 로 |
+| 5장 컨텍스트 메뉴 / 목록 대화상자 | 친구 길게 눌러 삭제, 응원 문구 고르기·직접 쓰기, 콕 찌를 화분 고르기 |
+| 8장 암시적 인텐트 ACTION_SEND, 클립보드 | 내 친구 코드 보내기·복사 |
+| 7장 프래그먼트 교체 | 화분 목록을 별도 화면(`PotsActivity`)으로 옮기고 탭으로 두 프래그먼트 교체 |
+| 커스텀 뷰 재사용 | 내 베란다와 친구 베란다를 같은 `VerandaView` 로 그림, 장면 속 화분을 눌러 상호작용 |
+
+친구 기능 설정 방법은 [FRIENDS_SETUP.md](FRIENDS_SETUP.md), 디자인 규칙은 [DESIGN.md](DESIGN.md) 참고.
 
 ## 4. 참신한 포인트
 

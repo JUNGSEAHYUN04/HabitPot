@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 친구 화면 위쪽: 내 친구 코드 카드 + 코드로 친구 추가 + 받은 응원 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingBottom="8dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_card_soft"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            style="@style/TextAppearance.HabitPot.Caption"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/my_code" />
+
+        <TextView
+            style="@style/TextAppearance.HabitPot.Display"
+            android:id="@+id/tvMyCode"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:fontFeatureSettings="tnum"
+            android:letterSpacing="0.12"
+            android:textColor="@color/leaf"
+            android:textIsSelectable="true" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnCopy"
+                style="@style/ChipButton"
+                android:text="@string/copy_code" />
+
+            <Button
+                android:id="@+id/btnShareCode"
+                style="@style/ChipButton"
+                android:layout_marginEnd="0dp"
+                android:text="@string/share_code" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView
+        style="@style/SectionLabel"
+        android:text="@string/add_friend" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <EditText
+            android:id="@+id/etCode"
+            style="@style/InputField"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:hint="@string/hint_code"
+            android:importantForAutofill="no"
+            android:inputType="textCapCharacters|textNoSuggestions"
+            android:maxLength="6" />
+
+        <Button
+            android:id="@+id/btnAddFriend"
+            style="@style/BigButton"
+            android:layout_width="84dp"
+            android:layout_height="52dp"
+            android:layout_marginStart="8dp"
+            android:text="@string/add" />
+    </LinearLayout>
+
+    <TextView
+        style="@style/TextAppearance.HabitPot.BodyStrong"
+        android:id="@+id/tvInbox"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/bg_tile"
+        android:gravity="center_vertical"
+        android:paddingLeft="16dp"
+        android:paddingRight="16dp" />
+
+    <TextView
+        style="@style/SectionLabel"
+        android:id="@+id/tvFriendsLabel"
+        android:text="@string/friend_list" />
+</LinearLayout>

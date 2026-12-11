@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 홈 가운데: 베란다 장면 전체 + (화분이 없을 때) 가운데 떠 있는 빈 상태 카드 -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/sceneArea"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:paddingLeft="16dp"
+    android:paddingTop="16dp"
+    android:paddingRight="16dp"
+    android:paddingBottom="16dp">
+
+    <kr.co.company.habitpot.VerandaView
+        android:id="@+id/veranda"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_veranda" />
+
+    <LinearLayout
+        android:id="@+id/emptyCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginLeft="24dp"
+        android:layout_marginRight="24dp"
+        android:background="@drawable/bg_card_soft"
+        android:elevation="2dp"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:visibility="gone">
+
+        <TextView
+            style="@style/TextAppearance.HabitPot.Headline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/empty_title" />
+
+        <TextView
+            style="@style/TextAppearance.HabitPot.Body.Small"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:gravity="center"
+            android:text="@string/empty_desc" />
+
+        <Button
+            android:id="@+id/btnEmptyAdd"
+            style="@style/BigButton"
+            android:layout_height="48dp"
+            android:layout_marginTop="18dp"
+            android:text="@string/btn_add" />
+    </LinearLayout>
+</FrameLayout>

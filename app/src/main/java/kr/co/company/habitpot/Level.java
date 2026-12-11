@@ -2,7 +2,7 @@ package kr.co.company.habitpot;
 
 /**
  * 경험치(XP)와 레벨 계산.
- * - 물 주기 +10, 메모를 남기면 +2, 7일 연속마다 +20, 꽃 피우기 +50
+ * - 물 주기 +10, 메모를 남기면 +2, 7일 연속마다 +20, 꽃 피우기 +50, 친구 응원을 받으면 +3
  * - 레벨 L 에서 L+1 로 가려면 60 + 20 × (L - 1) XP 가 필요하다 (60, 80, 100, …)
  * 레벨이 오르면 베란다를 꾸밀 오브젝트가 해금된다 (Decor 참고).
  */
@@ -11,6 +11,7 @@ public final class Level {
     public static final int XP_MEMO = 2;
     public static final int XP_STREAK7 = 20;
     public static final int XP_BLOOM = 50;
+    public static final int XP_FRIEND = 3;   // 친구에게 응원·물방울을 받을 때
 
     private static final String[] TITLES = {
             "씨앗 정원사", "새싹 정원사", "떡잎 정원사", "초보 정원사", "성실한 정원사",

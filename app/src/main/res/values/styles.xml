@@ -223,6 +223,31 @@
         <item name="android:gravity">center</item>
     </style>
 
+    <!-- 홈 바텀 카드의 행동 타일 (DESIGN.md 5장): 굵은 글자 + 작은 회색 설명, 아이콘 없음 -->
+    <style name="ActionTile">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:minHeight">76dp</item>
+        <item name="android:background">@drawable/bg_tile</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:padding">14dp</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <style name="ActionTile.Title" parent="TextAppearance.HabitPot.Subtitle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+    </style>
+
+    <style name="ActionTile.Desc" parent="TextAppearance.HabitPot.Caption">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">4dp</item>
+        <item name="android:maxLines">2</item>
+    </style>
+
     <!-- 성장 기록 합계 숫자 (Headline 단계) -->
     <style name="LogSum" parent="TextAppearance.HabitPot.Headline">
         <item name="android:layout_width">match_parent</item>

@@ -59,7 +59,7 @@ public final class NotificationHelper {
         Notification n = new Notification.Builder(ctx, CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_stat_drop)
                 .setColor(ctx.getColor(R.color.leaf))
-                .setContentTitle("💧 목마른 화분이 " + thirsty + "개 있어요")
+                .setContentTitle("목마른 화분이 " + thirsty + "개 있어요")
                 .setContentText("오늘이 가기 전에 물을 주면 시들지 않아요.")
                 .setContentIntent(pi)
                 .setAutoCancel(true)

@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<menu xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:id="@+id/action_decorate" android:title="@string/menu_decorate" />
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <!-- 툴바에 보이는 아이콘은 친구 하나뿐. 나머지는 더보기 메뉴 -->
+    <item
+        android:id="@+id/action_friends"
+        android:icon="@drawable/ic_friends"
+        android:title="@string/menu_friends"
+        app:showAsAction="always" />
     <item android:id="@+id/action_growth_log" android:title="@string/menu_growth_log" />
     <item android:id="@+id/action_export" android:title="@string/menu_export" />
     <item android:id="@+id/action_view_journal" android:title="@string/menu_view_journal" />

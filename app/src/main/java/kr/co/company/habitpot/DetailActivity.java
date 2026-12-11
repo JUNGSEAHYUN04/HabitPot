@@ -157,7 +157,6 @@ public class DetailActivity extends AppCompatActivity {
                 + DayUtil.pretty(habit.createdAt) + " 심음");
         bindDday();
         tvHealth.setText(habit.healthText());
-        SystemBars.iconStart(tvHealth, healthIcon(), 18, getColor(R.color.leaf));
 
         pbGrowth.setMax(habit.goalDays);
         pbGrowth.setProgress(habit.total);
@@ -194,7 +193,6 @@ public class DetailActivity extends AppCompatActivity {
         if (dday == null) {
             tvDday.setText(R.string.target_none);
             tvDday.setTextColor(getColor(R.color.text_sub));
-            SystemBars.iconStart(tvDday, R.drawable.ic_calendar, 14, getColor(R.color.text_sub));
             return;
         }
         long left = habit.daysToTarget();
@@ -203,15 +201,14 @@ public class DetailActivity extends AppCompatActivity {
         if (!habit.isBloomed()) {
             if (left < 0) {
                 text += " (지났어요)";
-                color = R.color.danger;
+                color = R.color.text_main;
             } else if (left + 1 < habit.remainingDays()) {
                 text += " · 하루도 빠짐없이 줘도 빠듯해요";
-                color = R.color.warn;
+                color = R.color.text_main;
             }
         }
         tvDday.setText(text);
         tvDday.setTextColor(getColor(color));
-        SystemBars.iconStart(tvDday, R.drawable.ic_calendar, 14, getColor(color));
     }
 
     /** 5장: DatePickerDialog 로 꽃 피울 목표일 정하기 */
@@ -225,7 +222,7 @@ public class DetailActivity extends AppCompatActivity {
                 // DatePicker 의 month 는 0부터 시작
                 db.setTargetDate(habit.id, LocalDate.of(year, month + 1, day).toString());
                 bind();
-                Toast.makeText(DetailActivity.this, "📅 목표일을 정했어요. " + habit.dDayText(), Toast.LENGTH_SHORT).show();
+                Toast.makeText(DetailActivity.this, "목표일을 정했어요. " + habit.dDayText(), Toast.LENGTH_SHORT).show();
             }
         }, init.getYear(), init.getMonthValue() - 1, init.getDayOfMonth());
         dlg.getDatePicker().setMinDate(System.currentTimeMillis() - 1000);
@@ -264,17 +261,6 @@ public class DetailActivity extends AppCompatActivity {
         }
     }
 
-    /** 상태 문구 앞 선 아이콘 */
-    private int healthIcon() {
-        if (habit.isBloomed()) return R.drawable.ic_flower;
-        if (habit.checkedToday) return R.drawable.ic_check_circle;
-        switch (habit.health()) {
-            case PlantView.HEALTH_THIRSTY: return R.drawable.ic_alert;
-            case PlantView.HEALTH_WILTED: return R.drawable.ic_wilt;
-            default: return R.drawable.ic_sprout;
-        }
-    }
-
     // ───────────── 물 주기 ─────────────
     private void showWaterDialog() {
         View view = LayoutInflater.from(this).inflate(R.layout.dialog_water, null);
@@ -290,7 +276,7 @@ public class DetailActivity extends AppCompatActivity {
         comment.setText(ratingComment(0));
 
         new AlertDialog.Builder(this)
-                .setTitle("💧 「" + habit.name + "」 오늘 지켰나요?")
+                .setTitle("「" + habit.name + "」 오늘 지켰나요?")
                 .setView(view)
                 .setPositiveButton("물 주기", (d, w) -> water(rb.getRating(), memo.getText().toString().trim()))
                 .setNegativeButton("아직이요", null)
@@ -300,8 +286,8 @@ public class DetailActivity extends AppCompatActivity {
     private static String ratingComment(float r) {
         if (r <= 0) return "오늘 실천이 얼마나 만족스러웠나요?";
         if (r < 2.5f) return "겨우 해냈어요. 그래도 한 거예요!";
-        if (r < 4f) return "괜찮게 해냈어요 🙂";
-        return "완벽한 하루! 🌟";
+        if (r < 4f) return "괜찮게 해냈어요";
+        return "완벽한 하루!";
     }
 
     private void water(float rating, String memo) {
@@ -318,7 +304,7 @@ public class DetailActivity extends AppCompatActivity {
         toGrowth = habit.growth();
         btnWater.setEnabled(false);
         plant.setHealth(PlantView.HEALTH_OK);
-        if (wasWilted) Toast.makeText(this, "🌿 시들었던 화분이 다시 살아났어요!", Toast.LENGTH_SHORT).show();
+        if (wasWilted) Toast.makeText(this, "시들었던 화분이 다시 살아났어요!", Toast.LENGTH_SHORT).show();
         startWaterAnimation();
     }
 
@@ -351,8 +337,8 @@ public class DetailActivity extends AppCompatActivity {
         } else {
             int stageBefore = PlantView.stageOf(fromGrowth), stageAfter = PlantView.stageOf(toGrowth);
             String msg = stageAfter > stageBefore
-                    ? "🌱 " + stageName(stageAfter) + "(으)로 자랐어요!"
-                    : "💧 물을 줬어요. 꽃까지 " + habit.remainingDays() + "번 남았어요.";
+                    ? "" + stageName(stageAfter) + "(으)로 자랐어요!"
+                    : "물을 줬어요. 꽃까지 " + habit.remainingDays() + "번 남았어요.";
             if (r != null) msg += "  +" + r.xpGained + " XP";
             Toast.makeText(this, msg, Toast.LENGTH_SHORT).show();
             if (r != null && r.leveledUp()) Garden.showLevelUp(this, r.levelBefore, r.levelAfter);
@@ -366,7 +352,7 @@ public class DetailActivity extends AppCompatActivity {
 
     private void showBloomDialog(final Garden.Result r) {
         new AlertDialog.Builder(this)
-                .setTitle("🌸 꽃이 피었어요!")
+                .setTitle("꽃이 피었어요!")
                 .setMessage("「" + habit.name + "」을(를) " + habit.total + "번 지켜서 꽃을 피웠어요.\n"
                         + "최고 " + habit.bestStreak + "일 연속! 이 화분은 온실로 옮길게요.\n\n"
                         + "+" + r.xpGained + " XP를 받았어요.")
@@ -381,9 +367,9 @@ public class DetailActivity extends AppCompatActivity {
     /** 8장: 암시적 인텐트로 다른 앱에 공유 */
     public static Intent shareIntent(Habit h) {
         String text = h.isBloomed()
-                ? "🌸 습관 화분에서 「" + h.name + "」 꽃을 피웠어요! 물 " + h.total + "번, 최고 "
-                        + h.bestStreak + "일 연속 🔥"
-                : "🪴 「" + h.name + "」 화분을 키우는 중! 지금 " + h.streak + "일 연속, 꽃까지 "
+                ? "습관 화분에서 「" + h.name + "」 꽃을 피웠어요! 물 " + h.total + "번, 최고 "
+                        + h.bestStreak + "일 연속"
+                : "「" + h.name + "」 화분을 키우는 중! 지금 " + h.streak + "일 연속, 꽃까지 "
                         + h.remainingDays() + "번 남았어요.";
         Intent send = new Intent(Intent.ACTION_SEND);
         send.setType("text/plain");

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 행동 타일: 바텀 카드 안의 연회색 칸 -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="@color/leaf_light">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/tile" />
+            <corners android:radius="16dp" />
+        </shape>
+    </item>
+</ripple>
