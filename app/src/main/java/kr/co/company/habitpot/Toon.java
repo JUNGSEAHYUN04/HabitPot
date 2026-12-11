@@ -12,9 +12,10 @@ import android.graphics.RectF;
  * 색 팔레트와 "채우고 → 갈색 선 → 점선 하이라이트" 순서를 여기 한 곳에 모아 둔다.
  *
  * 규칙 요약
- *  - 외곽선은 검정이 아니라 따뜻한 갈색(LINE) 한 가지, 둥근 이음새.
- *  - 면은 그라데이션 없이 단색 2톤: 밝은 바탕 + 아래·옆에 한 단계 진한 그늘.
- *  - 윗면 안쪽에 흰 점선(바느질 느낌) 하이라이트.
+ *  - 외곽선은 검정이 아니라 **그 면 색의 진한 톤**(ink), 가늘고 둥근 이음새. 색 없는 선은 따뜻한 갈색(LINE).
+ *  - 면은 그라데이션 없이 단색 2톤: 밝은 바탕 + 아래·옆에 한 단계 진한 그늘 덩어리.
+ *  - 위·왼쪽에 짧고 둥근 흰 하이라이트 획 (gloss).
+ *  - 나뭇결·잎맥·바느질 같은 잔디테일은 ink 색을 반투명하게.
  *  - 그림자는 아래에 납작한 반투명 갈색 타원 하나.
  */
 public final class Toon {
@@ -35,9 +36,9 @@ public final class Toon {
     public static final int WALL_STRIPE = 0xFFE4EACB;
 
     // ── 나무 ──
-    public static final int WOOD = 0xFFD2A574;
-    public static final int WOOD_SHADE = 0xFFB4865A;
-    public static final int WOOD_LIGHT = 0xFFE8C99A;
+    public static final int WOOD = 0xFFC9A07C;
+    public static final int WOOD_SHADE = 0xFFAD8462;
+    public static final int WOOD_LIGHT = 0xFFDEBF9C;
 
     // ── 파스텔 (채도 낮은 따뜻한 색) ──
     public static final int BUTTER = 0xFFFFDC7E;
@@ -60,6 +61,20 @@ public final class Toon {
     private static final DashPathEffect[] dashCache = new DashPathEffect[1];
     private static float dashFor = -1;
 
+    /** 면 색의 진한 톤: 외곽선·디테일용 (밝기 58%, 따뜻한 갈색 쪽으로 살짝) */
+    public static int ink(int c) {
+        int r = (c >> 16) & 255, g = (c >> 8) & 255, b = c & 255;
+        r = (int) (r * 0.52f + 0x6E * 0.18f);
+        g = (int) (g * 0.50f + 0x51 * 0.18f);
+        b = (int) (b * 0.48f + 0x40 * 0.18f);
+        return 0xFF000000 | (Math.min(255, r) << 16) | (Math.min(255, g) << 8) | Math.min(255, b);
+    }
+
+    /** ink 색 반투명 (나뭇결·잎맥 같은 잔디테일) */
+    public static int detail(int c, int alpha) {
+        return (ink(c) & 0xFFFFFF) | (alpha << 24);
+    }
+
     /** 채우기 */
     public static void fill(Paint p, int color) {
         p.setPathEffect(null);
@@ -79,11 +94,17 @@ public final class Toon {
         p.setColor(LINE);
     }
 
-    /** path 를 채우고 갈색 선을 두른다 */
+    /** 면 색의 진한 톤으로 선 */
+    public static void line(Paint p, float width, int fillColor) {
+        line(p, width);
+        p.setColor(ink(fillColor));
+    }
+
+    /** path 를 채우고 같은 색의 진한 톤 선을 두른다 */
     public static void shape(Canvas c, Paint p, Path path, int color, float lw) {
         fill(p, color);
         c.drawPath(path, p);
-        line(p, lw);
+        line(p, lw, color);
         c.drawPath(path, p);
         fill(p, color);
     }
@@ -91,7 +112,7 @@ public final class Toon {
     public static void roundRect(Canvas c, Paint p, RectF r, float radius, int color, float lw) {
         fill(p, color);
         c.drawRoundRect(r, radius, radius, p);
-        line(p, lw);
+        line(p, lw, color);
         c.drawRoundRect(r, radius, radius, p);
         fill(p, color);
     }
@@ -99,7 +120,7 @@ public final class Toon {
     public static void oval(Canvas c, Paint p, RectF r, int color, float lw) {
         fill(p, color);
         c.drawOval(r, p);
-        line(p, lw);
+        line(p, lw, color);
         c.drawOval(r, p);
         fill(p, color);
     }
@@ -107,7 +128,7 @@ public final class Toon {
     public static void circle(Canvas c, Paint p, float cx, float cy, float rad, int color, float lw) {
         fill(p, color);
         c.drawCircle(cx, cy, rad, p);
-        line(p, lw);
+        line(p, lw, color);
         c.drawCircle(cx, cy, rad, p);
         fill(p, color);
     }
@@ -126,16 +147,41 @@ public final class Toon {
         p.setPathEffect(dashCache[0]);
     }
 
+    /** 짧고 둥근 흰 하이라이트 획 (선의 가운데 70%만) */
     public static void dashLine(Canvas c, Paint p, float x1, float y1, float x2, float y2, float width) {
-        dash(p, width);
-        c.drawLine(x1, y1, x2, y2, p);
-        p.setPathEffect(null);
+        gloss(p, width);
+        float dx = (x2 - x1) * 0.15f, dy = (y2 - y1) * 0.15f;
+        c.drawLine(x1 + dx, y1 + dy, x2 - dx, y2 - dy, p);
     }
 
     public static void dashArc(Canvas c, Paint p, RectF r, float start, float sweep, float width) {
-        dash(p, width);
-        c.drawArc(r, start, sweep, false, p);
+        gloss(p, width);
+        c.drawArc(r, start + sweep * 0.1f, sweep * 0.8f, false, p);
+    }
+
+    /** 흰 하이라이트 붓 */
+    public static void gloss(Paint p, float width) {
         p.setPathEffect(null);
+        p.setShader(null);
+        p.setStyle(Paint.Style.STROKE);
+        p.setStrokeCap(Paint.Cap.ROUND);
+        p.setStrokeWidth(width * 1.3f);
+        p.setColor(0xB3FFFFFF);
+    }
+
+    /** 안쪽 그늘 덩어리: clip 된 상태에서 아래·오른쪽을 진하게 */
+    public static void shade(Canvas c, Paint p, Path clip, RectF blob, int color) {
+        int save = c.save();
+        c.clipPath(clip);
+        fill(p, color);
+        c.drawOval(blob, p);
+        c.restoreToCount(save);
+    }
+
+    /** 반투명 진한 톤 디테일 선 (나뭇결·잎맥) */
+    public static void detailLine(Paint p, float width, int fillColor, int alpha) {
+        line(p, width);
+        p.setColor(detail(fillColor, alpha));
     }
 
     /** 납작한 바닥 그림자 */
@@ -158,7 +204,7 @@ public final class Toon {
         for (int i = 0; i < 5; i++) {
             double a = Math.PI * 2 * i / 5 - Math.PI / 2;
             float px = cx + (float) Math.cos(a) * s, py = cy + (float) Math.sin(a) * s;
-            line(p, lw);
+            line(p, lw, petal);
             c.drawCircle(px, py, s * 0.78f, p);
         }
         fill(p, petal);
@@ -167,5 +213,45 @@ public final class Toon {
             c.drawCircle(cx + (float) Math.cos(a) * s, cy + (float) Math.sin(a) * s, s * 0.78f, p);
         }
         circle(c, p, cx, cy, s * 0.5f, BUTTER, lw * 0.8f);
+    }
+
+    /** 하트 모양 덩굴잎 (아이비·스킨답서스): 꼭지(x,y)에서 angle 방향(도, 0=위)으로 */
+    public static void heartLeaf(Canvas c, Paint p, Path path, float x, float y, float size, float angle, int color, float lw) {
+        c.save();
+        c.translate(x, y);
+        c.rotate(angle);
+        float s = size;
+        path.reset();
+        path.moveTo(0, -s * 0.18f);
+        path.cubicTo(-s * 0.35f, -s * 0.05f, -s * 0.62f, -s * 0.45f, -s * 0.42f, -s * 0.72f);
+        path.cubicTo(-s * 0.28f, -s * 0.9f, -s * 0.08f, -s * 0.98f, 0, -s * 1.08f);
+        path.cubicTo(s * 0.08f, -s * 0.98f, s * 0.28f, -s * 0.9f, s * 0.42f, -s * 0.72f);
+        path.cubicTo(s * 0.62f, -s * 0.45f, s * 0.35f, -s * 0.05f, 0, -s * 0.18f);
+        path.close();
+        shape(c, p, path, color, lw);
+        detailLine(p, lw * 0.7f, color, 0x88);
+        c.drawLine(0, -s * 0.24f, 0, -s * 0.8f, p);
+        fill(p, 0);
+        c.restore();
+    }
+
+    /** 늘어진 덩굴: (x1,y1)~(x2,y2) 사이를 sag 만큼 처지며 하트잎이 번갈아 달린다 */
+    public static void vine(Canvas c, Paint p, Path path, float x1, float y1, float x2, float y2, float sag,
+                            float leaf, int count, float lw, int[] flowers) {
+        line(p, lw * 0.9f, 0xFF8DB36A);
+        path.reset();
+        path.moveTo(x1, y1);
+        path.quadTo((x1 + x2) / 2f, (y1 + y2) / 2f + sag, x2, y2);
+        c.drawPath(path, p);
+        int[] greens = {0xFFA9C98A, 0xFF8DB36A, 0xFFB9D49A};
+        for (int i = 0; i <= count; i++) {
+            float t = i / (float) count;
+            float px = (1 - t) * (1 - t) * x1 + 2 * (1 - t) * t * (x1 + x2) / 2f + t * t * x2;
+            float py = (1 - t) * (1 - t) * y1 + 2 * (1 - t) * t * ((y1 + y2) / 2f + sag) + t * t * y2;
+            float ang = (i % 2 == 0 ? 150 : 210) + (i % 3) * 8;
+            float sz = leaf * (0.8f + (i % 3) * 0.15f);
+            heartLeaf(c, p, path, px, py, sz, ang, greens[i % greens.length], lw);
+            if (flowers != null && i % 3 == 1) flower(c, p, px + leaf * 0.3f, py - leaf * 0.1f, leaf * 0.28f, flowers[(i / 3) % flowers.length], lw * 0.6f);
+        }
     }
 }

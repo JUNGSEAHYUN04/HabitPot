@@ -120,17 +120,17 @@ public final class Decor {
 
     // ───────────── 그리기 (지역 좌표 0..w, 0..h) ─────────────
     /** 지역 좌표 기준 외곽선 굵기 */
-    private static final float LW = 1.3f;
+    private static final float LW = 0.95f;
     private static final float DW = 0.9f;   // 점선 하이라이트 굵기
 
     public void draw(Canvas c, Paint p, Path path, RectF r) {
         p.setStyle(Paint.Style.FILL);
         p.setStrokeCap(Paint.Cap.ROUND);
         switch (id) {
-            case "rug_stripe": drawRugStripe(c, p, r); break;
-            case "rug_flower": drawRugFlower(c, p, r); break;
+            case "rug_stripe": drawRugStripe(c, p, path, r); break;
+            case "rug_flower": drawRugFlower(c, p, path, r); break;
             case "chair": drawChair(c, p, path, r); break;
-            case "sofa": drawSofa(c, p, r); break;
+            case "sofa": drawSofa(c, p, path, r); break;
             case "lights": drawLights(c, p, path, r); break;
             case "balloon": drawBalloon(c, p, path, r); break;
             case "star_lamp": drawStarLamp(c, p, path, r); break;
@@ -152,168 +152,333 @@ public final class Decor {
         Toon.shadow(c, p, r);
     }
 
-    // 러그: 위에서 내려다본 타원
-    private void drawRugStripe(Canvas c, Paint p, RectF r) {
-        tassels(c, p, 0xFFF0D49A);
-        r.set(4, 2, w - 4, h - 2);
-        Toon.oval(c, p, r, 0xFFF7E3B5, LW);
-        r.set(12, 7, w - 12, h - 7);
-        Toon.oval(c, p, r, Toon.SAGE, LW * 0.8f);
-        r.set(19, 11, w - 19, h - 11);
-        Toon.oval(c, p, r, 0xFFFFF1D2, LW * 0.8f);
-        r.set(27, 15, w - 27, h - 15);
-        Toon.oval(c, p, r, Toon.PEACH, LW * 0.8f);
-        r.set(8, 4.6f, w - 8, h - 4.6f);
-        Toon.dashArc(c, p, r, 0, 360, DW);
+    // ── 공통 잔디테일 ──
+    /** 나뭇결: 가로로 짧게 끊긴 반투명 진한 선 몇 줄 */
+    private static void grainH(Canvas c, Paint p, float l, float t, float rr, float b, int wood) {
+        Toon.detailLine(p, LW * 0.6f, wood, 0x80);
+        float h = b - t;
+        c.drawLine(l + (rr - l) * 0.12f, t + h * 0.35f, l + (rr - l) * 0.45f, t + h * 0.35f, p);
+        c.drawLine(l + (rr - l) * 0.55f, t + h * 0.62f, l + (rr - l) * 0.86f, t + h * 0.62f, p);
     }
 
-    private void drawRugFlower(Canvas c, Paint p, RectF r) {
-        tassels(c, p, 0xFFF3B7BC);
+    /** 나뭇결: 세로 */
+    private static void grainV(Canvas c, Paint p, float l, float t, float rr, float b, int wood) {
+        Toon.detailLine(p, LW * 0.6f, wood, 0x80);
+        float w = rr - l;
+        c.drawLine(l + w * 0.4f, t + (b - t) * 0.15f, l + w * 0.4f, t + (b - t) * 0.45f, p);
+        c.drawLine(l + w * 0.65f, t + (b - t) * 0.55f, l + w * 0.65f, t + (b - t) * 0.85f, p);
+    }
+
+    /** 바느질 점선 (진한 톤) */
+    private static void stitch(Canvas c, Paint p, Path path, int color) {
+        Toon.detailLine(p, LW * 0.55f, color, 0x99);
+        p.setPathEffect(new android.graphics.DashPathEffect(new float[]{1.2f, 1.1f}, 0));
+        c.drawPath(path, p);
+        p.setPathEffect(null);
+    }
+
+    // 러그: 위에서 내려다본 타원 + 술
+    private void drawRugStripe(Canvas c, Paint p, Path path, RectF r) {
+        int base = 0xFFF6E2B6;
+        tassels(c, p, base);
         r.set(4, 2, w - 4, h - 2);
-        Toon.oval(c, p, r, Toon.PINK, LW);
-        r.set(11, 6, w - 11, h - 6);
-        Toon.oval(c, p, r, 0xFFFFF1E6, LW * 0.8f);
+        Toon.oval(c, p, r, base, LW);
+        int[] rings = {Toon.SAGE, 0xFFFFF3D8, Toon.PEACH, 0xFFFFF3D8, Toon.BUTTER};
+        for (int i = 0; i < rings.length; i++) {
+            float in = 7 + i * 5.2f, inY = 3.2f + i * 2.9f;
+            r.set(4 + in, 2 + inY, w - 4 - in, h - 2 - inY);
+            Toon.fill(p, rings[i]);
+            c.drawOval(r, p);
+        }
+        // 짠 결: 작은 V 무늬가 한 바퀴
+        Toon.detailLine(p, LW * 0.5f, Toon.SAGE, 0x99);
+        for (int i = 0; i < 22; i++) {
+            double a = Math.PI * 2 * i / 22;
+            float cx = w / 2f + (float) Math.cos(a) * (w / 2f - 14.5f), cy = h / 2f + (float) Math.sin(a) * (h / 2f - 7.2f);
+            c.drawLine(cx - 0.9f, cy - 0.6f, cx, cy + 0.4f, p);
+            c.drawLine(cx, cy + 0.4f, cx + 0.9f, cy - 0.6f, p);
+        }
         r.set(8, 4.2f, w - 8, h - 4.2f);
-        Toon.dashArc(c, p, r, 0, 360, DW);
-        int[] petals = {Toon.BUTTER, Toon.SKY, Toon.PINK, Toon.LAVENDER, Toon.BUTTER, Toon.SKY};
+        path.reset();
+        path.addOval(r, Path.Direction.CW);
+        stitch(c, p, path, base);
+    }
+
+    private void drawRugFlower(Canvas c, Paint p, Path path, RectF r) {
+        int base = 0xFFF4B9BC;
+        tassels(c, p, base);
+        r.set(4, 2, w - 4, h - 2);
+        Toon.oval(c, p, r, base, LW);
+        // 물결 테두리 (작은 원 반쪽이 한 바퀴)
+        Toon.fill(p, 0xFFFBD3D3);
+        for (int i = 0; i < 30; i++) {
+            double a = Math.PI * 2 * i / 30;
+            c.drawCircle(w / 2f + (float) Math.cos(a) * (w / 2f - 9), h / 2f + (float) Math.sin(a) * (h / 2f - 5), 2.1f, p);
+        }
+        r.set(13, 7, w - 13, h - 7);
+        Toon.oval(c, p, r, 0xFFFFF4EA, LW * 0.8f);
+        r.set(16, 8.6f, w - 16, h - 8.6f);
+        path.reset();
+        path.addOval(r, Path.Direction.CW);
+        stitch(c, p, path, base);
+        int[] petals = {Toon.BUTTER, Toon.SKY, Toon.PINK, Toon.LAVENDER, Toon.PEACH, Toon.SKY};
         for (int i = 0; i < 6; i++) {
             double a = Math.PI * 2 * i / 6 + 0.3;
-            float fx = w / 2f + (float) Math.cos(a) * (w / 2f - 26), fy = h / 2f + (float) Math.sin(a) * (h / 2f - 12);
-            Toon.flower(c, p, fx, fy, 2f, petals[i], LW * 0.6f);
+            float fx = w / 2f + (float) Math.cos(a) * (w / 2f - 27), fy = h / 2f + (float) Math.sin(a) * (h / 2f - 14);
+            leafPair(c, p, fx, fy + 1.6f, 1.6f);
+            Toon.flower(c, p, fx, fy, 1.9f, petals[i], LW * 0.55f);
         }
-        Toon.flower(c, p, w / 2f, h / 2f, 2.6f, Toon.PEACH, LW * 0.7f);
+        leafPair(c, p, w / 2f, h / 2f + 2.2f, 2.2f);
+        Toon.flower(c, p, w / 2f, h / 2f, 2.6f, Toon.PINK, LW * 0.6f);
+    }
+
+    private static void leafPair(Canvas c, Paint p, float x, float y, float s) {
+        RectF r = new RectF();
+        for (int k = -1; k <= 1; k += 2) {
+            r.set(x + k * s * 0.3f - s * 0.9f, y - s * 0.4f, x + k * s * 0.3f + s * 0.9f, y + s * 0.4f);
+            c.save();
+            c.rotate(k * 25, x, y);
+            c.translate(k * s * 0.8f, 0);
+            Toon.oval(c, p, r, Toon.LEAF, LW * 0.5f);
+            c.restore();
+        }
     }
 
     private void tassels(Canvas c, Paint p, int color) {
-        Toon.line(p, LW * 0.8f);
-        p.setColor(color);
-        for (int i = -2; i <= 2; i++) {
-            float y = h / 2f + i * 3.2f;
-            c.drawLine(0.5f, y, 6, y, p);
-            c.drawLine(w - 6, y, w - 0.5f, y, p);
+        Toon.line(p, LW * 1.1f, color);
+        for (int i = -3; i <= 3; i++) {
+            float y = h / 2f + i * 2.6f;
+            float k = 1f - Math.abs(i) * 0.08f;
+            c.drawLine(1, y, 6, y, p);
+            c.drawLine(w - 6, y, w - 1, y, p);
+            Toon.fill(p, color);
+            c.drawCircle(1.2f * k, y, 0.9f, p);
+            c.drawCircle(w - 1.2f * k, y, 0.9f, p);
+            Toon.line(p, LW * 1.1f, color);
         }
     }
 
+    /** 나무 의자: 둥근 등받이 살 + 꽃 조각 + 체크무늬 방석 */
     private void drawChair(Canvas c, Paint p, Path path, RectF r) {
+        int wood = 0xFFC9A07C, woodD = 0xFFAD8462, woodL = 0xFFDEBF9C;
         floorShadow(c, p, r, 4, 40, 50.5f);
-        // 짧은 다리
-        for (float lx : new float[]{7, 32}) {
-            r.set(lx, 36, lx + 5, 51);
-            Toon.roundRect(c, p, r, 2, Toon.WOOD_SHADE, LW);
+        // 뒷다리
+        for (float lx : new float[]{9, 30}) {
+            r.set(lx, 30, lx + 4.5f, 49);
+            Toon.roundRect(c, p, r, 2, woodD, LW);
         }
-        // 등받이: 위가 둥근 판 + 세로 살
+        // 등받이 기둥 2개 + 위 가로대
+        for (float lx : new float[]{6.5f, 33}) {
+            r.set(lx, 6, lx + 4.5f, 31);
+            Toon.roundRect(c, p, r, 2.2f, wood, LW);
+            grainV(c, p, lx, 6, lx + 4.5f, 31, wood);
+        }
+        r.set(4.5f, 2.5f, 39.5f, 10.5f);
+        Toon.roundRect(c, p, r, 4, wood, LW);
+        grainH(c, p, 4.5f, 2.5f, 39.5f, 10.5f, wood);
+        Toon.dashLine(c, p, 8, 4.4f, 16, 4.4f, LW);
+        // 가운데 꽃 조각
+        Toon.circle(c, p, 22, 6.5f, 2.6f, woodL, LW * 0.7f);
+        Toon.flower(c, p, 22, 6.5f, 1.2f, Toon.PINK, LW * 0.45f);
+        // 세로 살 3개
+        for (float sx : new float[]{14, 20.3f, 26.6f}) {
+            r.set(sx, 10, sx + 3.4f, 26);
+            Toon.roundRect(c, p, r, 1.6f, woodL, LW * 0.85f);
+        }
+        // 앉는 판: 앞면 + 윗면
+        r.set(3, 26, 41, 36);
+        Toon.roundRect(c, p, r, 3.5f, woodD, LW);
+        r.set(3, 26, 41, 32);
+        Toon.roundRect(c, p, r, 3.5f, woodL, LW);
+        grainH(c, p, 3, 32, 41, 36, woodD);
+        // 앞다리
+        for (float lx : new float[]{5.5f, 34}) {
+            r.set(lx, 34, lx + 4.6f, 51);
+            Toon.roundRect(c, p, r, 2, wood, LW);
+            grainV(c, p, lx, 34, lx + 4.6f, 51, wood);
+        }
+        // 방석: 세이지 체크무늬 + 단추
         path.reset();
-        path.moveTo(7, 28);
-        path.lineTo(7, 9);
-        path.quadTo(7, 2, 14, 2);
-        path.lineTo(30, 2);
-        path.quadTo(37, 2, 37, 9);
-        path.lineTo(37, 28);
-        path.close();
-        Toon.shape(c, p, path, Toon.WOOD, LW);
-        r.set(11, 8, 33, 26);
-        Toon.roundRect(c, p, r, 3, Toon.IVORY, LW * 0.8f);
-        Toon.line(p, LW * 0.8f);
-        p.setColor(Toon.LINE_SOFT);
-        c.drawLine(18.3f, 9, 18.3f, 25, p);
-        c.drawLine(25.7f, 9, 25.7f, 25, p);
-        Toon.dashLine(c, p, 11, 4.6f, 33, 4.6f, DW);
-        // 앉는 판: 윗면 + 앞면
-        r.set(3, 27, 41, 40);
-        Toon.roundRect(c, p, r, 4, Toon.WOOD_SHADE, LW);
-        r.set(3, 27, 41, 35);
-        Toon.roundRect(c, p, r, 4, Toon.WOOD_LIGHT, LW);
-        // 방석
-        r.set(9, 24.5f, 35, 33);
-        Toon.roundRect(c, p, r, 4, Toon.SAGE, LW);
-        Toon.dashLine(c, p, 13, 27, 31, 27, DW);
+        r.set(8, 22.5f, 36, 31);
+        path.addRoundRect(r, 4, 4, Path.Direction.CW);
+        Toon.fill(p, Toon.SAGE);
+        c.drawPath(path, p);
+        c.save();
+        c.clipPath(path);
+        Toon.fill(p, 0x55FFFFFF);
+        for (float x = 10; x < 36; x += 4.5f) c.drawRect(x, 22, x + 1.8f, 32, p);
+        Toon.fill(p, 0x22FFFFFF);
+        for (float y = 24; y < 31; y += 3.5f) c.drawRect(8, y, 36, y + 1.4f, p);
+        c.restore();
+        Toon.line(p, LW, Toon.SAGE);
+        c.drawPath(path, p);
+        r.set(10, 24.3f, 34, 29.2f);
+        path.reset();
+        path.addRoundRect(r, 2.6f, 2.6f, Path.Direction.CW);
+        stitch(c, p, path, Toon.SAGE);
+        Toon.circle(c, p, 22, 26.7f, 0.9f, Toon.SAGE_SHADE, LW * 0.6f);
     }
 
-    private void drawSofa(Canvas c, Paint p, RectF r) {
+    /** 세이지 소파: 단추 박힌 등받이 + 둥근 팔걸이 + 꽃무늬 쿠션 */
+    private void drawSofa(Canvas c, Paint p, Path path, RectF r) {
+        int sofa = 0xFFBBD49C, sofaD = 0xFF9DBC7D, sofaL = 0xFFD2E4B6;
         floorShadow(c, p, r, 3, 51, 46.5f);
-        for (float lx : new float[]{7, 42}) {
-            r.set(lx, 38, lx + 5, 47);
-            Toon.roundRect(c, p, r, 2, Toon.WOOD_SHADE, LW);
+        for (float lx : new float[]{8, 41.5f}) {
+            r.set(lx, 37, lx + 4.5f, 47);
+            Toon.roundRect(c, p, r, 2, 0xFFAD8462, LW);
         }
-        r.set(6, 4, 48, 28);
-        Toon.roundRect(c, p, r, 9, Toon.SAGE, LW);                 // 등받이
-        Toon.dashLine(c, p, 13, 8, 41, 8, DW);
-        r.set(5, 24, 49, 41);
-        Toon.roundRect(c, p, r, 5, Toon.SAGE_SHADE, LW);           // 앉는 부분 앞면
-        r.set(9, 22, 27.5f, 33);
-        Toon.roundRect(c, p, r, 4, 0xFFCDE2B2, LW);                // 방석 두 개
-        r.set(26.5f, 22, 45, 33);
-        Toon.roundRect(c, p, r, 4, 0xFFCDE2B2, LW);
-        r.set(0, 17, 11, 41);
-        Toon.roundRect(c, p, r, 5.5f, Toon.SAGE, LW);              // 팔걸이
-        r.set(43, 17, 54, 41);
-        Toon.roundRect(c, p, r, 5.5f, Toon.SAGE, LW);
-        Toon.dashLine(c, p, 3.5f, 21, 7.5f, 21, DW);
-        Toon.dashLine(c, p, 46.5f, 21, 50.5f, 21, DW);
-        r.set(13, 12, 25, 24);
-        Toon.roundRect(c, p, r, 4, Toon.BUTTER, LW);               // 쿠션
-        Toon.fill(p, Toon.BUTTER_SHADE);
-        c.drawCircle(19, 18, 1.2f, p);
+        // 등받이
+        r.set(6, 4, 48, 29);
+        Toon.roundRect(c, p, r, 9, sofa, LW);
+        r.set(8, 6, 46, 27);
+        path.reset();
+        path.addRoundRect(r, 7.5f, 7.5f, Path.Direction.CW);
+        stitch(c, p, path, sofa);
+        Toon.detailLine(p, LW * 0.6f, sofa, 0x77);               // 세로 주름 (채널 등받이)
+        for (float bx : new float[]{17, 27, 37}) c.drawLine(bx, 9, bx, 21, p);
+        Toon.dashLine(c, p, 13, 7.6f, 24, 7.2f, LW);
+        // 앉는 부분 앞면 + 방석 두 개
+        r.set(5, 26, 49, 40);
+        Toon.roundRect(c, p, r, 5, sofaD, LW);
+        r.set(9, 22.5f, 27.6f, 33);
+        Toon.roundRect(c, p, r, 4.2f, sofaL, LW);
+        r.set(26.4f, 22.5f, 45, 33);
+        Toon.roundRect(c, p, r, 4.2f, sofaL, LW);
+        Toon.dashLine(c, p, 12, 24.8f, 20, 24.8f, LW);
+        Toon.dashLine(c, p, 29.4f, 24.8f, 37.4f, 24.8f, LW);
+        // 팔걸이 (말린 모양)
+        for (int side = 0; side < 2; side++) {
+            float l = side == 0 ? 0 : 43;
+            r.set(l, 16, l + 11, 41);
+            Toon.roundRect(c, p, r, 5.5f, sofa, LW);
+            r.set(l + 1.6f, 17, l + 9.4f, 24.6f);
+            Toon.oval(c, p, r, sofaL, LW * 0.8f);
+            Toon.detailLine(p, LW * 0.6f, sofa, 0x88);
+            r.set(l + 3.4f, 18.8f, l + 7.6f, 22.8f);
+            c.drawArc(r, 120, 260, false, p);
+        }
+        // 쿠션: 버터색, 작은 꽃무늬
+        path.reset();
+        path.moveTo(13, 12.5f);
+        path.quadTo(19, 10.5f, 25, 12.5f);
+        path.quadTo(26.5f, 18, 25, 23.5f);
+        path.quadTo(19, 25.5f, 13, 23.5f);
+        path.quadTo(11.5f, 18, 13, 12.5f);
+        path.close();
+        Toon.shape(c, p, path, Toon.BUTTER, LW);
+        Toon.flower(c, p, 19, 18, 1.4f, Toon.PINK, LW * 0.45f);
+        Toon.fill(p, Toon.detail(Toon.BUTTER, 0x77));
+        c.drawCircle(15.4f, 15, 0.5f, p);
+        c.drawCircle(22.8f, 21.4f, 0.5f, p);
     }
 
+    /** 전구 줄: 늘어진 줄 + 유리 전구(빛 번짐, 필라멘트, 반사) */
     private void drawLights(Canvas c, Paint p, Path path, RectF r) {
-        Toon.line(p, LW);
-        p.setColor(Toon.LINE_SOFT);
+        Toon.line(p, LW * 0.8f);
+        p.setColor(0xFF8A6A55);
         path.reset();
         path.moveTo(0, 3);
         path.quadTo(50, 18, 100, 3);
         path.quadTo(150, 18, 200, 3);
         c.drawPath(path, p);
-        int[] colors = {Toon.BUTTER, Toon.PINK, Toon.SAGE, Toon.PEACH, Toon.SKY};
+        int[] colors = {0xFFFFE08F, 0xFFF9B9C4, 0xFFC5E0A8, 0xFFFFC9A0, 0xFFBFDDF0};
         int k = 0;
         for (int half = 0; half < 2; half++) {
             for (int i = 1; i <= 4; i++) {
                 float t = i / 5f;
                 float x = half * 100 + 100 * t;
-                float y = (1 - t) * (1 - t) * 3 + 2 * (1 - t) * t * 18 + t * t * 3;  // 2차 베지어
-                Toon.fill(p, 0x40FFF1B8);
-                c.drawCircle(x, y + 6, 6.5f, p);
-                Toon.circle(c, p, x, y + 6, 3.3f, colors[k++ % colors.length], LW);
-                r.set(x - 1.8f, y, x + 1.8f, y + 3);
-                Toon.roundRect(c, p, r, 0.8f, Toon.WOOD_SHADE, LW * 0.8f);
-                Toon.fill(p, 0xCCFFFFFF);
-                c.drawCircle(x - 1.1f, y + 5, 0.9f, p);
+                float y = (1 - t) * (1 - t) * 3 + 2 * (1 - t) * t * 18 + t * t * 3;
+                int col = colors[k++ % colors.length];
+                Toon.fill(p, (col & 0xFFFFFF) | 0x30000000);
+                c.drawCircle(x, y + 7, 7.5f, p);
+                Toon.fill(p, (col & 0xFFFFFF) | 0x40000000);
+                c.drawCircle(x, y + 7, 5, p);
+                path.reset();                                    // 물방울 모양 전구
+                path.moveTo(x - 2.4f, y + 3.4f);
+                path.lineTo(x + 2.4f, y + 3.4f);
+                path.cubicTo(x + 4.4f, y + 6, x + 3.6f, y + 10.2f, x, y + 10.4f);
+                path.cubicTo(x - 3.6f, y + 10.2f, x - 4.4f, y + 6, x - 2.4f, y + 3.4f);
+                path.close();
+                Toon.shape(c, p, path, col, LW * 0.8f);
+                Toon.detailLine(p, LW * 0.5f, col, 0x99);
+                c.drawLine(x - 0.8f, y + 5, x - 0.8f, y + 7.4f, p);
+                c.drawLine(x + 0.8f, y + 5, x + 0.8f, y + 7.4f, p);
+                c.drawLine(x - 0.8f, y + 7.4f, x + 0.8f, y + 7.4f, p);
+                Toon.fill(p, 0xE6FFFFFF);
+                r.set(x - 2.6f, y + 5.4f, x - 1.4f, y + 8);
+                c.drawOval(r, p);
+                r.set(x - 1.9f, y + 0.6f, x + 1.9f, y + 3.8f);
+                Toon.roundRect(c, p, r, 0.7f, 0xFFB79A82, LW * 0.7f);
+                Toon.detailLine(p, LW * 0.45f, 0xFFB79A82, 0x99);
+                c.drawLine(x - 1.4f, y + 2.2f, x + 1.4f, y + 2.2f, p);
             }
         }
     }
 
+    /** 풍선: 광택 + 묶은 매듭 + 리본 */
     private void drawBalloon(Canvas c, Paint p, Path path, RectF r) {
+        int col = 0xFFB9D79A;
         Toon.line(p, LW * 0.8f);
-        p.setColor(Toon.LINE_SOFT);
+        p.setColor(0xFF9C8470);
         path.reset();
-        path.moveTo(14, 28);
+        path.moveTo(14, 29);
         path.cubicTo(10, 34, 18, 38, 13, 46);
         c.drawPath(path, p);
         path.reset();
-        path.moveTo(12, 26); path.lineTo(16, 26); path.lineTo(14, 29.5f); path.close();
-        Toon.shape(c, p, path, Toon.SAGE_SHADE, LW * 0.8f);
-        r.set(3, 1, 25, 27);
-        Toon.oval(c, p, r, Toon.SAGE, LW);
-        r.set(6, 4, 22, 22);
-        Toon.dashArc(c, p, r, 190, 70, DW);
-        Toon.fill(p, Toon.LINE);
-        c.drawCircle(11, 14, 0.9f, p);
-        c.drawCircle(17, 14, 0.9f, p);
-        Toon.blush(c, p, 9, 19, 16.5f, 1.6f, 1f, r);
+        path.moveTo(14, 1);
+        path.cubicTo(22, 1, 25.5f, 8, 25, 14);
+        path.cubicTo(24.4f, 21, 19, 26.4f, 14, 27);
+        path.cubicTo(9, 26.4f, 3.6f, 21, 3, 14);
+        path.cubicTo(2.5f, 8, 6, 1, 14, 1);
+        path.close();
+        Toon.fill(p, col);
+        c.drawPath(path, p);
+        r.set(10, 9, 32, 34);
+        Toon.shade(c, p, path, r, 0xFFA2C682);
+        Toon.line(p, LW, col);
+        c.drawPath(path, p);
+        Toon.fill(p, 0xCCFFFFFF);
+        r.set(6.4f, 5.2f, 10.4f, 11.6f);
+        c.save();
+        c.rotate(-25, 8.4f, 8.4f);
+        c.drawOval(r, p);
+        c.restore();
+        c.drawCircle(9.6f, 13.6f, 0.9f, p);
+        path.reset();                                            // 매듭
+        path.moveTo(12, 26.4f); path.lineTo(16, 26.4f); path.lineTo(15, 29.4f); path.lineTo(13, 29.4f); path.close();
+        Toon.shape(c, p, path, 0xFFA2C682, LW * 0.8f);
+        path.reset();                                            // 리본
+        path.moveTo(14, 31);
+        path.lineTo(10.5f, 29); path.lineTo(10.5f, 33); path.close();
+        path.moveTo(14, 31);
+        path.lineTo(17.5f, 29); path.lineTo(17.5f, 33); path.close();
+        Toon.shape(c, p, path, Toon.PINK, LW * 0.7f);
+        Toon.circle(c, p, 14, 31, 0.9f, Toon.PINK, LW * 0.6f);
     }
 
+    /** 별 조명: 둥근 별 + 안쪽 바느질 + 빛 번짐 + 구슬 */
     private void drawStarLamp(Canvas c, Paint p, Path path, RectF r) {
         Toon.line(p, LW * 0.8f);
-        p.setColor(Toon.LINE_SOFT);
-        c.drawLine(12, 0, 12, 20, p);
-        Toon.fill(p, 0x40FFE79A);
-        c.drawCircle(12, 30, 12, p);
+        p.setColor(0xFF9C8470);
+        c.drawLine(12, 0, 12, 19, p);
+        Toon.circle(c, p, 12, 12, 1.1f, Toon.PINK, LW * 0.5f);
+        Toon.circle(c, p, 12, 15.5f, 1.1f, Toon.SKY, LW * 0.5f);
+        Toon.fill(p, 0x33FFE08F);
+        c.drawCircle(12, 30, 13, p);
+        Toon.fill(p, 0x40FFE08F);
+        c.drawCircle(12, 30, 9.5f, p);
         roundStar(path, 12, 30, 10, 5f);
-        Toon.shape(c, p, path, Toon.BUTTER, LW);
-        Toon.fill(p, Toon.LINE);
-        c.drawCircle(9.8f, 30, 0.8f, p);
-        c.drawCircle(14.2f, 30, 0.8f, p);
-        Toon.blush(c, p, 8.4f, 15.6f, 32, 1.2f, 0.8f, r);
+        Toon.fill(p, 0xFFFFDE85);
+        c.drawPath(path, p);
+        r.set(12, 30, 26, 44);
+        Toon.shade(c, p, path, r, 0xFFF6C95C);
+        Toon.line(p, LW, 0xFFFFDE85);
+        c.drawPath(path, p);
+        roundStar(path, 12, 30.3f, 7, 3.5f);
+        stitch(c, p, path, 0xFFFFDE85);
+        Toon.fill(p, 0xCCFFFFFF);
+        c.drawCircle(9.4f, 26.4f, 0.9f, p);
+        c.drawCircle(10.8f, 25.2f, 0.5f, p);
     }
 
     /** 끝이 둥근 별 */
@@ -333,179 +498,325 @@ public final class Decor {
         path.close();
     }
 
+    /** 물뿌리개: 하늘색 몸통 + 띠 + 구멍 뚫린 꼭지 + 잎 스티커 + 물방울 */
     private void drawCan(Canvas c, Paint p, Path path, RectF r) {
+        int can = 0xFFB4D6EC, canD = 0xFF94BEDB, band = 0xFFF4E6C8;
         floorShadow(c, p, r, 3, 25, 25.5f);
-        // 손잡이
-        Toon.line(p, 4.2f);
-        r.set(8, 2, 21, 16);
+        // 손잡이 (두 겹 선)
+        r.set(9, 2.5f, 22, 16);
+        Toon.line(p, 4.4f, can);
         c.drawArc(r, 180, 180, false, p);
-        p.setStrokeWidth(2f);
-        p.setColor(Toon.SKY_SHADE);
+        p.setStrokeWidth(2.4f);
+        p.setColor(can);
         c.drawArc(r, 180, 180, false, p);
         // 주둥이
         path.reset();
-        path.moveTo(6, 15); path.lineTo(-1, 6); path.lineTo(1.6f, 4.6f); path.lineTo(8, 12); path.close();
-        Toon.shape(c, p, path, Toon.SKY_SHADE, LW);
-        r.set(-3.5f, 3, 3, 7.4f);
-        Toon.oval(c, p, r, Toon.SKY, LW);
+        path.moveTo(6, 16.5f); path.lineTo(0, 7.5f); path.lineTo(2.4f, 6.2f); path.lineTo(8, 13.4f); path.close();
+        Toon.shape(c, p, path, canD, LW);
+        c.save();
+        c.rotate(-35, -0.4f, 5.6f);
+        r.set(-3.4f, 3.6f, 2.6f, 7.6f);
+        Toon.oval(c, p, r, can, LW);
+        Toon.fill(p, Toon.detail(can, 0xAA));
+        c.drawCircle(-1.8f, 5f, 0.4f, p);
+        c.drawCircle(-0.4f, 5.6f, 0.4f, p);
+        c.drawCircle(1f, 5f, 0.4f, p);
+        c.drawCircle(-0.4f, 4.3f, 0.4f, p);
+        c.restore();
         // 몸통
-        r.set(4, 9, 25, 26);
-        Toon.roundRect(c, p, r, 5, Toon.SKY, LW);
-        Toon.fill(p, Toon.SKY_SHADE);
-        r.set(18, 10, 24, 25);
-        c.drawRoundRect(r, 4, 4, p);
-        Toon.line(p, LW);
-        r.set(4, 9, 25, 26);
-        c.drawRoundRect(r, 5, 5, p);
-        Toon.dashLine(c, p, 7.5f, 12, 7.5f, 21, DW);
-        // 잎 스티커
-        Toon.circle(c, p, 13.5f, 18, 3.2f, Toon.CREAM, LW * 0.7f);
-        Toon.fill(p, Toon.LEAF);
-        r.set(12, 16.4f, 15, 19.6f);
-        c.drawOval(r, p);
-    }
-
-    private void drawFountain(Canvas c, Paint p, Path path, RectF r) {
-        floorShadow(c, p, r, 2, 42, 41f);
-        // 물줄기
-        Toon.line(p, 1.6f);
-        p.setColor(Toon.SKY_SHADE);
         path.reset();
-        path.moveTo(22, 10); path.quadTo(12, 4, 8, 27);
-        path.moveTo(22, 10); path.quadTo(32, 4, 36, 27);
+        r.set(4, 9, 25, 26);
+        path.addRoundRect(r, 5, 5, Path.Direction.CW);
+        Toon.fill(p, can);
         c.drawPath(path, p);
-        // 아래 수반: 앞면 + 윗면(물)
-        r.set(2, 26, 42, 41);
-        Toon.roundRect(c, p, r, 7, Toon.STONE_SHADE, LW);
-        r.set(2, 24, 42, 34);
-        Toon.oval(c, p, r, Toon.STONE, LW);
-        r.set(6, 25.6f, 38, 32.4f);
-        Toon.oval(c, p, r, Toon.SKY, LW * 0.7f);
-        r.set(9, 26.8f, 35, 31.2f);
-        Toon.dashArc(c, p, r, 200, 80, DW);
-        // 기둥 + 위 그릇
-        r.set(19, 13, 25, 29);
-        Toon.roundRect(c, p, r, 2, Toon.STONE, LW);
-        r.set(12, 11, 32, 17);
-        Toon.oval(c, p, r, Toon.STONE, LW);
-        Toon.circle(c, p, 22, 8.5f, 2.4f, Toon.SKY, LW * 0.8f);
+        r.set(17, 8, 30, 30);
+        Toon.shade(c, p, path, r, canD);
+        c.save();
+        c.clipPath(path);
+        Toon.fill(p, band);
+        c.drawRect(3, 19, 26, 22, p);
+        Toon.detailLine(p, LW * 0.6f, band, 0x99);
+        c.drawLine(3, 19, 26, 19, p);
+        c.drawLine(3, 22, 26, 22, p);
+        c.restore();
+        Toon.line(p, LW, can);
+        c.drawPath(path, p);
+        r.set(10, 7.6f, 19, 10.6f);
+        Toon.oval(c, p, r, canD, LW * 0.8f);
+        Toon.dashLine(c, p, 7, 12, 7, 17, LW);
+        // 잎 스티커
+        Toon.circle(c, p, 14.5f, 15, 2.6f, 0xFFFFF8EA, LW * 0.6f);
+        r.set(13.2f, 13.8f, 15.8f, 16.2f);
+        c.save();
+        c.rotate(-35, 14.5f, 15);
+        Toon.oval(c, p, r, Toon.LEAF, LW * 0.4f);
+        c.restore();
+        // 물방울
+        path.reset();
+        path.moveTo(-1.2f, 9.4f);
+        path.quadTo(0.4f, 11.8f, -1.2f, 12.4f);
+        path.quadTo(-2.8f, 11.8f, -1.2f, 9.4f);
+        Toon.shape(c, p, path, can, LW * 0.5f);
     }
 
+    /** 작은 분수: 돌 수반(돌 무늬) + 물결 + 물방울 + 연잎 */
+    private void drawFountain(Canvas c, Paint p, Path path, RectF r) {
+        int stone = 0xFFDCD8CE, stoneD = 0xFFC4BEB0, water = 0xFFB9DCEE;
+        floorShadow(c, p, r, 2, 42, 41f);
+        Toon.line(p, 1.6f, water);
+        path.reset();
+        path.moveTo(22, 10); path.quadTo(12, 3.5f, 8.4f, 27);
+        path.moveTo(22, 10); path.quadTo(32, 3.5f, 35.6f, 27);
+        c.drawPath(path, p);
+        p.setStrokeWidth(0.8f);
+        p.setColor(0xFFE6F3FA);
+        c.drawPath(path, p);
+        r.set(2, 26, 42, 41);
+        Toon.roundRect(c, p, r, 7, stoneD, LW);
+        Toon.fill(p, Toon.detail(stone, 0x55));                  // 돌 무늬
+        r.set(7, 34, 12, 36.4f); c.drawOval(r, p);
+        r.set(30, 35.4f, 34, 37.6f); c.drawOval(r, p);
+        r.set(19, 37, 22, 38.8f); c.drawOval(r, p);
+        r.set(2, 23.5f, 42, 34);
+        Toon.oval(c, p, r, stone, LW);
+        r.set(6, 25.2f, 38, 32.4f);
+        Toon.oval(c, p, r, water, LW * 0.7f);
+        Toon.detailLine(p, LW * 0.6f, water, 0x88);              // 물결
+        r.set(14, 27.2f, 22, 30.4f); c.drawArc(r, 200, 140, false, p);
+        r.set(24, 28, 30, 30.6f); c.drawArc(r, 200, 140, false, p);
+        r.set(30, 26.2f, 36.4f, 29.2f);                           // 연잎
+        Toon.oval(c, p, r, Toon.LEAF, LW * 0.6f);
+        Toon.flower(c, p, 32, 27.4f, 0.9f, Toon.PINK, LW * 0.4f);
+        r.set(19, 13, 25, 29);
+        Toon.roundRect(c, p, r, 2, stone, LW);
+        r.set(12, 10.5f, 32, 17);
+        Toon.oval(c, p, r, stone, LW);
+        r.set(14.5f, 11.6f, 29.5f, 14.6f);
+        Toon.oval(c, p, r, water, LW * 0.6f);
+        Toon.circle(c, p, 22, 8, 2.4f, water, LW * 0.8f);
+        Toon.fill(p, 0xE6FFFFFF);
+        c.drawCircle(21.2f, 7.2f, 0.7f, p);
+        for (float[] d : new float[][]{{6.4f, 20}, {37.6f, 21}, {10.4f, 14}}) {
+            path.reset();
+            path.moveTo(d[0], d[1] - 1.6f);
+            path.quadTo(d[0] + 1.2f, d[1] + 0.2f, d[0], d[1] + 0.6f);
+            path.quadTo(d[0] - 1.2f, d[1] + 0.2f, d[0], d[1] - 1.6f);
+            Toon.shape(c, p, path, water, LW * 0.45f);
+        }
+    }
+
+    /** 동그란 창문: 나무 틀(나뭇결) + 하늘·구름·언덕 + 아래 작은 꽃상자 */
     private void drawWindow(Canvas c, Paint p, Path path, RectF r) {
-        float cx = w / 2f, cy = h / 2f, rad = w / 2f - 1.5f;
-        Toon.circle(c, p, cx, cy, rad, Toon.WOOD, LW);              // 나무 틀
+        int wood = 0xFFC9A07C;
+        float cx = w / 2f, cy = h / 2f - 2f, rad = w / 2f - 2.5f;
+        Toon.circle(c, p, cx, cy, rad, wood, LW);
+        Toon.detailLine(p, LW * 0.6f, wood, 0x80);
+        r.set(cx - rad + 1.4f, cy - rad + 1.4f, cx + rad - 1.4f, cy + rad - 1.4f);
+        c.drawArc(r, 20, 40, false, p);
+        c.drawArc(r, 150, 30, false, p);
         float in = rad - 3.2f;
         Toon.circle(c, p, cx, cy, in, Toon.SKY, LW * 0.8f);
         c.save();
         path.reset();
         path.addCircle(cx, cy, in, Path.Direction.CW);
         c.clipPath(path);
-        Toon.circle(c, p, cx + 6.5f, cy - 6.5f, 3.6f, Toon.BUTTER, LW * 0.7f);
+        Toon.circle(c, p, cx + 6, cy - 6, 3.2f, Toon.BUTTER, LW * 0.6f);
         Toon.fill(p, 0xFFFFFFFF);
-        r.set(cx - 12, cy + 1.5f, cx + 3, cy + 7); c.drawRoundRect(r, 3, 3, p);
-        c.drawCircle(cx - 6.5f, cy + 1.5f, 4, p);
-        Toon.fill(p, Toon.SAGE);
-        c.drawCircle(cx - 6, cy + in + 3, 9, p);
-        c.drawCircle(cx + 8, cy + in + 5, 10, p);
+        r.set(cx - 11, cy - 1.4f, cx + 1, cy + 3.4f); c.drawRoundRect(r, 2.4f, 2.4f, p);
+        c.drawCircle(cx - 6, cy - 1.4f, 3.2f, p);
+        c.drawCircle(cx - 2.6f, cy - 0.4f, 2.2f, p);
+        Toon.circle(c, p, cx - 7, cy + in + 4, 9.4f, Toon.SAGE, LW * 0.6f);
+        Toon.circle(c, p, cx + 8, cy + in + 6, 10.4f, 0xFFA9C98A, LW * 0.6f);
         c.restore();
-        Toon.line(p, 2.2f);
-        p.setColor(Toon.WOOD);
+        Toon.line(p, 2.4f, wood);
         c.drawLine(cx, cy - in, cx, cy + in, p);
         c.drawLine(cx - in, cy, cx + in, cy, p);
-        r.set(cx - rad + 1.6f, cy - rad + 1.6f, cx + rad - 1.6f, cy + rad - 1.6f);
-        Toon.dashArc(c, p, r, 200, 70, DW);
+        p.setStrokeWidth(1.2f);
+        p.setColor(wood);
+        c.drawLine(cx, cy - in, cx, cy + in, p);
+        c.drawLine(cx - in, cy, cx + in, cy, p);
+        r.set(cx - in + 1.6f, cy - in + 1.6f, cx + in - 1.6f, cy + in - 1.6f);
+        Toon.dashArc(c, p, r, 200, 60, LW);
+        // 꽃상자
+        float bt = cy + rad - 2.5f;
+        r.set(cx - 11, bt, cx + 11, bt + 5.5f);
+        Toon.roundRect(c, p, r, 1.6f, 0xFFAD8462, LW);
+        grainH(c, p, cx - 11, bt, cx + 11, bt + 5.5f, 0xFFAD8462);
+        Toon.flower(c, p, cx - 6, bt - 0.8f, 1.5f, Toon.PINK, LW * 0.45f);
+        Toon.flower(c, p, cx + 0.5f, bt - 1.6f, 1.6f, Toon.BUTTER, LW * 0.45f);
+        Toon.flower(c, p, cx + 6.5f, bt - 0.6f, 1.4f, Toon.LAVENDER, LW * 0.45f);
     }
 
+    /** 새집: 비늘 지붕 + 나뭇결 몸통 + 둥근 구멍 + 횃대 + 잎 줄기 */
     private void drawBirdhouse(Canvas c, Paint p, Path path, RectF r) {
+        int body = 0xFFFFE1A0, roof = 0xFFF2A9AE;
         Toon.line(p, LW * 0.8f);
-        p.setColor(Toon.LINE_SOFT);
+        p.setColor(0xFF9C8470);
         c.drawLine(14, 0, 14, 6, p);
+        path.reset();
         r.set(5, 13, 23, 35);
-        Toon.roundRect(c, p, r, 3, Toon.BUTTER, LW);                 // 몸통
-        Toon.fill(p, Toon.BUTTER_SHADE);
-        r.set(18, 14, 22.3f, 34.3f);
-        c.drawRoundRect(r, 2, 2, p);
-        Toon.line(p, LW);
-        r.set(5, 13, 23, 35);
-        c.drawRoundRect(r, 3, 3, p);
+        path.addRoundRect(r, 3, 3, Path.Direction.CW);
+        Toon.fill(p, body);
+        c.drawPath(path, p);
+        r.set(17, 10, 30, 40);
+        Toon.shade(c, p, path, r, 0xFFF5CC7C);
+        Toon.line(p, LW, body);
+        c.drawPath(path, p);
+        Toon.detailLine(p, LW * 0.55f, body, 0x77);               // 판자 이음새
+        c.drawLine(11, 15, 11, 34, p);
+        c.drawLine(17, 15, 17, 34, p);
         path.reset();                                                // 둥근 지붕
-        path.moveTo(1, 17);
-        path.quadTo(0, 14.5f, 2.5f, 13);
+        path.moveTo(1, 17.5f);
+        path.quadTo(0, 15, 2.5f, 13.4f);
         path.lineTo(12, 4.5f);
         path.quadTo(14, 3, 16, 4.5f);
-        path.lineTo(25.5f, 13);
-        path.quadTo(28, 14.5f, 27, 17);
+        path.lineTo(25.5f, 13.4f);
+        path.quadTo(28, 15, 27, 17.5f);
         path.close();
-        Toon.shape(c, p, path, Toon.PINK, LW);
-        Toon.dashLine(c, p, 6, 13, 11.5f, 8.2f, DW);
-        Toon.circle(c, p, 14, 22.5f, 3.3f, 0xFF8A6650, LW * 0.8f);   // 구멍
-        Toon.line(p, LW);
-        c.drawLine(14, 29, 14, 32, p);                                // 횃대
+        Toon.shape(c, p, path, roof, LW);
+        c.save();
+        c.clipPath(path);
+        Toon.detailLine(p, LW * 0.55f, roof, 0x88);                // 기와 비늘
+        for (int row = 0; row < 3; row++) {
+            float y = 8.5f + row * 3.6f;
+            for (float x = 2 + (row % 2) * 1.8f; x < 27; x += 3.6f) {
+                r.set(x, y - 1.8f, x + 3.6f, y + 1.8f);
+                c.drawArc(r, 0, 180, false, p);
+            }
+        }
+        c.restore();
+        Toon.dashLine(c, p, 5.5f, 13.6f, 11.5f, 8, LW);
+        Toon.circle(c, p, 14, 22.5f, 3.4f, 0xFF9A7258, LW * 0.8f);   // 구멍
+        Toon.fill(p, 0x33FFFFFF);
+        c.drawCircle(13, 21.5f, 1.2f, p);
+        r.set(12.8f, 28.4f, 15.2f, 32.6f);
+        Toon.roundRect(c, p, r, 1, 0xFFAD8462, LW * 0.7f);            // 횃대
         r.set(3, 34.5f, 25, 38.5f);
-        Toon.roundRect(c, p, r, 2, Toon.WOOD, LW);
-        Toon.flower(c, p, 6.5f, 33.5f, 1.6f, Toon.PINK, LW * 0.5f);
+        Toon.roundRect(c, p, r, 2, 0xFFC9A07C, LW);
+        grainH(c, p, 3, 34.5f, 25, 38.5f, 0xFFC9A07C);
+        // 지붕 위 잎 줄기
+        Toon.line(p, LW * 0.8f, Toon.LEAF);
+        path.reset();
+        path.moveTo(20, 9); path.quadTo(25, 4, 27.5f, 6.5f);
+        c.drawPath(path, p);
+        for (float[] l : new float[][]{{23, 5.8f, -20}, {26.2f, 5.2f, 30}}) {
+            c.save();
+            c.rotate(l[2], l[0], l[1]);
+            r.set(l[0] - 1.6f, l[1] - 0.9f, l[0] + 1.6f, l[1] + 0.9f);
+            Toon.oval(c, p, r, Toon.LEAF, LW * 0.5f);
+            c.restore();
+        }
     }
 
+    /** 낮잠 고양이: 줄무늬 + 하얀 발·주둥이 + 귀 안쪽 분홍 */
     private void drawCat(Canvas c, Paint p, Path path, RectF r) {
+        int fur = 0xFFF5B77E, furD = 0xFFE59B63, white = 0xFFFFF1E2;
         floorShadow(c, p, r, 2, 26, 19.5f);
-        // 꼬리
-        Toon.line(p, 4.4f);
+        // 꼬리 (줄무늬)
         path.reset();
-        path.moveTo(22, 16); path.quadTo(27.5f, 10, 22.5f, 6.5f);
+        path.moveTo(22, 16.5f); path.quadTo(28, 10, 22.5f, 6);
+        Toon.line(p, 4.6f, fur);
         c.drawPath(path, p);
-        p.setStrokeWidth(2.2f);
-        p.setColor(Toon.PEACH);
+        p.setStrokeWidth(2.6f);
+        p.setColor(fur);
         c.drawPath(path, p);
-        // 식빵처럼 웅크린 몸
+        Toon.detailLine(p, 1.1f, fur, 0xAA);
+        c.drawLine(24.4f, 10.4f, 26, 11.6f, p);
+        c.drawLine(23.4f, 7.4f, 24.6f, 8.6f, p);
+        // 몸
+        path.reset();
         r.set(5, 7.5f, 25, 20);
-        Toon.oval(c, p, r, Toon.PEACH, LW);
-        Toon.fill(p, Toon.PEACH_SHADE);
-        c.drawCircle(15, 9.5f, 1.4f, p);
-        c.drawCircle(19, 9.8f, 1.4f, p);
-        // 머리 + 귀
+        path.addOval(r, Path.Direction.CW);
+        Toon.fill(p, fur);
+        c.drawPath(path, p);
+        r.set(12, 14, 30, 26);
+        Toon.shade(c, p, path, r, furD);
+        Toon.line(p, LW, fur);
+        c.drawPath(path, p);
+        Toon.detailLine(p, 1f, fur, 0xAA);                         // 등 줄무늬
+        c.drawLine(14, 8, 14.6f, 10.6f, p);
+        c.drawLine(17.4f, 7.9f, 17.6f, 10.6f, p);
+        c.drawLine(20.6f, 8.6f, 20.2f, 11.2f, p);
+        // 앞발
+        r.set(8.6f, 17.4f, 12.6f, 20.4f);
+        Toon.oval(c, p, r, white, LW * 0.8f);
+        r.set(12.4f, 17.6f, 16.4f, 20.6f);
+        Toon.oval(c, p, r, white, LW * 0.8f);
+        // 귀 + 머리
         path.reset();
-        path.moveTo(2.2f, 9.5f); path.lineTo(2.6f, 3.5f); path.lineTo(6.8f, 6.6f); path.close();
-        path.moveTo(8.4f, 6.4f); path.lineTo(12.2f, 3.4f); path.lineTo(12.8f, 9.4f); path.close();
-        Toon.shape(c, p, path, Toon.PEACH, LW);
-        Toon.circle(c, p, 7.5f, 12.2f, 6, Toon.PEACH, LW);
-        Toon.fill(p, 0xFFFFE7D6);
-        r.set(4.2f, 12.8f, 10.8f, 17.4f);
-        c.drawOval(r, p);                                             // 하얀 주둥이
-        // 감은 눈 + 볼
-        Toon.line(p, 0.8f);
-        r.set(3.6f, 10, 6.6f, 12.4f); c.drawArc(r, 20, 140, false, p);
-        r.set(8.4f, 10, 11.4f, 12.4f); c.drawArc(r, 20, 140, false, p);
-        Toon.blush(c, p, 3.6f, 11.4f, 14.2f, 1.2f, 0.8f, r);
+        path.moveTo(2.2f, 9.5f); path.lineTo(2.8f, 3.4f); path.lineTo(6.8f, 6.6f); path.close();
+        path.moveTo(8.4f, 6.4f); path.lineTo(12.2f, 3.4f); path.lineTo(12.8f, 9.5f); path.close();
+        Toon.shape(c, p, path, fur, LW);
+        Toon.fill(p, 0xFFF7B3B6);
+        path.reset();
+        path.moveTo(3.4f, 8f); path.lineTo(3.6f, 5.2f); path.lineTo(5.6f, 6.9f); path.close();
+        path.moveTo(9.6f, 6.8f); path.lineTo(11.6f, 5.2f); path.lineTo(11.8f, 8); path.close();
+        c.drawPath(path, p);
+        Toon.circle(c, p, 7.5f, 12.2f, 6, fur, LW);
+        Toon.detailLine(p, 0.9f, fur, 0xAA);                       // 이마 무늬
+        c.drawLine(6.4f, 6.8f, 6.6f, 8.6f, p);
+        c.drawLine(8.6f, 6.8f, 8.4f, 8.6f, p);
+        r.set(4.4f, 13, 10.6f, 17.4f);
+        Toon.fill(p, white);
+        c.drawOval(r, p);
+        // 감은 눈 + 코 + 볼 (동물이라 얼굴은 있다)
+        Toon.line(p, 0.7f, fur);
+        r.set(3.6f, 10.2f, 6.4f, 12.4f); c.drawArc(r, 20, 140, false, p);
+        r.set(8.6f, 10.2f, 11.4f, 12.4f); c.drawArc(r, 20, 140, false, p);
+        Toon.fill(p, 0xFFE99096);
+        c.drawCircle(7.5f, 13.9f, 0.55f, p);
+        Toon.blush(c, p, 3.6f, 11.4f, 14.4f, 1.1f, 0.7f, r);
+        Toon.dashLine(c, p, 11, 8.4f, 16, 8.2f, LW);
         // zZ
         Toon.line(p, 0.7f);
-        p.setColor(Toon.LINE_SOFT);
+        p.setColor(0xFF9C8470);
         path.reset();
         path.moveTo(13, 1); path.lineTo(15.5f, 1); path.lineTo(13, 3.5f); path.lineTo(15.5f, 3.5f);
         c.drawPath(path, p);
     }
 
+    /** 연두 강아지: 늘어진 귀(안쪽 분홍) + 목줄 방울 + 발가락 선 */
     private void drawPuppy(Canvas c, Paint p, Path path, RectF r) {
-        int body = 0xFFD5E8B0, shade = 0xFFB4D18A;
+        int body = 0xFFD8EAB5, shade = 0xFFBBD694;
         floorShadow(c, p, r, 4, 20, 23.5f);
+        path.reset();
         r.set(5.5f, 13, 20.5f, 23.5f);
-        Toon.oval(c, p, r, body, LW);                                // 몸
-        r.set(7.5f, 20, 11.5f, 23.6f);
-        Toon.oval(c, p, r, body, LW * 0.8f);                         // 앞발
-        r.set(14.5f, 20, 18.5f, 23.6f);
-        Toon.oval(c, p, r, body, LW * 0.8f);
-        Toon.circle(c, p, 11, 9.5f, 7.6f, body, LW);                 // 머리
-        r.set(1.2f, 3.5f, 6.4f, 13.5f);
-        Toon.oval(c, p, r, shade, LW);                               // 귀
-        r.set(15.6f, 3.5f, 20.8f, 13.5f);
-        Toon.oval(c, p, r, shade, LW);
-        Toon.fill(p, Toon.LINE);
-        r.set(7.4f, 8, 9.2f, 10.6f); c.drawOval(r, p);
-        r.set(12.8f, 8, 14.6f, 10.6f); c.drawOval(r, p);
-        c.drawCircle(11, 11.4f, 0.9f, p);                            // 코
-        Toon.blush(c, p, 6.6f, 15.4f, 12.4f, 1.5f, 1f, r);
+        path.addOval(r, Path.Direction.CW);
+        Toon.fill(p, body);
+        c.drawPath(path, p);
+        r.set(13, 17, 24, 28);
+        Toon.shade(c, p, path, r, shade);
+        Toon.line(p, LW, body);
+        c.drawPath(path, p);
+        for (float px : new float[]{7.5f, 14.5f}) {
+            r.set(px, 20, px + 4, 23.6f);
+            Toon.oval(c, p, r, body, LW * 0.8f);
+            Toon.detailLine(p, 0.5f, body, 0x99);
+            c.drawLine(px + 1.4f, 22.2f, px + 1.4f, 23.4f, p);
+            c.drawLine(px + 2.6f, 22.2f, px + 2.6f, 23.4f, p);
+        }
+        Toon.circle(c, p, 11, 9.5f, 7.6f, body, LW);
+        Toon.dashLine(c, p, 6.4f, 5.4f, 9.4f, 3.4f, LW);
+        for (int side = 0; side < 2; side++) {
+            float l = side == 0 ? 1.2f : 15.6f;
+            r.set(l, 3.5f, l + 5.2f, 13.5f);
+            Toon.oval(c, p, r, shade, LW);
+            r.set(l + 1.4f, 5.4f, l + 3.8f, 11.6f);
+            Toon.fill(p, 0x80F7B3B6);
+            c.drawOval(r, p);
+        }
+        // 목줄 + 방울
+        r.set(6.4f, 15.2f, 15.6f, 17.4f);
+        Toon.roundRect(c, p, r, 1.1f, Toon.PINK, LW * 0.7f);
+        Toon.circle(c, p, 11, 18.4f, 1.3f, Toon.BUTTER, LW * 0.6f);
+        // 얼굴 (동물)
+        Toon.fill(p, 0xFF6E5140);
+        r.set(7.6f, 8.2f, 9.2f, 10.4f); c.drawOval(r, p);
+        r.set(12.8f, 8.2f, 14.4f, 10.4f); c.drawOval(r, p);
+        r.set(10.1f, 11, 11.9f, 12.2f); c.drawOval(r, p);
+        Toon.blush(c, p, 6.8f, 15.2f, 12.2f, 1.4f, 0.9f, r);
         Toon.fill(p, 0xFFFFFFFF);
-        c.drawCircle(8.6f, 8.6f, 0.45f, p);
-        c.drawCircle(14, 8.6f, 0.45f, p);
-        Toon.dashLine(c, p, 7, 4.2f, 10, 3, DW * 0.8f);
+        c.drawCircle(8.7f, 8.8f, 0.4f, p);
+        c.drawCircle(13.9f, 8.8f, 0.4f, p);
     }
 }

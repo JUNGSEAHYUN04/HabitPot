@@ -476,10 +476,10 @@ public class VerandaView extends ViewGroup {
         float[][] vines = {{-4f, 14f}, {-1.5f, 20f}, {1.5f, 11f}, {4f, 17f}};
         for (int v = 0; v < vines.length; v++) {
             float vx = cx + vines[v][0], len = vines[v][1];
-            for (float t = 0; t <= len; t += 2.4f) {
+            for (float t = 0; t <= len; t += 2.8f) {
                 float lx = vx + (float) Math.sin((t + v * 3) * 0.7f) * 1.1f;
-                rect.set(X(lx - 1.3f), Y(potY + 3f + t), X(lx + 1.3f), Y(potY + 5.2f + t));
-                Toon.oval(c, paint, rect, ((int) t + v) % 2 == 0 ? Toon.LEAF : Toon.SAGE, lw() * 0.6f);
+                Toon.heartLeaf(c, paint, path, X(lx), Y(potY + 2.6f + t), 2.6f * u, ((int) t + v) % 2 == 0 ? 160 : 200,
+                        ((int) t + v) % 2 == 0 ? 0xFFA9C98A : 0xFF8DB36A, lw() * 0.6f);
             }
         }
         // 위로 솟은 잎 덩어리
@@ -549,6 +549,7 @@ public class VerandaView extends ViewGroup {
         for (float y = pegTop + 2.6f; y < pegBottom - 1f; y += 2.6f)
             for (float x = l + 2f; x < r - 1f; x += 2.6f) c.drawCircle(X(x), Y(y), 0.32f * u, paint);
         drawBoard(c, 44f, 72f, pegBottom - 7f, 1.6f);
+        Toon.vine(c, paint, path, X(l + 3f), Y(pegTop + 0.4f), X(l + 22f), Y(pegTop + 0.6f), 3f * u, 3.2f * u, 5, lw() * 0.8f, new int[]{Toon.LAVENDER});
         // 모종삽: 나무 손잡이 + 하늘색 삽날
         float tx = 41.5f, ty = pegTop + 4f;
         rect.set(X(tx - 0.8f), Y(ty), X(tx + 0.8f), Y(ty + 7f));
@@ -573,6 +574,11 @@ public class VerandaView extends ViewGroup {
             Toon.roundRect(c, paint, rect, pr, Toon.WOOD_SHADE, lw());
         }
         for (int k = 0; k < tiers; k++) drawBoard(c, l, r, floorBack - 3f - k * tierGap, 2.2f);
+        // 맨 윗단과 왼쪽 기둥을 타고 내려오는 아이비 덩굴 (꽃이 군데군데)
+        int[] fl = {Toon.PINK, Toon.BUTTER};
+        Toon.vine(c, paint, path, X(l + 1f), Y(topBoard + 0.4f), X(l + 18f), Y(topBoard + 1.2f), 3.2f * u, 3.8f * u, 5, lw() * 0.8f, fl);
+        Toon.vine(c, paint, path, X(r - 16f), Y(topBoard + 1f), X(r - 1f), Y(topBoard + 0.4f), 2.6f * u, 3.6f * u, 4, lw() * 0.8f, fl);
+        Toon.vine(c, paint, path, X(l + 1.4f), Y(topBoard + 2f), X(l + 1.2f), Y(topBoard + Math.min(tierGap, 18f)), 1.2f * u, 3.4f * u, 4, lw() * 0.8f, null);
     }
 
     /** 둥근 나무 판: 밝은 윗면 + 진한 앞면 + 흰 점선 */
