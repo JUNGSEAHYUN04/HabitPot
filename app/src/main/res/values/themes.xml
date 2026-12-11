@@ -10,15 +10,15 @@
         <item name="colorAccent">@color/leaf</item>
         <item name="colorControlNormal">@color/text_sub</item>
         <item name="colorControlActivated">@color/leaf</item>
-        <item name="colorControlHighlight">#1F3F8A55</item>
+        <item name="colorControlHighlight">#339DC383</item>
         <item name="android:windowBackground">@color/cream</item>
         <item name="android:textColorPrimary">@color/text_main</item>
         <item name="android:textColorSecondary">@color/text_sub</item>
         <item name="android:textColorHint">@color/text_hint</item>
 
-        <!-- 글꼴: SUIT -->
-        <item name="android:fontFamily">@font/suit</item>
-        <item name="fontFamily">@font/suit</item>
+        <!-- 글꼴: 강원교육새음 (앱 전체) -->
+        <item name="android:fontFamily">@font/gangwon_saeeum</item>
+        <item name="fontFamily">@font/gangwon_saeeum</item>
 
         <!-- 시스템 바: 투명하게 두고 내용이 뒤로 이어지게 (edge-to-edge) -->
         <item name="android:statusBarColor">@android:color/transparent</item>
@@ -47,24 +47,24 @@
 
     <!-- 초록 헤더 위의 툴바: 아이콘을 흰색으로 -->
     <style name="ThemeOverlay.HabitPot.OnPrimary" parent="ThemeOverlay.AppCompat.Dark.ActionBar">
-        <item name="colorControlNormal">@color/white</item>
+        <item name="colorControlNormal">@color/text_main</item>
     </style>
 
     <style name="ThemeOverlay.HabitPot.Popup" parent="ThemeOverlay.AppCompat.Light">
-        <item name="android:fontFamily">@font/suit</item>
+        <item name="android:fontFamily">@font/gangwon_saeeum</item>
     </style>
 
     <style name="Widget.HabitPot.Button" parent="Widget.AppCompat.Button">
         <item name="android:textAllCaps">false</item>
         <item name="android:stateListAnimator">@null</item>
-        <item name="android:fontFamily">@font/suit_bold</item>
+        <item name="android:fontFamily">@font/gangwon_saeeum</item>
     </style>
 
     <style name="ThemeOverlay.HabitPot.Dialog" parent="ThemeOverlay.AppCompat.Dialog.Alert">
         <item name="colorAccent">@color/leaf</item>
         <item name="colorControlActivated">@color/leaf</item>
         <item name="android:windowBackground">@drawable/bg_dialog</item>
-        <item name="android:fontFamily">@font/suit</item>
+        <item name="android:fontFamily">@font/gangwon_saeeum</item>
         <item name="buttonBarButtonStyle">@style/Widget.HabitPot.DialogButton</item>
         <item name="android:windowTitleStyle">@style/Widget.HabitPot.DialogTitle</item>
     </style>
@@ -72,12 +72,12 @@
     <!-- 대화상자 제목: Headline 단계 -->
     <style name="Widget.HabitPot.DialogTitle" parent="RtlOverlay.DialogWindowTitle.AppCompat">
         <item name="android:textAppearance">@style/TextAppearance.HabitPot.Headline</item>
-        <item name="android:fontFamily">@font/suit_bold</item>
+        <item name="android:fontFamily">@font/gangwon_saeeum</item>
     </style>
 
     <style name="Widget.HabitPot.DialogButton" parent="Widget.AppCompat.Button.ButtonBar.AlertDialog">
         <item name="android:textAllCaps">false</item>
-        <item name="android:fontFamily">@font/suit_bold</item>
+        <item name="android:fontFamily">@font/gangwon_saeeum</item>
         <item name="android:textColor">@color/leaf</item>
     </style>
 </resources>

@@ -254,7 +254,7 @@ public class DetailActivity extends AppCompatActivity {
             SystemBars.iconBottom(tv, watered ? R.drawable.ic_drop : R.drawable.ic_circle, 20,
                     getColor(watered ? R.color.leaf : d.isBefore(planted) ? R.color.line : R.color.disabled));
             tv.setTextColor(getColor(i == 0 ? R.color.leaf : R.color.text_sub));
-            if (i == 0) tv.setTypeface(getResources().getFont(R.font.suit_bold));
+            if (i == 0) tv.setTypeface(getResources().getFont(R.font.gangwon_saeeum));
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0,
                     LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
             weekStrip.addView(tv, lp);
