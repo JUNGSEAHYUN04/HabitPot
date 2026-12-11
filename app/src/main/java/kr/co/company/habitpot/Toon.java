@@ -12,9 +12,10 @@ import android.graphics.RectF;
  * 색 팔레트와 "채우고 → 갈색 선 → 점선 하이라이트" 순서를 여기 한 곳에 모아 둔다.
  *
  * 규칙 요약
- *  - 외곽선은 검정이 아니라 **그 면 색의 진한 톤**(ink), 가늘고 둥근 이음새. 색 없는 선은 따뜻한 갈색(LINE).
- *  - 면은 그라데이션 없이 단색 2톤: 밝은 바탕 + 아래·옆에 한 단계 진한 그늘 덩어리.
- *  - 위·왼쪽에 짧고 둥근 흰 하이라이트 획 (gloss).
+ *  - 외곽선은 검정이 아니라 **따뜻한 갈색 한 가지**(LINE), 둥근 이음새. 모든 오브젝트가 같은 선을 쓴다.
+ *  - 면은 그라데이션 없이 채도 낮은 파스텔 단색 2톤: 밝은 바탕 + 아래·옆에 한 단계 진한 그늘 덩어리.
+ *  - 윗면·가장자리 안쪽에 흰 점선 하이라이트 (gloss).
+ *  - 얼굴은 그리지 않는다.
  *  - 나뭇결·잎맥·바느질 같은 잔디테일은 ink 색을 반투명하게.
  *  - 그림자는 아래에 납작한 반투명 갈색 타원 하나.
  */
@@ -36,24 +37,24 @@ public final class Toon {
     public static final int WALL_STRIPE = 0xFFE4EACB;
 
     // ── 나무 ──
-    public static final int WOOD = 0xFFC9A07C;
-    public static final int WOOD_SHADE = 0xFFAD8462;
-    public static final int WOOD_LIGHT = 0xFFDEBF9C;
+    public static final int WOOD = 0xFFD8B590;
+    public static final int WOOD_SHADE = 0xFFC29C77;
+    public static final int WOOD_LIGHT = 0xFFEBD5B6;
 
     // ── 파스텔 (채도 낮은 따뜻한 색) ──
-    public static final int BUTTER = 0xFFFFDC7E;
-    public static final int BUTTER_SHADE = 0xFFF0BE55;
-    public static final int PEACH = 0xFFF6B48F;
-    public static final int PEACH_SHADE = 0xFFE39570;
-    public static final int PINK = 0xFFF5B3B8;
-    public static final int PINK_SHADE = 0xFFE7928F;
-    public static final int SAGE = 0xFFB9D49A;
-    public static final int SAGE_SHADE = 0xFF97BA78;
-    public static final int LEAF = 0xFF8DBB6E;
-    public static final int LEAF_SHADE = 0xFF6E9C58;
-    public static final int SKY = 0xFFBFDDEE;
-    public static final int SKY_SHADE = 0xFF9CC5DE;
-    public static final int LAVENDER = 0xFFC6B4E6;
+    public static final int BUTTER = 0xFFFFE597;
+    public static final int BUTTER_SHADE = 0xFFF6CF72;
+    public static final int PEACH = 0xFFF9CBAA;
+    public static final int PEACH_SHADE = 0xFFEFB48E;
+    public static final int PINK = 0xFFF8C6CB;
+    public static final int PINK_SHADE = 0xFFEFAAB0;
+    public static final int SAGE = 0xFFC6DDA8;
+    public static final int SAGE_SHADE = 0xFFA9C98A;
+    public static final int LEAF = 0xFFA6CB84;
+    public static final int LEAF_SHADE = 0xFF8AB66C;
+    public static final int SKY = 0xFFCFE7F1;
+    public static final int SKY_SHADE = 0xFFAFD5E8;
+    public static final int LAVENDER = 0xFFD8CBF0;
     public static final int STONE = 0xFFD6D2C8;
     public static final int STONE_SHADE = 0xFFBDB7AA;
     public static final int BLUSH = 0x80FF9FA8;
@@ -61,13 +62,12 @@ public final class Toon {
     private static final DashPathEffect[] dashCache = new DashPathEffect[1];
     private static float dashFor = -1;
 
-    /** 면 색의 진한 톤: 외곽선·디테일용 (밝기 58%, 따뜻한 갈색 쪽으로 살짝) */
+    /**
+     * 외곽선 색. 참고 그림처럼 모든 오브젝트를 같은 따뜻한 갈색 선 하나로 두른다
+     * (면 색마다 선 색을 바꾸지 않는다). 인자는 예전 호출과 맞추려고 남겨 둔다.
+     */
     public static int ink(int c) {
-        int r = (c >> 16) & 255, g = (c >> 8) & 255, b = c & 255;
-        r = (int) (r * 0.52f + 0x6E * 0.18f);
-        g = (int) (g * 0.50f + 0x51 * 0.18f);
-        b = (int) (b * 0.48f + 0x40 * 0.18f);
-        return 0xFF000000 | (Math.min(255, r) << 16) | (Math.min(255, g) << 8) | Math.min(255, b);
+        return LINE;
     }
 
     /** ink 색 반투명 (나뭇결·잎맥 같은 잔디테일) */
@@ -147,26 +147,28 @@ public final class Toon {
         p.setPathEffect(dashCache[0]);
     }
 
-    /** 짧고 둥근 흰 하이라이트 획 (선의 가운데 70%만) */
+    /** 흰 점선 하이라이트 (선의 가운데 80%만) */
     public static void dashLine(Canvas c, Paint p, float x1, float y1, float x2, float y2, float width) {
         gloss(p, width);
-        float dx = (x2 - x1) * 0.15f, dy = (y2 - y1) * 0.15f;
+        float dx = (x2 - x1) * 0.1f, dy = (y2 - y1) * 0.1f;
         c.drawLine(x1 + dx, y1 + dy, x2 - dx, y2 - dy, p);
+        p.setPathEffect(null);
     }
 
     public static void dashArc(Canvas c, Paint p, RectF r, float start, float sweep, float width) {
         gloss(p, width);
         c.drawArc(r, start + sweep * 0.1f, sweep * 0.8f, false, p);
+        p.setPathEffect(null);
     }
 
-    /** 흰 하이라이트 붓 */
+    /** 흰 점선 하이라이트 붓: 참고 그림처럼 면 안쪽 가장자리를 따라 끊어진 흰 선 */
     public static void gloss(Paint p, float width) {
-        p.setPathEffect(null);
         p.setShader(null);
         p.setStyle(Paint.Style.STROKE);
         p.setStrokeCap(Paint.Cap.ROUND);
-        p.setStrokeWidth(width * 1.3f);
-        p.setColor(0xB3FFFFFF);
+        p.setStrokeWidth(width * 1.2f);
+        p.setColor(0xE6FFFFFF);
+        p.setPathEffect(new DashPathEffect(new float[]{width * 1.8f, width * 2.2f}, 0));
     }
 
     /** 안쪽 그늘 덩어리: clip 된 상태에서 아래·오른쪽을 진하게 */
@@ -213,6 +215,37 @@ public final class Toon {
             c.drawCircle(cx + (float) Math.cos(a) * s, cy + (float) Math.sin(a) * s, s * 0.78f, p);
         }
         circle(c, p, cx, cy, s * 0.5f, BUTTER, lw * 0.8f);
+    }
+
+    /** 라탄 격자: clip 안에 대각선 두 방향 줄을 반투명 갈색으로 */
+    public static void lattice(Canvas c, Paint p, Path clip, RectF bounds, float gap, float width) {
+        int save = c.save();
+        c.clipPath(clip);
+        line(p, width);
+        p.setColor(0x806E5140);
+        float h = bounds.height();
+        for (float x = bounds.left - h; x < bounds.right + h; x += gap) {
+            c.drawLine(x, bounds.top, x + h, bounds.bottom, p);
+            c.drawLine(x + h, bounds.top, x, bounds.bottom, p);
+        }
+        c.restoreToCount(save);
+        fill(p, 0);
+    }
+
+    /** 물방울 하나: 꼭지(x,y), 높이 s */
+    public static void drop(Canvas c, Paint p, Path path, float x, float y, float s, int color, float lw) {
+        path.reset();
+        path.moveTo(x, y);
+        path.cubicTo(x + s * 0.18f, y + s * 0.3f, x + s * 0.5f, y + s * 0.5f, x + s * 0.5f, y + s * 0.72f);
+        path.cubicTo(x + s * 0.5f, y + s * 0.9f, x + s * 0.27f, y + s, x, y + s);
+        path.cubicTo(x - s * 0.27f, y + s, x - s * 0.5f, y + s * 0.9f, x - s * 0.5f, y + s * 0.72f);
+        path.cubicTo(x - s * 0.5f, y + s * 0.5f, x - s * 0.18f, y + s * 0.3f, x, y);
+        path.close();
+        shape(c, p, path, color, lw);
+        fill(p, 0xE6FFFFFF);
+        RectF r = new RectF(x - s * 0.3f, y + s * 0.55f, x - s * 0.14f, y + s * 0.8f);
+        c.drawOval(r, p);
+        fill(p, 0);
     }
 
     /** 하트 모양 덩굴잎 (아이비·스킨답서스): 꼭지(x,y)에서 angle 방향(도, 0=위)으로 */
