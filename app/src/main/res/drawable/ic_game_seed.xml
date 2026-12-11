@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 아이템 슬롯: 새싹 화분 (화분 심기) -->
+<!-- 화분 심기: 새싹 화분 (선 아이콘: 갈색 선만, 채우기 없음) -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="40dp" android:height="40dp" android:viewportWidth="48" android:viewportHeight="48">
-    <path android:fillColor="#00000000" android:strokeColor="#8A6F60" android:strokeWidth="2.4" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M24,26V15" />
-    <path android:fillColor="#B4D490" android:strokeColor="#8A6F60" android:strokeWidth="2.4" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M24,18C21,10 12,10 12,15C13,20 20,20 24,18Z" />
-    <path android:fillColor="#C6E0A8" android:strokeColor="#8A6F60" android:strokeWidth="2.4" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M24,15C27,7 36,7 36,12C35,17 28,17 24,15Z" />
-    <path android:fillColor="#F8CDB4" android:strokeColor="#8A6F60" android:strokeWidth="2.4" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M14,31h20l-2.5,11a2,2 0,0 1,-2 1.5h-11a2,2 0,0 1,-2 -1.5z" />
-    <path android:fillColor="#F9CDD3" android:strokeColor="#8A6F60" android:strokeWidth="2.4" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M11,25h26a1.5,1.5 0,0 1,1.5 1.5v3a1.5,1.5 0,0 1,-1.5 1.5h-26a1.5,1.5 0,0 1,-1.5 -1.5v-3a1.5,1.5 0,0 1,1.5 -1.5z" />
+    android:width="36dp" android:height="36dp" android:viewportWidth="48" android:viewportHeight="48">
+    <path android:fillColor="#00000000" android:strokeColor="#8A6F60" android:strokeWidth="2.8" android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M14,28h20l-2.5,13a2,2 0,0 1,-2 1.5h-11a2,2 0,0 1,-2 -1.5z M11,28h26 M24,28v-11 M24,19c-1,-5 -6,-8 -11,-7c0,5 5,8 11,7z M24,17c1,-5 6,-8 11,-7c0,5 -5,8 -11,7z" />
 </vector>

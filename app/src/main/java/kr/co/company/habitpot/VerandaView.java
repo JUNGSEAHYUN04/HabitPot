@@ -256,7 +256,7 @@ public class VerandaView extends ViewGroup {
         paint.setShader(null);
 
         // 천장
-        paint.setColor(0xFFF4EEDF);
+        paint.setColor(0xFFFBF8F2);
         c.drawRect(0, 0, w, h, paint);
 
         // 오른쪽: 하늘만 (땅·건물 없이)
@@ -267,7 +267,7 @@ public class VerandaView extends ViewGroup {
 
 
         // 오른쪽 천장 슬래브
-        paint.setColor(0xFFEBD9BE);
+        paint.setColor(0xFFF3EADF);
         path.reset();
         path.moveTo(X(WALL_R), Y(backTop));
         path.lineTo(w, Y(backTop - 6));
@@ -277,7 +277,7 @@ public class VerandaView extends ViewGroup {
         c.drawPath(path, paint);
 
         // 왼쪽 옆벽
-        paint.setColor(0xFFEFE8D5);
+        paint.setColor(0xFFF7F3EC);
         path.reset();
         path.moveTo(0, 0);
         path.lineTo(X(WALL_L), Y(backTop));
@@ -286,7 +286,7 @@ public class VerandaView extends ViewGroup {
         path.lineTo(0, h);
         path.close();
         c.drawPath(path, paint);
-        paint.setColor(0xFFF9EEDC);      // 옆벽에 비친 햇빛
+        paint.setColor(0xFFFBF8F1);      // 옆벽에 비친 햇빛
         path.reset();
         path.moveTo(X(4), Y(floorBack - 34));
         path.lineTo(X(11), Y(floorBack - 40));
@@ -606,11 +606,6 @@ public class VerandaView extends ViewGroup {
                 x = 28f - d.w * k / 2f;
                 y = hasPeg ? pegTop + 1f : backTop + 3f;
                 break;
-            case Decor.SLOT_SIDE:                   // 벽등: 왼쪽 옆벽 (예전 하트 액자 자리)
-                k = 0.36f;
-                x = 5f;
-                y = Math.max(visTop + 2f, floorBack - 46f);
-                break;
             default:                                // 반려동물: 맨 앞 가운데
                 k = 0.5f;
                 x = 50f - d.w * k / 2f;
@@ -639,22 +634,20 @@ public class VerandaView extends ViewGroup {
             float cy = top - 0.6f * s - tailLen - r;
             // 아랫단은 윗단 선반 판에 닿지 않게: 자리가 모자라면 식물 끝에 살짝 겹쳐 띄운다
             if (v.getBottom() > Y(topBoard) + u) cy = Math.max(cy, v.getBottom() - tierGap * u + 3.8f * u + r);
-            // 말풍선: 반듯한 동그라미 + 아래로 곧게 내려오는 직각 꼬리 (손그림 흔들림 없이 깔끔하게)
+            // 말풍선: 둥근 사각형 + 가운데 아래로 짧게 내려오는 꼬리 (흔들림 없이 깔끔하게)
             path.reset();
-            path.addCircle(cx, cy, r, Path.Direction.CW);
+            rect.set(cx - r, cy - r, cx + r, cy + r);
+            path.addRoundRect(rect, 1.5f * s, 1.5f * s, Path.Direction.CW);
             tail.reset();
-            float tx = cx, ty = cy + r * 0.75f;
-            tail.moveTo(tx, ty);
-            tail.lineTo(tx, cy + r + tailLen);
-            tail.lineTo(tx + 2.2f * s, cy + r * 0.6f);
+            tail.moveTo(cx - 1.3f * s, cy + r - 0.4f * s);
+            tail.lineTo(cx, cy + r + tailLen);
+            tail.lineTo(cx + 1.3f * s, cy + r - 0.4f * s);
             tail.close();
             path.op(tail, Path.Op.UNION);
             Toon.fill(paint, 0xFFFFFFFF);
             c.drawPath(path, paint);
-            Toon.line(paint, Math.max(1.4f, 0.55f * s));
-            paint.setStrokeJoin(Paint.Join.MITER);
+            Toon.line(paint, Math.max(1.6f, 0.62f * s));
             c.drawPath(path, paint);
-            paint.setStrokeJoin(Paint.Join.ROUND);
             path.reset();
             path.moveTo(cx, cy - 2.4f * s);
             path.cubicTo(cx + 0.9f * s, cy - 1f * s, cx + 1.8f * s, cy - 0.1f * s, cx + 1.8f * s, cy + 0.9f * s);

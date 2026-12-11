@@ -23,10 +23,9 @@ import java.util.List;
 public final class Decor {
     public static final String SLOT_WALL = "wall";
     public static final String SLOT_HANG = "hang";
-    public static final String SLOT_SIDE = "side";      // 왼쪽 옆벽
     public static final String SLOT_PET = "pet";        // (예전 바닥 소품 자리, 지금은 비어 있다)
-    /** 소품은 모두 벽에 건다: 안쪽 벽(창문·걸이 화분) / 벽 위(전구 줄) / 옆벽(벽등) */
-    public static final String[] SLOTS = {SLOT_WALL, SLOT_HANG, SLOT_SIDE};
+    /** 소품은 모두 벽에 건다: 안쪽 벽(창문·걸이 화분) / 벽 위(전구 줄). 옆벽과 하늘 쪽에는 아무것도 두지 않는다 */
+    public static final String[] SLOTS = {SLOT_WALL, SLOT_HANG};
 
     public final String id, name, slot, desc;
     public final int level;
@@ -49,7 +48,6 @@ public final class Decor {
     public static final List<Decor> ALL = Arrays.asList(
             new Decor("lights", "전구 줄 조명", SLOT_HANG, 2, "벽 위에 반짝이는 전구", 0, 0, 200, 22),
             new Decor("window", "아치 창문", SLOT_WALL, 4, "꽃이 내다보이는 창", 82, 4, 36, 36),
-            new Decor("star_lamp", "나무 벽등", SLOT_SIDE, 6, "옆벽을 밝히는 작은 등", 166, 0, 24, 42),
             new Decor("birdhouse", "아이비 걸이 화분", SLOT_WALL, 8, "늘어진 아이비 덩굴", 86, 2, 30, 40));
 
     public static Decor byId(String id) {
@@ -129,7 +127,6 @@ public final class Decor {
         p.setStrokeCap(Paint.Cap.ROUND);
         switch (id) {
             case "lights": drawLights(c, p, path, r); break;
-            case "star_lamp": drawWallLamp(c, p, path, r); break;
             case "window": drawWindow(c, p, path, r); break;
             case "birdhouse": drawIvyBasket(c, p, path, r); break;
             default: break;
@@ -232,28 +229,6 @@ public final class Decor {
                 box(c, p, r, x - 2.2f, y + 0.8f, x + 2.2f, y + 4.4f, 0.8f, WOOD_D);
             }
         }
-    }
-
-    private void drawWallLamp(Canvas c, Paint p, Path path, RectF r) {
-        Toon.line(p, LW * 0.6f);
-        c.drawLine(12, 0, 12, 7, p);
-        Toon.fill(p, 0x55FFE7A0);
-        c.drawCircle(12, 24, 13, p);
-        // 유리 몸통 + 나무 살
-        box(c, p, r, 5.5f, 14, 18.5f, 33, 2.5f, BUTTER);
-        Toon.line(p, LW * 0.8f);
-        c.drawLine(12, 14.5f, 12, 32.5f, p);
-        // 지붕
-        path.reset();
-        path.moveTo(3, 15.5f);
-        path.quadTo(4, 7, 12, 6.5f);
-        path.quadTo(20, 7, 21, 15.5f);
-        path.close();
-        shapeBand(c, p, path, WOOD, 12.5f, WOOD_D);
-        Toon.circle(c, p, 12, 6, 1.8f, WOOD_D, LW * 0.7f);
-        // 받침
-        box(c, p, r, 4, 32, 20, 36.5f, 2, WOOD);
-        box(c, p, r, 9, 36, 15, 39.5f, 1.5f, WOOD_D);
     }
 
     // ── 벽 ──

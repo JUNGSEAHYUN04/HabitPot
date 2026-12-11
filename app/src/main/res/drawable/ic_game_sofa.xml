@@ -1,9 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 아이템 슬롯: 벽에 거는 아치 창문 (꾸미기) -->
+<!-- 꾸미기: 아치 창문 (선 아이콘: 갈색 선만, 채우기 없음) -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="40dp" android:height="40dp" android:viewportWidth="48" android:viewportHeight="48">
-    <path android:fillColor="#F0E0CC" android:strokeColor="#8A6F60" android:strokeWidth="2.4" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M9,40V20a15,15 0,0 1,30 0v20z" />
-    <path android:fillColor="#CDE6F5" android:strokeColor="#8A6F60" android:strokeWidth="2.2" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M14,36V20.5a10,10 0,0 1,20 0V36z" />
-    <path android:fillColor="#00000000" android:strokeColor="#8A6F60" android:strokeWidth="2" android:strokeLineCap="round" android:pathData="M24,11v25M14,24h20" />
-    <path android:fillColor="#F9CDD3" android:strokeColor="#8A6F60" android:strokeWidth="2.2" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M7,40h34a2,2 0,0 1,2 2v1a2,2 0,0 1,-2 2h-34a2,2 0,0 1,-2 -2v-1a2,2 0,0 1,2 -2z" />
+    android:width="36dp" android:height="36dp" android:viewportWidth="48" android:viewportHeight="48">
+    <path android:fillColor="#00000000" android:strokeColor="#8A6F60" android:strokeWidth="2.8" android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M11,41V21a13,13 0,0 1,26 0v20z M24,8v33 M11,26h26 M8,41h32" />
 </vector>

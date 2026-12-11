@@ -1,12 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 아이템 슬롯: 2단 선반 (내 화분) -->
+<!-- 내 화분: 2단 선반 (선 아이콘: 갈색 선만, 채우기 없음) -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="40dp" android:height="40dp" android:viewportWidth="48" android:viewportHeight="48">
-    <path android:fillColor="#E2C9AE" android:strokeColor="#8A6F60" android:strokeWidth="2.4" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M8,7h3.5v36h-3.5zM36.5,7h3.5v36h-3.5z" />
-    <path android:fillColor="#C6E0A8" android:strokeColor="#8A6F60" android:strokeWidth="2.4" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M15,15c0,-4 3,-6.5 4.5,-6.5s4.5,2.5 4.5,6.5z" />
-    <path android:fillColor="#F9CDD3" android:strokeColor="#8A6F60" android:strokeWidth="2.4" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M14,15h11l-1.5,6.5h-8z" />
-    <path android:fillColor="#B4D490" android:strokeColor="#8A6F60" android:strokeWidth="2.4" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M27,32c0,-4 3,-6.5 4.5,-6.5s4.5,2.5 4.5,6.5z" />
-    <path android:fillColor="#FCE3A0" android:strokeColor="#8A6F60" android:strokeWidth="2.4" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M26,32h11l-1.5,6.5h-8z" />
-    <path android:fillColor="#F0E0CC" android:strokeColor="#8A6F60" android:strokeWidth="2.4" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M5,21.5h38v4h-38z" />
-    <path android:fillColor="#F0E0CC" android:strokeColor="#8A6F60" android:strokeWidth="2.4" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M5,38.5h38v4h-38z" />
+    android:width="36dp" android:height="36dp" android:viewportWidth="48" android:viewportHeight="48">
+    <path android:fillColor="#00000000" android:strokeColor="#8A6F60" android:strokeWidth="2.8" android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M9,6v37 M39,6v37 M9,22h30 M9,39h30 M15,22l1.5,-6h7l1.5,6 M15.5,16c1,-4 3,-6 4.5,-6s3.5,2 4.5,6 M25,39l1.5,-6h7l1.5,6 M25.5,33c1,-4 3,-6 4.5,-6s3.5,2 4.5,6" />
 </vector>
