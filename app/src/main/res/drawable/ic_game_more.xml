@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 더보기 버튼: 크림색 점 세 개 -->
+<!-- 더보기 버튼: 갈색 점 세 개 -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
-    <path android:fillColor="#FFF7E8"
-        android:pathData="M5,12m-2.2,0a2.2,2.2 0,1 1,4.4 0a2.2,2.2 0,1 1,-4.4 0M12,12m-2.2,0a2.2,2.2 0,1 1,4.4 0a2.2,2.2 0,1 1,-4.4 0M19,12m-2.2,0a2.2,2.2 0,1 1,4.4 0a2.2,2.2 0,1 1,-4.4 0" />
+    <path android:fillColor="#8A6F60"
+        android:pathData="M5,12m-2,0a2,2 0,1 1,4 0a2,2 0,1 1,-4 0M12,12m-2,0a2,2 0,1 1,4 0a2,2 0,1 1,-4 0M19,12m-2,0a2,2 0,1 1,4 0a2,2 0,1 1,-4 0" />
 </vector>

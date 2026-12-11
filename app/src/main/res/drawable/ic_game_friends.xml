@@ -1,10 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 친구 버튼 그림: 두 친구 얼굴 -->
+<!-- 친구 버튼: 얼굴 없는 두 사람 실루엣 -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="28dp" android:height="28dp" android:viewportWidth="48" android:viewportHeight="48">
-    <path android:fillColor="#9ACB84" android:strokeColor="#8A6F60" android:strokeWidth="2.2" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M26,42c0,-8 4,-13 9,-13s9,5 9,13z" />
-    <path android:fillColor="#FBE3C4" android:strokeColor="#8A6F60" android:strokeWidth="2.2" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M29,22a6,6 0,1 1,12 0a6,6 0,1 1,-12 0z" />
-    <path android:fillColor="#F2B36E" android:strokeColor="#8A6F60" android:strokeWidth="2.2" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M4,42c0,-9 5,-15 11,-15s11,6 11,15z" />
-    <path android:fillColor="#FFEAD0" android:strokeColor="#8A6F60" android:strokeWidth="2.2" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M8,19a7,7 0,1 1,14 0a7,7 0,1 1,-14 0z" />
-    <path android:fillColor="#8A6F60" android:pathData="M12.5,19a1.2,1.2 0,1 0,0.1 0zM17.5,19a1.2,1.2 0,1 0,0.1 0z" />
+    <path android:fillColor="#E1D5F5" android:strokeColor="#8A6F60" android:strokeWidth="2.4" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M26,41c0,-7 4,-11.5 9,-11.5s9,4.5 9,11.5z" />
+    <path android:fillColor="#FFFBF3" android:strokeColor="#8A6F60" android:strokeWidth="2.4" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M29.5,22.5a5.5,5.5 0,1 1,11 0a5.5,5.5 0,1 1,-11 0z" />
+    <path android:fillColor="#F9CDD3" android:strokeColor="#8A6F60" android:strokeWidth="2.4" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M4,41c0,-8.5 5,-14 11,-14s11,5.5 11,14z" />
+    <path android:fillColor="#FFFBF3" android:strokeColor="#8A6F60" android:strokeWidth="2.4" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M8.5,19a6.5,6.5 0,1 1,13 0a6.5,6.5 0,1 1,-13 0z" />
 </vector>

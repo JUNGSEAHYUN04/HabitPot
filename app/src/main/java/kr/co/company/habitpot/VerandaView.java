@@ -259,16 +259,11 @@ public class VerandaView extends ViewGroup {
         paint.setColor(0xFFF4EEDF);
         c.drawRect(0, 0, w, h, paint);
 
-        // 오른쪽: 하늘 + 먼 건물
+        // 오른쪽: 하늘만 (땅·건물 없이)
         paint.setShader(new LinearGradient(0, Y(backTop), 0, Y(floorBack + 10),
                 0xFFB9DDF4, 0xFFE6F4FC, Shader.TileMode.CLAMP));
         c.drawRect(X(WALL_R), Y(backTop), w, h, paint);
         paint.setShader(null);
-        // 먼 건물은 하늘빛에 묻히도록 낮고 옅게
-        paint.setColor(0xFFDCE9F3);
-        c.drawRect(X(87), Y(floorBack - 22), X(96), h, paint);
-        paint.setColor(0xFFE8F1F7);
-        c.drawRect(X(94), Y(floorBack - 14), w, h, paint);
 
 
         // 오른쪽 천장 슬래브
@@ -361,7 +356,7 @@ public class VerandaView extends ViewGroup {
         drawRailing(c, bottom);
         // 옆벽 하트 액자는 뺐다
         drawFloorFlowers(c);
-        drawBunting(c);
+        if (!hasDecor("lights")) drawBunting(c);   // 가랜드와 전구 줄은 둘 중 하나만
         if (!hasDecor("birdhouse")) drawHangingIvy(c);   // 매다는 화분은 화면에 하나만
         drawSparkles(c);
     }
@@ -611,21 +606,10 @@ public class VerandaView extends ViewGroup {
                 x = 28f - d.w * k / 2f;
                 y = hasPeg ? pegTop + 1f : backTop + 3f;
                 break;
-            case Decor.SLOT_RUG:                    // 러그: 바닥 가운데, 납작하게
-                k = 64f / d.w;
-                sy = 9f / (d.h * k);                 // 위에서 본 타원 러그를 바닥 투시에 맞게 납작하게
-                x = 18f;
-                y = shelfBase + 4f;
-                break;
-            case Decor.SLOT_LEFT:                   // 왼쪽 바닥
-                k = 0.42f;
-                x = 1f;
-                y = floorBack + 15f - d.h * k;
-                break;
-            case Decor.SLOT_RIGHT:                  // 물뿌리개: 난간 쪽 바닥
-                k = 0.4f;
-                x = 97f - d.w * k;
-                y = floorBack + 17f - d.h * k;
+            case Decor.SLOT_SIDE:                   // 벽등: 왼쪽 옆벽 (예전 하트 액자 자리)
+                k = 0.36f;
+                x = 5f;
+                y = Math.max(visTop + 2f, floorBack - 46f);
                 break;
             default:                                // 반려동물: 맨 앞 가운데
                 k = 0.5f;
@@ -648,16 +632,21 @@ public class VerandaView extends ViewGroup {
             Habit h = shown.get(i);
             if (v.getVisibility() != VISIBLE || h.checkedToday || h.isBloomed()) continue;
             float s = v.getWidth() / 30f;           // 화분 크기에 맞춘 단위
-            float cx = v.getRight() - 4.2f * s, cy = v.getTop() + 4f * s;
-            float r = 3.6f * s;
+            float r = 3.6f * s, tailLen = 1.9f * s;
+            // 식물 바로 위 가운데: 꼬리 끝이 식물 꼭대기를 곧게 가리킨다
+            float top = v.getTop() + (v instanceof PlantView ? ((PlantView) v).plantTopPx() : 4f * s);
+            float cx = v.getLeft() + v.getWidth() / 2f;
+            float cy = top - 0.6f * s - tailLen - r;
+            // 아랫단은 윗단 선반 판에 닿지 않게: 자리가 모자라면 식물 끝에 살짝 겹쳐 띄운다
+            if (v.getBottom() > Y(topBoard) + u) cy = Math.max(cy, v.getBottom() - tierGap * u + 3.8f * u + r);
             // 말풍선: 반듯한 동그라미 + 아래로 곧게 내려오는 직각 꼬리 (손그림 흔들림 없이 깔끔하게)
             path.reset();
             path.addCircle(cx, cy, r, Path.Direction.CW);
             tail.reset();
-            float tx = cx - 1.4f * s, ty = cy + r * 0.75f;
+            float tx = cx, ty = cy + r * 0.75f;
             tail.moveTo(tx, ty);
-            tail.lineTo(tx, cy + r + 1.9f * s);
-            tail.lineTo(tx + 2.4f * s, ty);
+            tail.lineTo(tx, cy + r + tailLen);
+            tail.lineTo(tx + 2.2f * s, cy + r * 0.6f);
             tail.close();
             path.op(tail, Path.Op.UNION);
             Toon.fill(paint, 0xFFFFFFFF);

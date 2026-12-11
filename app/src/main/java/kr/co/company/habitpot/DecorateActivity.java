@@ -135,10 +135,8 @@ public class DecorateActivity extends AppCompatActivity {
     static String slotName(String slot) {
         switch (slot) {
             case Decor.SLOT_WALL: return "벽";
-            case Decor.SLOT_HANG: return "천장";
-            case Decor.SLOT_RUG: return "바닥 러그";
-            case Decor.SLOT_LEFT: return "왼쪽 바닥";
-            case Decor.SLOT_RIGHT: return "오른쪽 바닥";
+            case Decor.SLOT_HANG: return "벽 위";
+            case Decor.SLOT_SIDE: return "옆벽";
             default: return "친구";
         }
     }

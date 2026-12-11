@@ -48,7 +48,7 @@ public class MainActivity extends AppCompatActivity {
     static final String JOURNAL_FILE = "habitpot_journal.txt";
 
     private static final int MAX_TASK_ROWS = 4;
-    private TextView tvOwner, tvCountdown, tvLevel, tvLevelTitle, tvXp, tvGauge, tvBoardTitle;
+    private TextView tvOwner, tvCountdown, tvLevel, tvXp, tvGauge, tvBoardTitle;
     private ProgressBar pbXp;
     private GaugeView gauge;
     private LinearLayout taskList;
@@ -80,7 +80,6 @@ public class MainActivity extends AppCompatActivity {
         tvOwner = findViewById(R.id.tvOwner);
         tvCountdown = findViewById(R.id.tvCountdown);
         tvLevel = findViewById(R.id.tvLevel);
-        tvLevelTitle = findViewById(R.id.tvLevelTitle);
         tvXp = findViewById(R.id.tvXp);
         tvGauge = findViewById(R.id.tvGauge);
         tvBoardTitle = findViewById(R.id.tvBoardTitle);
@@ -258,7 +257,7 @@ public class MainActivity extends AppCompatActivity {
     private void refreshTasks() {
         int left = 0;
         for (Habit h : growing) if (!h.checkedToday) left++;
-        tvBoardTitle.setText(left == 0 ? "오늘 할 일 완료" : "오늘 할 일 " + left + (boardOpen ? "  ▴" : "  ▾"));
+        tvBoardTitle.setText(left == 0 ? "오늘 할 일 완료" : "오늘 할 일" + (boardOpen ? "  ▴" : "  ▾"));
         taskList.removeAllViews();
         taskList.setVisibility(boardOpen ? View.VISIBLE : View.GONE);
         tvCountdown.setVisibility(boardOpen && left > 0 ? View.VISIBLE : View.GONE);
@@ -295,7 +294,6 @@ public class MainActivity extends AppCompatActivity {
         int total = db.totalXp();
         Level lv = Level.of(total);
         tvLevel.setText(String.valueOf(lv.level));
-        tvLevelTitle.setText(lv.title());
         pbXp.setMax(lv.need);
         pbXp.setProgress(lv.into);
         tvXp.setText(String.format(Locale.KOREA, "%,d XP", total));
