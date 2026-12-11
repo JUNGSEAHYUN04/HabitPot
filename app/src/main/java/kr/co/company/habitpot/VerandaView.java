@@ -307,14 +307,7 @@ public class VerandaView extends ViewGroup {
         c.drawRect(X(WALL_L), Y(backTop), X(WALL_R), Y(backTop + 0.6f), paint);
         c.drawRect(X(WALL_L), Y(backTop), X(WALL_L + 0.6f), Y(floorBack), paint);
         c.drawRect(X(WALL_R - 0.6f), Y(backTop), X(WALL_R), Y(floorBack), paint);
-        // 작은 물방울무늬 벽지
-        paint.setColor(0x40F5B8C4);
-        boolean odd = false;
-        for (float y = backTop + 4f; y < floorBack - 3f; y += 5f) {
-            for (float x = WALL_L + (odd ? 5.5f : 3f); x < WALL_R - 1.5f; x += 5f)
-                c.drawCircle(X(x), Y(y), 0.55f * u, paint);
-            odd = !odd;
-        }
+        // 벽지는 무늬 없이 민무늬
         // 오른쪽에서 비스듬히 들어오는 햇살
         paint.setColor(0x26FFE3A0);
         drawQuad(c, WALL_R, backTop + 8f, WALL_R, backTop + 30f, 46f, floorBack, 30f, floorBack);
@@ -544,9 +537,6 @@ public class VerandaView extends ViewGroup {
         rect.set(X(l), Y(pegTop), X(r), Y(pegBottom));
         Toon.roundRect(c, paint, rect, 1.8f * u, Toon.CREAM, lw());
         Toon.dashLine(c, paint, X(l + 2f), Y(pegTop + 1f), X(r - 2f), Y(pegTop + 1f), 0.3f * u);
-        Toon.fill(paint, 0xFFE9D9BE);
-        for (float y = pegTop + 2.6f; y < pegBottom - 1f; y += 2.6f)
-            for (float x = l + 2f; x < r - 1f; x += 2.6f) c.drawCircle(X(x), Y(y), 0.32f * u, paint);
         drawBoard(c, 44f, 72f, pegBottom - 7f, 1.6f);
         Toon.vine(c, paint, path, X(l + 3f), Y(pegTop + 0.4f), X(l + 22f), Y(pegTop + 0.6f), 3f * u, 3.2f * u, 5, lw() * 0.8f, new int[]{Toon.LAVENDER});
         // 모종삽: 나무 손잡이 + 하늘색 삽날
@@ -628,12 +618,12 @@ public class VerandaView extends ViewGroup {
                 x = 18f;
                 y = floorBack + 9f;
                 break;
-            case Decor.SLOT_LEFT:                   // 의자·소파: 왼쪽 바닥
+            case Decor.SLOT_LEFT:                   // 왼쪽 바닥
                 k = 0.42f;
                 x = 1f;
                 y = floorBack + 15f - d.h * k;
                 break;
-            case Decor.SLOT_RIGHT:                  // 물뿌리개·어항: 난간 쪽 바닥
+            case Decor.SLOT_RIGHT:                  // 물뿌리개: 난간 쪽 바닥
                 k = 0.4f;
                 x = 97f - d.w * k;
                 y = floorBack + 17f - d.h * k;
