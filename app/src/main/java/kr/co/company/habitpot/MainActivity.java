@@ -8,8 +8,12 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
 import android.util.Log;
+import android.content.res.Configuration;
 import android.view.LayoutInflater;
-import android.view.Menu;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.PopupMenu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.ProgressBar;
@@ -18,7 +22,6 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.widget.Toolbar;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -27,13 +30,15 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 /**
- * 홈 화면 "나의 베란다" (DESIGN.md 6장).
- * - 위: 굵은 제목 2줄(오늘 상태) + 자정까지 남은 시간(작업 스레드로 1초마다 갱신, 11장)
- * - 가운데: 베란다 장면 전체(VerandaView). 화분을 누르면 상세 화면, 화분이 없으면 가운데 빈 상태 카드
- * - 아래 바텀 카드: 레벨·경험치 진행, 행동 타일(내 화분 / 베란다 꾸미기), 새 화분 심기
- * - 툴바: 친구(원형 버튼) + 옵션 메뉴(성장 기록, 일지 내보내기·보기, 설정, 앱 정보)
+ * 홈 화면 "나의 베란다" — 게임풍 HUD (DESIGN.md 7장).
+ * - 화면 전체: 베란다 장면(VerandaView). 화분을 누르면 상세 화면, 화분이 없으면 가운데 빈 상태 카드
+ * - 위 HUD: 레벨 배지(누르면 다음 해금 안내), 누적 경험치, 친구 버튼, 더보기(PopupMenu, 5장)
+ * - 오늘 할 일 보드: 화분마다 체크칸, 자정까지 남은 시간(작업 스레드로 1초마다 갱신, 11장). 이름표를 누르면 접힘
+ * - 물 게이지: 오늘 물 준 화분 비율 (커스텀 뷰 GaugeView)
+ * - 아래 슬롯 바: 물 주기 / 화분 심기 / 꾸미기 / 내 화분
  * - 처음 실행이면 별명 계정 만들기 화면으로 보낸다
  */
 public class MainActivity extends AppCompatActivity {
@@ -42,9 +47,14 @@ public class MainActivity extends AppCompatActivity {
     static final int REQ_DECORATE = 2;
     static final String JOURNAL_FILE = "habitpot_journal.txt";
 
-    private TextView tvOwner, tvHeadline, tvCountdown;
-    private TextView tvLevelTitle, tvPercent, tvNextDecor, tvPotsDesc, tvDecorDesc;
+    private static final int MAX_TASK_ROWS = 4;
+    private TextView tvOwner, tvCountdown, tvLevel, tvLevelTitle, tvXp, tvGauge, tvBoardTitle;
     private ProgressBar pbXp;
+    private GaugeView gauge;
+    private LinearLayout taskList;
+    private View dotNewDecor;
+    private boolean boardOpen = true;
+    private List<Habit> growing = new ArrayList<>();
     private VerandaView veranda;
     private View emptyCard;
     private HabitDbHelper db;
@@ -68,14 +78,16 @@ public class MainActivity extends AppCompatActivity {
 
         db = HabitDbHelper.getInstance(this);
         tvOwner = findViewById(R.id.tvOwner);
-        tvHeadline = findViewById(R.id.tvHeadline);
         tvCountdown = findViewById(R.id.tvCountdown);
+        tvLevel = findViewById(R.id.tvLevel);
         tvLevelTitle = findViewById(R.id.tvLevelTitle);
-        tvPercent = findViewById(R.id.tvPercent);
+        tvXp = findViewById(R.id.tvXp);
+        tvGauge = findViewById(R.id.tvGauge);
+        tvBoardTitle = findViewById(R.id.tvBoardTitle);
         pbXp = findViewById(R.id.pbXp);
-        tvNextDecor = findViewById(R.id.tvNextDecor);
-        tvPotsDesc = findViewById(R.id.tvPotsDesc);
-        tvDecorDesc = findViewById(R.id.tvDecorDesc);
+        gauge = findViewById(R.id.waterGauge);
+        taskList = findViewById(R.id.taskList);
+        dotNewDecor = findViewById(R.id.dotNewDecor);
         veranda = findViewById(R.id.veranda);
         emptyCard = findViewById(R.id.emptyCard);
 
@@ -83,9 +95,7 @@ public class MainActivity extends AppCompatActivity {
         veranda.setOnPotClickListener(new VerandaView.OnPotClickListener() {
             @Override
             public void onPotClick(Habit habit) {
-                Intent intent = new Intent(MainActivity.this, DetailActivity.class);
-                intent.putExtra(DetailActivity.EXTRA_HABIT_ID, habit.id);
-                startActivity(intent);
+                openDetail(habit);
             }
         });
 
@@ -96,104 +106,201 @@ public class MainActivity extends AppCompatActivity {
                 startActivityForResult(new Intent(MainActivity.this, AddHabitActivity.class), REQ_ADD);
             }
         };
-        findViewById(R.id.btnAdd).setOnClickListener(openAdd);
+        findViewById(R.id.slotPlant).setOnClickListener(openAdd);
         findViewById(R.id.btnEmptyAdd).setOnClickListener(openAdd);
-
-        findViewById(R.id.tilePots).setOnClickListener(new View.OnClickListener() {
+        findViewById(R.id.slotWater).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                waterNext();
+            }
+        });
+        findViewById(R.id.slotPots).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 startActivity(new Intent(MainActivity.this, PotsActivity.class));
             }
         });
-        findViewById(R.id.tileDecorate).setOnClickListener(new View.OnClickListener() {
+        findViewById(R.id.slotDecor).setOnClickListener(new View.OnClickListener() {
             @Override
             @SuppressWarnings("deprecation")
             public void onClick(View v) {
                 startActivityForResult(new Intent(MainActivity.this, DecorateActivity.class), REQ_DECORATE);
             }
         });
+        findViewById(R.id.btnFriends).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(MainActivity.this, FriendsActivity.class));
+            }
+        });
+        findViewById(R.id.btnMore).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                showMoreMenu(v);
+            }
+        });
+        findViewById(R.id.levelBadge).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                showLevelInfo();
+            }
+        });
+        tvBoardTitle.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                boardOpen = !boardOpen;
+                refreshTasks();
+            }
+        });
+        // 가로 화면은 높이가 낮으니 할 일 보드를 접은 채로 시작 (8장 상태 저장으로 유지)
+        boardOpen = savedInstanceState != null
+                ? savedInstanceState.getBoolean("boardOpen", true)
+                : getResources().getConfiguration().orientation != Configuration.ORIENTATION_LANDSCAPE;
 
         NotificationHelper.createChannel(this);
         requestNotificationPermission();
         NotificationHelper.applySchedule(this);
     }
 
-    /** 툴바(옵션 메뉴) + 상태바·내비게이션 바와 겹치지 않게 여백 */
+    /** 상태바·내비게이션 바와 겹치지 않게 HUD 여백 + 장면에 가려지는 높이 알려 주기 */
     private void setupBars() {
-        SystemBars.edgeToEdge(this, false);   // 밝은 배경 → 상태바 아이콘은 어둡게
-        Toolbar toolbar = findViewById(R.id.toolbar);
-        setSupportActionBar(toolbar);
-        if (getSupportActionBar() != null) getSupportActionBar().setDisplayShowTitleEnabled(false);
-        android.graphics.drawable.Drawable more = getDrawable(R.drawable.ic_more).mutate();
-        more.setTint(getColor(R.color.text_main));
-        toolbar.setOverflowIcon(more);
+        SystemBars.edgeToEdge(this, false);   // 밝은 장면 → 상태바 아이콘은 어둡게
         SystemBars.padTop(findViewById(R.id.header));
         SystemBars.padBottom(findViewById(R.id.bottomCard), false);
-
-        // 세로 화면: 제목·바텀 카드가 장면 위에 겹친다 → 가려지는 높이를 장면에 알려 준다
-        if (findViewById(R.id.rightPane) == null) {
-            View.OnLayoutChangeListener sync = new View.OnLayoutChangeListener() {
-                @Override
-                public void onLayoutChange(View v, int l, int t, int r, int b, int ol, int ot, int or, int ob) {
-                    syncSceneInsets();
-                }
-            };
-            findViewById(R.id.header).addOnLayoutChangeListener(sync);
-            findViewById(R.id.bottomCard).addOnLayoutChangeListener(sync);
-        }
+        View.OnLayoutChangeListener sync = new View.OnLayoutChangeListener() {
+            @Override
+            public void onLayoutChange(View v, int l, int t, int r, int b, int ol, int ot, int or, int ob) {
+                syncSceneInsets();
+            }
+        };
+        findViewById(R.id.header).addOnLayoutChangeListener(sync);
+        findViewById(R.id.bottomCard).addOnLayoutChangeListener(sync);
     }
 
-    /** 제목 아래 ~ 바텀 카드 위가 보이는 영역. 빈 상태 카드도 그 가운데로 옮긴다 */
+    /** HUD 아래 ~ 슬롯 바 위가 보이는 영역. 빈 상태 카드도 그 가운데로 옮긴다 */
     private void syncSceneInsets() {
         View header = findViewById(R.id.header), bottom = findViewById(R.id.bottomCard);
-        int top = header.getBottom() - header.getPaddingBottom() / 2;
-        int covered = veranda.getHeight() - bottom.getTop();
+        int top = header.getBottom();
+        // 세로 화면: 슬롯 바가 아래에 깔린다. 가로 화면: 오른쪽에 서 있으므로 아래는 가리지 않는다
+        boolean barAtBottom = bottom.getWidth() > veranda.getWidth() / 2;
+        int covered = barAtBottom ? veranda.getHeight() - bottom.getTop() : 0;
         veranda.setSceneInsets(top, covered);
         emptyCard.setTranslationY((top - covered) / 2f);
     }
 
-    /** 제목·장면·바텀 카드 전체 갱신 */
+    private void openDetail(Habit habit) {
+        Intent intent = new Intent(this, DetailActivity.class);
+        intent.putExtra(DetailActivity.EXTRA_HABIT_ID, habit.id);
+        startActivity(intent);
+    }
+
+    /** 물 주기 슬롯: 아직 물을 못 받은 첫 화분으로 */
+    private void waterNext() {
+        for (Habit h : growing) {
+            if (!h.checkedToday) {
+                openDetail(h);
+                return;
+            }
+        }
+        Toast.makeText(this, growing.isEmpty() ? "먼저 화분을 심어 주세요." : "오늘은 모든 화분에 물을 줬어요.",
+                Toast.LENGTH_SHORT).show();
+    }
+
+    /** 레벨 배지: 다음 레벨까지 남은 경험치와 다음 해금 오브젝트 */
+    private void showLevelInfo() {
+        Level lv = Level.of(db.totalXp());
+        Decor next = Decor.nextLocked(lv.level);
+        new AlertDialog.Builder(this)
+                .setTitle("레벨 " + lv.level + " " + lv.title())
+                .setMessage("다음 레벨까지 " + lv.remaining() + " XP 남았어요.\n"
+                        + (next == null ? "모든 오브젝트를 해금했어요." : "레벨 " + next.level + "이 되면 「" + next.name + "」을 쓸 수 있어요.")
+                        + "\n\n물 주기 +" + Level.XP_WATER + " · 메모 +" + Level.XP_MEMO + " · 7일 연속 +" + Level.XP_STREAK7
+                        + " · 꽃 피우기 +" + Level.XP_BLOOM + " · 친구 응원 받기 +" + Level.XP_FRIEND)
+                .setPositiveButton("확인", null)
+                .setNeutralButton("성장 기록", (d, w) -> startActivity(new Intent(this, GrowthLogActivity.class)))
+                .show();
+    }
+
+    /** 더보기 버튼: PopupMenu (5장) */
+    private void showMoreMenu(View anchor) {
+        PopupMenu popup = new PopupMenu(this, anchor);
+        popup.getMenuInflater().inflate(R.menu.menu_more, popup.getMenu());
+        popup.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener() {
+            @Override
+            public boolean onMenuItemClick(MenuItem item) {
+                return handleMenu(item.getItemId());
+            }
+        });
+        popup.show();
+    }
+
+    /** HUD·장면 전체 갱신 */
     public void refreshHeader() {
-        List<Habit> growing = db.getGrowing();
+        growing = db.getGrowing();
         int done = 0;
         for (Habit h : growing) if (h.checkedToday) done++;
-        int left = growing.size() - done;
 
-        tvOwner.setText(getString(R.string.greeting_fmt, Account.nickname(this)));
-        if (growing.isEmpty()) {
-            tvHeadline.setText("첫 화분을 심고\n베란다를 채워 보세요");
-        } else if (left == 0) {
-            tvHeadline.setText("오늘 물을 다 줬어요\n화분들이 쑥쑥 자라요");
-        } else {
-            tvHeadline.setText("오늘 물 줄 화분이\n" + left + "개 남았어요");
-        }
-        tvCountdown.setVisibility(growing.isEmpty() || left == 0 ? View.GONE : View.VISIBLE);
-
+        tvOwner.setText(Account.nickname(this));
         veranda.setPlants(growing);
         veranda.reloadDecor();
         emptyCard.setVisibility(growing.isEmpty() ? View.VISIBLE : View.GONE);
 
-        int bloomed = db.getBloomed().size();
-        tvPotsDesc.setText(growing.size() + "개 키우는 중" + (bloomed > 0 ? " · 꽃 " + bloomed + "개" : ""));
+        findViewById(R.id.taskBoard).setVisibility(growing.isEmpty() ? View.GONE : View.VISIBLE);
+        findViewById(R.id.gaugeBox).setVisibility(growing.isEmpty() ? View.GONE : View.VISIBLE);
+        gauge.setProgress(growing.isEmpty() ? 0f : done / (float) growing.size());
+        tvGauge.setText(done + "/" + growing.size());
+        refreshTasks();
         refreshLevel();
         shownDay = DayUtil.today();
     }
 
-    /** 레벨·경험치 진행 + 다음 해금 안내 */
+    /** 오늘 할 일 보드: 물을 아직 안 준 화분을 위로, 최대 4줄 */
+    private void refreshTasks() {
+        int left = 0;
+        for (Habit h : growing) if (!h.checkedToday) left++;
+        tvBoardTitle.setText(left == 0 ? "오늘 할 일 완료" : "오늘 할 일 " + left + (boardOpen ? "  ▴" : "  ▾"));
+        taskList.removeAllViews();
+        taskList.setVisibility(boardOpen ? View.VISIBLE : View.GONE);
+        tvCountdown.setVisibility(boardOpen && left > 0 ? View.VISIBLE : View.GONE);
+        if (!boardOpen) return;
+        List<Habit> order = new ArrayList<>();
+        for (Habit h : growing) if (!h.checkedToday) order.add(h);
+        for (Habit h : growing) if (h.checkedToday) order.add(h);
+        LayoutInflater inf = LayoutInflater.from(this);
+        for (int i = 0; i < order.size() && i < MAX_TASK_ROWS; i++) {
+            final Habit h = order.get(i);
+            View row = inf.inflate(R.layout.item_task, taskList, false);
+            TextView tv = row.findViewById(R.id.tvTask);
+            tv.setText(h.name);
+            tv.setAlpha(h.checkedToday ? 0.55f : 1f);
+            ((ImageView) row.findViewById(R.id.ivTask))
+                    .setImageResource(h.checkedToday ? R.drawable.ic_box_on : R.drawable.ic_box_off);
+            row.setContentDescription(h.name + (h.checkedToday ? ", 오늘 물 줌" : ", 물 주기 전"));
+            row.setOnClickListener(v -> openDetail(h));
+            taskList.addView(row);
+        }
+        if (order.size() > MAX_TASK_ROWS) {
+            TextView more = (TextView) inf.inflate(R.layout.item_task, taskList, false).findViewById(R.id.tvTask);
+            ((ViewGroup) more.getParent()).removeView(more);
+            more.setText("외 " + (order.size() - MAX_TASK_ROWS) + "개는 내 화분에서");
+            more.setTextColor(getColor(R.color.wood));
+            more.setOnClickListener(v -> startActivity(new Intent(this, PotsActivity.class)));
+            taskList.addView(more, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT,
+                    Math.round(26 * getResources().getDisplayMetrics().density)));
+        }
+    }
+
+    /** 레벨 배지·경험치 + 새로 해금된 오브젝트 표시 */
     private void refreshLevel() {
-        Level lv = Level.of(db.totalXp());
-        tvLevelTitle.setText("레벨 " + lv.level + " " + lv.title());
-        tvPercent.setText((lv.into * 100 / lv.need) + "%");
+        int total = db.totalXp();
+        Level lv = Level.of(total);
+        tvLevel.setText(String.valueOf(lv.level));
+        tvLevelTitle.setText(lv.title());
         pbXp.setMax(lv.need);
         pbXp.setProgress(lv.into);
-        Decor next = Decor.nextLocked(lv.level);
-        tvNextDecor.setText(next == null
-                ? "모든 오브젝트를 해금했어요"
-                : "다음 레벨까지 " + lv.remaining() + " XP · 레벨 " + next.level + "에 " + next.name);
+        tvXp.setText(String.format(Locale.KOREA, "%,d XP", total));
         int seen = Prefs.get(this).getInt(Prefs.SEEN_LEVEL, 1);
-        boolean fresh = !Decor.unlockedBetween(seen, lv.level).isEmpty();
-        tvDecorDesc.setText(fresh ? "새 오브젝트가 생겼어요" : Decor.placedCount(this) + "개 놓는 중");
-        tvDecorDesc.setTextColor(getColor(fresh ? R.color.leaf : R.color.text_sub));
+        dotNewDecor.setVisibility(Decor.unlockedBetween(seen, lv.level).isEmpty() ? View.GONE : View.VISIBLE);
     }
 
     // ───────────── 11장: 자정 카운트다운 작업 스레드 ─────────────
@@ -250,22 +357,10 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    // ───────────── 5장: 옵션 메뉴 ─────────────
-    @Override
-    public boolean onCreateOptionsMenu(Menu menu) {
-        getMenuInflater().inflate(R.menu.menu_main, menu);
-        menu.findItem(R.id.action_friends).getIcon().mutate().setTint(getColor(R.color.text_main));
-        return true;
-    }
-
-    @Override
+    // ───────────── 5장: 더보기 메뉴 처리 ─────────────
     @SuppressWarnings("deprecation")
-    public boolean onOptionsItemSelected(MenuItem item) {
-        int id = item.getItemId();
-        if (id == R.id.action_friends) {
-            startActivity(new Intent(this, FriendsActivity.class));
-            return true;
-        } else if (id == R.id.action_growth_log) {
+    private boolean handleMenu(int id) {
+        if (id == R.id.action_growth_log) {
             startActivity(new Intent(this, GrowthLogActivity.class));
             return true;
         } else if (id == R.id.action_export) {
@@ -291,7 +386,13 @@ public class MainActivity extends AppCompatActivity {
                     .show();
             return true;
         }
-        return super.onOptionsItemSelected(item);
+        return false;
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putBoolean("boardOpen", boardOpen);
     }
 
     // ───────────── 11장 AsyncTask + 12장 파일 ─────────────

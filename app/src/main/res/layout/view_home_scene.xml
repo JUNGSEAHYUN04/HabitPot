@@ -18,7 +18,7 @@
         android:layout_gravity="center"
         android:layout_marginLeft="24dp"
         android:layout_marginRight="24dp"
-        android:background="@drawable/bg_card_soft"
+        android:background="@drawable/bg_hud_paper"
         android:elevation="4dp"
         android:gravity="center_horizontal"
         android:orientation="vertical"

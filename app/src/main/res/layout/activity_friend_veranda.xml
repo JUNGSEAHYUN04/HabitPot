@@ -17,7 +17,7 @@
         android:layout_gravity="center"
         android:layout_marginLeft="40dp"
         android:layout_marginRight="40dp"
-        android:background="@drawable/bg_card_soft"
+        android:background="@drawable/bg_hud_paper"
         android:elevation="4dp"
         android:gravity="center_horizontal"
         android:orientation="vertical"
@@ -84,8 +84,10 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom"
-        android:background="@drawable/bg_bottom_card"
-        android:elevation="6dp"
+        android:layout_marginLeft="12dp"
+        android:layout_marginRight="12dp"
+        android:layout_marginBottom="12dp"
+        android:background="@drawable/bg_hud_paper"
         android:orientation="vertical"
         android:paddingLeft="20dp"
         android:paddingTop="20dp"
@@ -119,7 +121,7 @@
             android:layout_width="match_parent"
             android:layout_height="8dp"
             android:layout_marginTop="10dp"
-            android:progressDrawable="@drawable/progress_leaf" />
+            android:progressDrawable="@drawable/progress_hud" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -130,6 +132,7 @@
             <LinearLayout
                 android:id="@+id/tileCheer"
                 style="@style/ActionTile"
+                android:background="@drawable/bg_slot"
                 android:layout_marginEnd="10dp">
 
                 <TextView
@@ -143,7 +146,8 @@
 
             <LinearLayout
                 android:id="@+id/tileNudge"
-                style="@style/ActionTile">
+                style="@style/ActionTile"
+                android:background="@drawable/bg_slot">
 
                 <TextView
                     style="@style/ActionTile.Title"

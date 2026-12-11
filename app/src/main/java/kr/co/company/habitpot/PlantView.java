@@ -191,14 +191,33 @@ public class PlantView extends View {
         path.lineTo(X(32), Y(98));
         path.close();
         canvas.drawPath(path, paint);
+        outline(canvas);
         // 테두리 띠
         paint.setColor(0xFFB35F3D);
         rect.set(X(22), Y(70), X(78), Y(77));
         canvas.drawRoundRect(rect, 2 * u, 2 * u, paint);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(OUTLINE_W * u);
+        paint.setColor(OUTLINE);
+        canvas.drawRoundRect(rect, 2 * u, 2 * u, paint);
+        paint.setStyle(Paint.Style.FILL);
         // 하이라이트
         paint.setColor(0x22FFFFFF);
         rect.set(X(30), Y(80), X(34), Y(94));
         canvas.drawRoundRect(rect, 2 * u, 2 * u, paint);
+    }
+
+    /** 게임풍 외곽선: 방금 채운 path 를 갈색 선으로 한 번 더 그린다 */
+    private static final int OUTLINE = 0xFF6B4A32;
+    private static final float OUTLINE_W = 1.8f;
+
+    private void outline(Canvas canvas) {
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeWidth(OUTLINE_W * u);
+        paint.setColor(OUTLINE);
+        canvas.drawPath(path, paint);
+        paint.setStyle(Paint.Style.FILL);
     }
 
     private void drawSeed(Canvas canvas) {
@@ -290,6 +309,11 @@ public class PlantView extends View {
         paint.setColor(leafColor());
         rect.set(0, -len * 0.22f * u, len * u, len * 0.22f * u);
         canvas.drawOval(rect, paint);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(1.2f * u);
+        paint.setColor(OUTLINE);
+        canvas.drawOval(rect, paint);
+        paint.setStyle(Paint.Style.FILL);
         // 잎맥
         paint.setColor(0x33000000);
         rect.set(len * 0.1f * u, -0.25f * u, len * 0.85f * u, 0.25f * u);
@@ -323,6 +347,14 @@ public class PlantView extends View {
         int n = PETAL_COUNT[plantType];
         float dist = plantType == 0 ? 7.5f : 6.5f;
         float pr = plantType == 0 ? 3.6f : 5f;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(1.2f * u);
+        paint.setColor(OUTLINE);
+        for (int i = 0; i < n; i++) {
+            double a = Math.PI * 2 * i / n - Math.PI / 2;
+            canvas.drawCircle(X(tx + (float) Math.cos(a) * dist), Y(ty + (float) Math.sin(a) * dist), pr * u, paint);
+        }
+        paint.setStyle(Paint.Style.FILL);
         paint.setColor(faded(PETAL[plantType]));
         for (int i = 0; i < n; i++) {
             double a = Math.PI * 2 * i / n - Math.PI / 2;

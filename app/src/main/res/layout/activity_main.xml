@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    홈 (세로): 베란다 장면이 화면 전체를 채우고, 그 위에 굵은 제목(위)과 바텀 카드(아래)가 겹쳐 올라온다.
+    홈 (게임풍, DESIGN.md 7장): 베란다 장면이 화면 전체를 채우고 그 위에 HUD 가 떠 있다.
+    위: 레벨 배지 · 경험치 · 친구/더보기 버튼, 그 아래 "오늘 할 일" 보드와 물 게이지.
+    아래: 나무 액자 안의 아이템 슬롯 바 (물 주기 / 화분 심기 / 꾸미기 / 내 화분).
     VerandaView 는 가려지는 높이를 받아 선반·화분을 보이는 영역 안에 배치한다 (MainActivity.syncSceneInsets).
-    가로 화면은 layout-land/activity_main.xml (왼쪽 장면 / 오른쪽 정보) (7장).
+    가로 화면은 layout-land/activity_main.xml: 슬롯 바가 오른쪽에 세로로 선다 (7장).
 -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
@@ -14,14 +16,162 @@
         android:layout_height="match_parent" />
 
     <include
-        layout="@layout/view_home_top"
+        layout="@layout/view_home_hud"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="top" />
 
-    <include
-        layout="@layout/view_home_bottom"
+    <LinearLayout
+        android:id="@+id/bottomCard"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_gravity="bottom" />
+        android:layout_gravity="bottom"
+        android:layout_marginLeft="12dp"
+        android:layout_marginRight="12dp"
+        android:layout_marginBottom="12dp"
+        android:background="@drawable/bg_hud_wood"
+        android:orientation="horizontal"
+        android:padding="9dp">
+
+        <FrameLayout
+            android:id="@+id/slotWater"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginLeft="3dp"
+            android:layout_marginRight="3dp"
+            android:background="@drawable/bg_slot"
+            android:clickable="true"
+            android:contentDescription="@string/slot_water"
+            android:focusable="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp">
+
+                <ImageView
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_game_can" />
+
+                <TextView
+                    style="@style/HudSlotLabel"
+                    android:text="@string/slot_water" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/slotPlant"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginLeft="3dp"
+            android:layout_marginRight="3dp"
+            android:background="@drawable/bg_slot"
+            android:clickable="true"
+            android:contentDescription="@string/slot_plant"
+            android:focusable="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp">
+
+                <ImageView
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_game_seed" />
+
+                <TextView
+                    style="@style/HudSlotLabel"
+                    android:text="@string/slot_plant" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/slotDecor"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginLeft="3dp"
+            android:layout_marginRight="3dp"
+            android:background="@drawable/bg_slot"
+            android:clickable="true"
+            android:contentDescription="@string/slot_decor"
+            android:focusable="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp">
+
+                <ImageView
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_game_sofa" />
+
+                <TextView
+                    style="@style/HudSlotLabel"
+                    android:text="@string/slot_decor" />
+            </LinearLayout>
+            <View
+                android:id="@+id/dotNewDecor"
+                android:layout_width="10dp"
+                android:layout_height="10dp"
+                android:layout_gravity="top|end"
+                android:layout_marginTop="4dp"
+                android:layout_marginEnd="4dp"
+                android:background="@drawable/dot_new"
+                android:visibility="gone" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/slotPots"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginLeft="3dp"
+            android:layout_marginRight="3dp"
+            android:background="@drawable/bg_slot"
+            android:clickable="true"
+            android:contentDescription="@string/slot_pots"
+            android:focusable="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp">
+
+                <ImageView
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_game_shelf" />
+
+                <TextView
+                    style="@style/HudSlotLabel"
+                    android:text="@string/slot_pots" />
+            </LinearLayout>
+        </FrameLayout>
+    </LinearLayout>
 </FrameLayout>

@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 홈 HUD 위쪽: 레벨 배지 + 경험치 + 친구·더보기 / 오늘 할 일 보드 + 물 게이지 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/header"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingLeft="12dp"
+    android:paddingTop="8dp"
+    android:paddingRight="12dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <!-- 레벨 배지: 누르면 다음 해금 안내 -->
+        <LinearLayout
+            android:id="@+id/levelBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_hud_wood"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingLeft="8dp"
+            android:paddingTop="8dp"
+            android:paddingRight="14dp"
+            android:paddingBottom="8dp">
+
+            <TextView
+                style="@style/TextAppearance.HabitPot.Headline"
+                android:id="@+id/tvLevel"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:background="@drawable/bg_level_circle"
+                android:fontFeatureSettings="tnum"
+                android:gravity="center"
+                android:textColor="@color/wood_dark" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/TextAppearance.HabitPot.BodyStrong"
+                    android:id="@+id/tvOwner"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:maxWidth="120dp"
+                    android:singleLine="true"
+                    android:ellipsize="end"
+                    android:textColor="@color/paper" />
+
+                <TextView
+                    style="@style/TextAppearance.HabitPot.Caption.Small"
+                    android:id="@+id/tvLevelTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="#F3DDBF" />
+
+                <ProgressBar
+                    android:id="@+id/pbXp"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="96dp"
+                    android:layout_height="7dp"
+                    android:layout_marginTop="4dp"
+                    android:progressDrawable="@drawable/progress_hud" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <!-- 누적 경험치 -->
+        <TextView
+            style="@style/TextAppearance.HabitPot.Label.Small"
+            android:id="@+id/tvXp"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_hud_paper"
+            android:fontFeatureSettings="tnum"
+            android:gravity="center"
+            android:paddingLeft="14dp"
+            android:paddingRight="14dp"
+            android:textColor="@color/wood_dark" />
+
+        <ImageButton
+            android:id="@+id/btnFriends"
+            android:layout_width="46dp"
+            android:layout_height="46dp"
+            android:layout_marginStart="6dp"
+            android:background="@drawable/bg_wood_round"
+            android:contentDescription="@string/menu_friends"
+            android:src="@drawable/ic_game_friends" />
+
+        <ImageButton
+            android:id="@+id/btnMore"
+            android:layout_width="46dp"
+            android:layout_height="46dp"
+            android:layout_marginStart="4dp"
+            android:background="@drawable/bg_wood_round"
+            android:contentDescription="@string/more"
+            android:src="@drawable/ic_game_more" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:orientation="horizontal">
+
+        <!-- 오늘 할 일 보드: 이름표를 누르면 접고 펼친다 -->
+        <LinearLayout
+            android:id="@+id/taskBoard"
+            android:layout_width="176dp"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_hud_paper"
+            android:orientation="vertical"
+            android:paddingLeft="12dp"
+            android:paddingTop="10dp"
+            android:paddingRight="12dp"
+            android:paddingBottom="10dp">
+
+            <TextView
+                style="@style/TextAppearance.HabitPot.Label.Small"
+                android:id="@+id/tvBoardTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_board_tab"
+                android:paddingLeft="10dp"
+                android:paddingTop="3dp"
+                android:paddingRight="10dp"
+                android:paddingBottom="3dp"
+                android:textColor="@color/paper" />
+
+            <LinearLayout
+                android:id="@+id/taskList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="vertical" />
+
+            <TextView
+                style="@style/TextAppearance.HabitPot.Caption.Small"
+                android:id="@+id/tvCountdown"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:fontFeatureSettings="tnum"
+                android:textColor="@color/wood" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <LinearLayout
+            android:id="@+id/gaugeBox"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <kr.co.company.habitpot.GaugeView
+                android:id="@+id/waterGauge"
+                android:layout_width="30dp"
+                android:layout_height="118dp"
+                android:contentDescription="@string/gauge_desc" />
+
+            <TextView
+                style="@style/TextAppearance.HabitPot.Caption.Strong"
+                android:id="@+id/tvGauge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:background="@drawable/bg_hud_paper"
+                android:fontFeatureSettings="tnum"
+                android:paddingLeft="9dp"
+                android:paddingTop="3dp"
+                android:paddingRight="9dp"
+                android:paddingBottom="3dp"
+                android:textColor="@color/wood_dark" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

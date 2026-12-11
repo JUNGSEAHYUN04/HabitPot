@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 아이템 슬롯: 크림색 칸 + 연한 갈색 선, 누르면 진해진다 -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <solid android:color="#F3D9B3" />
+            <stroke android:width="2dp" android:color="@color/wood_dark" />
+            <corners android:radius="14dp" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/slot" />
+            <stroke android:width="2dp" android:color="@color/slot_line" />
+            <corners android:radius="14dp" />
+        </shape>
+    </item>
+</selector>

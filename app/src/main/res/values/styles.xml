@@ -256,4 +256,12 @@
         <item name="android:textColor">@color/leaf</item>
         <item name="android:fontFeatureSettings">tnum</item>
     </style>
+    <!-- 게임풍 HUD 슬롯 이름 -->
+    <style name="HudSlotLabel" parent="TextAppearance.HabitPot.Caption.Strong">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">2dp</item>
+        <item name="android:textColor">@color/wood_dark</item>
+        <item name="android:singleLine">true</item>
+    </style>
 </resources>

@@ -58,6 +58,14 @@
     <string name="tile_cheer_desc">한마디 보내기</string>
     <string name="tile_nudge">콕 찌르기</string>
 
+    <!-- 홈 HUD -->
+    <string name="slot_water">물 주기</string>
+    <string name="slot_plant">화분 심기</string>
+    <string name="slot_decor">꾸미기</string>
+    <string name="slot_pots">내 화분</string>
+    <string name="more">더보기</string>
+    <string name="gauge_desc">오늘 물 준 화분 비율</string>
+
     <!-- 메뉴 -->
     <string name="menu_decorate">베란다 꾸미기</string>
     <string name="menu_growth_log">성장 기록</string>

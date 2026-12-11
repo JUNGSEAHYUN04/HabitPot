@@ -31,5 +31,11 @@
     <color name="pill">#EEEEEA</color>
     <color name="segment">#ECEEE6</color>
     <color name="tile">#F3F4F0</color>         <!-- 행동 타일 바탕 -->
+    <!-- 게임풍 HUD (DESIGN.md 7장): 나무 액자 + 종이 패널 + 흰 스티커 테두리 -->
+    <color name="wood">#9C6B43</color>
+    <color name="wood_dark">#6B4A32</color>
+    <color name="paper">#FFF7E8</color>
+    <color name="slot">#FFF1DC</color>
+    <color name="slot_line">#D9B48A</color>
     <color name="nav_bar_legacy">#1F2421</color>
 </resources>

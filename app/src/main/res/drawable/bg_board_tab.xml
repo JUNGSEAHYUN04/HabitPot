@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 할 일 보드 위에 붙는 나무 이름표 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/wood" />
+    <stroke android:width="2dp" android:color="@color/wood_dark" />
+    <corners android:radius="10dp" />
+</shape>
