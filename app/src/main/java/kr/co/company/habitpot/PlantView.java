@@ -300,7 +300,6 @@ public class PlantView extends View {
                 c.drawCircle(X(55), Y(85), 1.3f * u, paint);
                 c.drawCircle(X(61), Y(79), 1.1f * u, paint);
                 c.drawCircle(X(47), Y(90), 1.1f * u, paint);
-                stitch(c, 36.5f, 78, 38, 92);
                 break;
             }
             case 1: {   // 동그란 분홍 화분
@@ -312,13 +311,8 @@ public class PlantView extends View {
                 path.cubicTo(X(32), Y(98.5f), X(23), Y(88), X(24), Y(70));
                 path.close();
                 shapeBand(c, body, 90, shade);
-                Toon.fill(paint, 0x40FFFFFF);
-                c.drawCircle(X(36), Y(84), 1.3f * u, paint);
-                c.drawCircle(X(62), Y(80), 1.1f * u, paint);
-                c.drawCircle(X(56), Y(89), 1f * u, paint);
                 oval(c, 24, 66, 76, 75, 0xFFFBDDE1);
                 soil(c, 28.5f, 67.5f, 71.5f, 73.5f);
-                stitch(c, 29.5f, 80, 33, 90);
                 break;
             }
             case 2: {   // 낮고 넓은 민트 분재 화분
@@ -338,7 +332,6 @@ public class PlantView extends View {
                 rect.set(X(15), Y(76), X(85), Y(82));
                 Toon.roundRect(c, paint, rect, 2.5f * u, body, lw());
                 soil(c, 20, 76.8f, 80, 81.2f);
-                stitch(c, 25, 88, 40, 88);
                 break;
             }
             case 3: {   // 분홍 띠 흰 화분
@@ -360,7 +353,6 @@ public class PlantView extends View {
                 c.drawPath(path, paint);
                 c.drawLine(X(27.6f), Y(77), X(72.4f), Y(77), paint);
                 soil(c, 29, 66.5f, 71, 72.5f);
-                stitch(c, 33, 80.5f, 34.5f, 92);
                 break;
             }
             default: {  // 리본 묶은 연보라 자루 화분
@@ -388,7 +380,6 @@ public class PlantView extends View {
                 shape(c, 0xFFF9C0CB);
                 rect.set(X(47.8f), Y(75), X(52.2f), Y(79));
                 Toon.oval(c, paint, rect, 0xFFF2A5B4, lw() * 0.8f);
-                stitch(c, 32, 84, 35, 92);
                 break;
             }
         }
