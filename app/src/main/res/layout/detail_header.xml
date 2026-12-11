@@ -197,12 +197,6 @@
         android:layout_marginTop="10dp"
         android:background="@drawable/bg_chip">
 
-        <ImageView
-            style="@style/IconButton.Icon"
-            android:layout_width="18dp"
-            android:layout_height="18dp"
-            android:src="@drawable/ic_share"
-            app:tint="@color/leaf" />
 
         <TextView
             style="@style/IconButton.Text"

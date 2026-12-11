@@ -3,7 +3,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@drawable/bg_tile"
+    android:background="@drawable/bg_slot"
     android:gravity="center_vertical"
     android:minHeight="64dp"
     android:orientation="horizontal"
@@ -17,7 +17,7 @@
         android:layout_height="40dp"
         android:background="@drawable/bg_circle_soft"
         android:gravity="center"
-        android:textColor="@color/leaf_dark" />
+        android:textColor="@color/text_main" />
 
     <TextView
         style="@style/TextAppearance.HabitPot.Subtitle"

@@ -10,12 +10,24 @@
         <item name="colorAccent">@color/leaf</item>
         <item name="colorControlNormal">@color/text_sub</item>
         <item name="colorControlActivated">@color/leaf</item>
-        <item name="colorControlHighlight">#339DC383</item>
+        <item name="colorControlHighlight">#40B7DA9E</item>
         <item name="android:windowBackground">@color/cream</item>
         <item name="android:textColorPrimary">@color/text_main</item>
         <item name="android:textColorSecondary">@color/text_sub</item>
         <item name="android:textColorHint">@color/text_hint</item>
 
+        <!-- 테마를 안 따라가는 위젯(스피너 항목, 팝업 메뉴, 목록 대화상자)도 새음체로 -->
+        <item name="android:textViewStyle">@style/Widget.HabitPot.TextView</item>
+        <item name="android:spinnerItemStyle">@style/Widget.HabitPot.SpinnerItem</item>
+        <item name="android:spinnerDropDownItemStyle">@style/Widget.HabitPot.SpinnerDropDown</item>
+        <item name="android:textAppearanceListItem">@style/TextAppearance.HabitPot.Body</item>
+        <item name="android:textAppearanceListItemSmall">@style/TextAppearance.HabitPot.Body</item>
+        <item name="textAppearanceListItem">@style/TextAppearance.HabitPot.Body</item>
+        <item name="textAppearanceListItemSmall">@style/TextAppearance.HabitPot.Body</item>
+        <item name="textAppearanceSmallPopupMenu">@style/TextAppearance.HabitPot.Body</item>
+        <item name="textAppearanceLargePopupMenu">@style/TextAppearance.HabitPot.Body</item>
+        <item name="android:textAppearanceSmallPopupMenu">@style/TextAppearance.HabitPot.Body</item>
+        <item name="android:textAppearanceLargePopupMenu">@style/TextAppearance.HabitPot.Body</item>
         <!-- 글꼴: 강원교육새음 (앱 전체) -->
         <item name="android:fontFamily">@font/gangwon_saeeum</item>
         <item name="fontFamily">@font/gangwon_saeeum</item>
@@ -78,6 +90,19 @@
     <style name="Widget.HabitPot.DialogButton" parent="Widget.AppCompat.Button.ButtonBar.AlertDialog">
         <item name="android:textAllCaps">false</item>
         <item name="android:fontFamily">@font/gangwon_saeeum</item>
-        <item name="android:textColor">@color/leaf</item>
+        <item name="android:textColor">@color/leaf_dark</item>
+    </style>
+    <style name="Widget.HabitPot.TextView" parent="android:Widget.TextView">
+        <item name="android:fontFamily">@font/gangwon_saeeum</item>
+    </style>
+    <style name="Widget.HabitPot.SpinnerItem" parent="Widget.AppCompat.TextView.SpinnerItem">
+        <item name="android:textAppearance">@style/TextAppearance.HabitPot.Body</item>
+        <item name="android:fontFamily">@font/gangwon_saeeum</item>
+        <item name="android:textSize">21sp</item>
+    </style>
+    <style name="Widget.HabitPot.SpinnerDropDown" parent="Widget.AppCompat.DropDownItem.Spinner">
+        <item name="android:textAppearance">@style/TextAppearance.HabitPot.Body</item>
+        <item name="android:fontFamily">@font/gangwon_saeeum</item>
+        <item name="android:minHeight">48dp</item>
     </style>
 </resources>

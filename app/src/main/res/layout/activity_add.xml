@@ -109,10 +109,7 @@
                     style="@style/TextAppearance.HabitPot.Headline"
                     android:id="@+id/tvGoal"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:drawableStart="@drawable/ic_target"
-                    android:drawablePadding="8dp"
-                    android:drawableTint="@color/leaf"
+                    android:layout_height="wrap_content"
                     android:gravity="center_vertical"
                     android:textColor="@color/text_main" />
 
@@ -164,8 +161,7 @@
             <!-- 누르면 DatePickerDialog (5장) -->
             <Button
                 android:id="@+id/btnTarget"
-                style="@style/SettingRow"
-                android:drawableStart="@drawable/ic_calendar"
+                style="@style/SettingRow"
                 android:text="@string/target_none" />
 
             <Button

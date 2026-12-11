@@ -9,7 +9,7 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@drawable/bg_card_soft"
+        android:background="@drawable/bg_hud_paper"
         android:orientation="vertical"
         android:padding="20dp">
 
@@ -83,7 +83,7 @@
         android:layout_width="match_parent"
         android:layout_height="52dp"
         android:layout_marginTop="16dp"
-        android:background="@drawable/bg_tile"
+        android:background="@drawable/bg_slot"
         android:gravity="center_vertical"
         android:paddingLeft="16dp"
         android:paddingRight="16dp" />

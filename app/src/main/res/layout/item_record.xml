@@ -39,8 +39,8 @@
             android:isIndicator="true"
             android:numStars="5"
             android:progressBackgroundTint="@color/line"
-            android:progressTint="@color/leaf"
-            android:secondaryProgressTint="@color/leaf"
+            android:progressTint="@color/star"
+            android:secondaryProgressTint="@color/star"
             android:stepSize="0.5" />
     </LinearLayout>
 

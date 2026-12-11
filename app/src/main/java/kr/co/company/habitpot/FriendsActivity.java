@@ -207,7 +207,10 @@ public class FriendsActivity extends AppCompatActivity {
                 convertView = LayoutInflater.from(FriendsActivity.this).inflate(R.layout.item_friend, parent, false);
             }
             String[] f = getItem(position);
-            ((TextView) convertView.findViewById(R.id.tvInitial)).setText(f[1].substring(0, 1));
+            TextView initial = convertView.findViewById(R.id.tvInitial);
+            initial.setText(f[1].substring(0, 1));
+            int[] pastel = {R.color.peach, R.color.sky, R.color.butter, R.color.lilac, R.color.leaf_light};
+            initial.setBackgroundTintList(android.content.res.ColorStateList.valueOf(getColor(pastel[position % pastel.length])));
             ((TextView) convertView.findViewById(R.id.tvFriendName)).setText(f[1]);
             ((TextView) convertView.findViewById(R.id.tvFriendCode)).setText(f[0]);
             return convertView;

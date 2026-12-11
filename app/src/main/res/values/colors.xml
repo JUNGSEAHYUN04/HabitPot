@@ -1,41 +1,47 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!--
-        메인 컬러: 잎 초록(leaf). 버튼·탭·진행바·강조 텍스트는 모두 이 색 계열로 맞춘다.
-        테라코타(pot)는 별점 같은 작은 포인트에만, 나머지는 따뜻한 무채색.
+        전부 파스텔. 면은 연한 색(leaf, peach, butter, sky, lilac), 글자는 따뜻한 갈색 3단계.
+        진한 색은 글자 강조(leaf_dark)에만 쓰고 넓은 면에는 쓰지 않는다.
     -->
-    <color name="leaf">#9DC383</color>          <!-- primary -->
-    <color name="leaf_dark">#5E8A49</color>     <!-- pressed / 진한 강조 텍스트 -->
-    <color name="leaf_deep">#4E6B3F</color>     <!-- primary container 위의 글자 -->
-    <color name="leaf_light">#EEF6E4</color>    <!-- primary container -->
-    <color name="leaf_soft">#F7FAF1</color>     <!-- 식물 영역 배경 -->
-    <color name="on_leaf_sub">#5E8A49</color>   <!-- 초록 헤더 위 보조 글자 -->
+    <color name="leaf">#B7DA9E</color>          <!-- primary -->
+    <color name="leaf_dark">#6F9B58</color>     <!-- pressed / 진한 강조 텍스트 -->
+    <color name="leaf_deep">#55784A</color>     <!-- primary container 위의 글자 -->
+    <color name="leaf_light">#EDF6E4</color>    <!-- primary container -->
+    <color name="leaf_soft">#F7FBF2</color>     <!-- 식물 영역 배경 -->
+    <color name="on_leaf_sub">#6F9B58</color>   <!-- 초록 헤더 위 보조 글자 -->
 
     <color name="pot">#F2B9A0</color>
     <color name="pot_dark">#E39A7E</color>
 
-    <color name="cream">#FFFBF3</color>         <!-- 화면 배경 -->
+    <color name="cream">#FFFAF2</color>         <!-- 화면 배경 -->
     <color name="card">#FFFFFF</color>
-    <color name="line">#EFE3D6</color>
-    <color name="water">#8CC3E8</color>
-    <color name="warn">#F0BE6E</color>
+    <color name="line">#F0E4D7</color>
+    <color name="water">#A8D4F0</color>
+    <color name="warn">#F7D28F</color>
     <color name="wilt">#C9B08A</color>
-    <color name="danger">#E58C83</color>
+    <color name="danger">#E8968C</color>
     <color name="text_main">#5C4636</color>
     <color name="text_sub">#8A7566</color>
-    <color name="text_hint">#BFAE9F</color>
-    <color name="disabled">#E2D8CC</color>
+    <color name="text_hint">#C4B4A6</color>
+    <color name="disabled">#EAE1D6</color>
     <color name="white">#FFFFFF</color>
     <!-- 레퍼런스 디자인(연두 톤 원형 버튼, 회색 날짜 칩)용 보조 색 -->
-    <color name="circle_soft">#F3F7EA</color>
-    <color name="pill">#F4EDE3</color>
-    <color name="segment">#F1EBE0</color>
-    <color name="tile">#FBF5EC</color>         <!-- 행동 타일 바탕 -->
+    <color name="circle_soft">#EEF6E4</color>
+    <color name="pill">#F8EFE4</color>
+    <color name="segment">#F5EDE2</color>
+    <color name="tile">#FEF6EC</color>         <!-- 행동 타일 바탕 -->
     <!-- 게임풍 HUD (DESIGN.md 7장): 나무 액자 + 종이 패널 + 흰 스티커 테두리 -->
     <color name="wood">#E9D3BA</color>
     <color name="wood_dark">#8A6F60</color>
     <color name="paper">#FFFBF3</color>
     <color name="slot">#FFF8EE</color>
     <color name="slot_line">#EBD8C3</color>
+    <!-- 파스텔 포인트: 아이콘 원·칩·별점 -->
+    <color name="peach">#FCE3D7</color>
+    <color name="butter">#FDF1CF</color>
+    <color name="sky">#DFEFFA</color>
+    <color name="lilac">#EDE5F7</color>
+    <color name="star">#F5D27E</color>
     <color name="nav_bar_legacy">#5C4636</color>
 </resources>
