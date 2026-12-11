@@ -56,8 +56,9 @@ public class DecorView extends View {
         if (decor == null) return;
         float pad = Math.min(getWidth(), getHeight()) * 0.18f;
         float aw = getWidth() - 2 * pad, ah = getHeight() - 2 * pad;
-        // 납작한 러그도 너무 작아지지 않게 최소 높이를 둔다
+        // 아주 납작한 오브젝트(러그, 전구 줄)는 가운데 부분만 크게 보이도록 최소 높이를 둔다
         float boxW = decor.w, boxH = Math.max(decor.h, decor.w * 0.35f);
+        if (decor.w > 100) boxW = 100;
         float s = Math.min(aw / boxW, ah / boxH);
         float dx = (getWidth() - decor.w * s) / 2f, dy = (getHeight() - decor.h * s) / 2f;
 
