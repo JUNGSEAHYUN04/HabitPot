@@ -27,7 +27,7 @@
             android:layout_marginTop="4dp"
             android:fontFeatureSettings="tnum"
             android:letterSpacing="0.12"
-            android:textColor="@color/leaf"
+            android:textColor="@color/leaf_dark"
             android:textIsSelectable="true" />
 
         <LinearLayout

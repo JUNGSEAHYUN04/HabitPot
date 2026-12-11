@@ -197,7 +197,7 @@ public class DetailActivity extends AppCompatActivity {
         }
         long left = habit.daysToTarget();
         String text = dday + " · " + DayUtil.shortDay(habit.targetDate) + " 개화 목표";
-        int color = R.color.leaf;
+        int color = R.color.leaf_dark;
         if (!habit.isBloomed()) {
             if (left < 0) {
                 text += " (지났어요)";
@@ -253,7 +253,7 @@ public class DetailActivity extends AppCompatActivity {
             tv.setCompoundDrawablePadding(Math.round(8 * getResources().getDisplayMetrics().density));
             SystemBars.iconBottom(tv, watered ? R.drawable.ic_drop : R.drawable.ic_circle, 20,
                     getColor(watered ? R.color.leaf : d.isBefore(planted) ? R.color.line : R.color.disabled));
-            tv.setTextColor(getColor(i == 0 ? R.color.leaf : R.color.text_sub));
+            tv.setTextColor(getColor(i == 0 ? R.color.leaf_dark : R.color.text_sub));
             if (i == 0) tv.setTypeface(getResources().getFont(R.font.gangwon_saeeum));
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0,
                     LinearLayout.LayoutParams.WRAP_CONTENT, 1f);

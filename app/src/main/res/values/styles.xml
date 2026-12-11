@@ -1,28 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!--
-        ───────── 글자 위계 (강원교육새음 + SUIT) ─────────
-        제목·숫자처럼 "목소리"가 필요한 단계는 손글씨 느낌의 강원교육새음(gangwon_saeeum, 한 굵기),
-        긴 본문·버튼·캡션은 읽기 쉬운 SUIT 를 쓴다. 새음은 같은 sp 에서 작아 보여 2~3sp 크게 잡는다. (DESIGN.md 3장)
-        화면의 모든 글자는 아래 단계 중 하나를 쓴다. 레이아웃에서는 style="@style/TextAppearance.HabitPot.X",
-        코드에서는 TextViewCompat.setTextAppearance(tv, R.style.TextAppearance_HabitPot_X) 로 적용.
-        (테마의 fontFamily 보다 우선하도록 레이아웃에서는 textAppearance 대신 style 로 건다)
+        ───────── 글자 위계 (강원교육새음 한 가지) ─────────
+        앱의 모든 글자는 강원교육새음(gangwon_saeeum) 하나를 쓴다. 굵기가 한 가지라
+        단계는 크기·색·굵게(가짜 볼드)로 나눈다. 강조 글자색은 leaf_dark, 연한 leaf 는 면에만 쓴다.
+        레이아웃에서는 style="@style/TextAppearance.HabitPot.X" 로, 코드에서는
+        TextViewCompat.setTextAppearance(tv, R.style.TextAppearance_HabitPot_X) 로 적용.
 
-        단계          크기   굵기          쓰임
-        Display       30sp  새음           메인 인사말
-        Title         25sp  새음           상세 화면 화분 이름
-        AppBar        20sp  새음           툴바 제목
-        Headline      19sp  새음           섹션 제목, 강조 한 줄
-        Subtitle      15sp  Bold 700       카드 제목, 탭
-        Label         16sp  Bold 700       큰 버튼
-        Label.Small   14sp  SemiBold 600   칩·보조 버튼
-        BodyStrong    15sp  SemiBold 600   상태 문구 등 강조 본문
-        Body          15sp  Regular 400    본문
-        Body.Small    14sp  Regular 400    보조 본문, 메모
-        Caption       12sp  Medium 500     메타 정보
-        Caption.Strong 12sp Bold 700       작은 상태 표시
-        Caption.Small 11sp  Medium 500     힌트
-        Number        27sp  새음           통계 숫자
+        단계           크기   굵게   쓰임
+        Display        34sp   -      메인 인사말, 큰 숫자 코드
+        Title          28sp   -      상세 화면 화분 이름
+        AppBar         24sp   -      툴바 제목
+        Headline       22sp   -      섹션 제목, 강조 한 줄
+        Subtitle       19sp   굵게   카드 제목, 탭
+        Label          18sp   굵게   큰 버튼
+        Label.Small    16sp   -      칩·보조 버튼
+        BodyStrong     17sp   굵게   상태 문구 등 강조 본문
+        Body           17sp   -      본문
+        Body.Small     16sp   -      보조 본문, 메모
+        Caption        14sp   -      메타 정보
+        Caption.Strong 14sp   굵게   작은 상태 표시
+        Caption.Small  13sp   -      힌트
+        Number         29sp   -      통계 숫자
     -->
     <style name="TextAppearance.HabitPot" parent="TextAppearance.AppCompat">
         <item name="android:fontFamily">@font/gangwon_saeeum</item>
@@ -210,7 +209,7 @@
         <item name="android:button">@null</item>
         <item name="android:gravity">center</item>
         <item name="android:textColor">@color/choice_text</item>
-        <item name="android:textSize">15sp</item>
+        <item name="android:textSize">14sp</item>
         <item name="android:padding">0dp</item>
     </style>
 

@@ -17,7 +17,7 @@
         android:layout_height="40dp"
         android:background="@drawable/bg_circle_soft"
         android:gravity="center"
-        android:textColor="@color/leaf" />
+        android:textColor="@color/leaf_dark" />
 
     <TextView
         style="@style/TextAppearance.HabitPot.Subtitle"

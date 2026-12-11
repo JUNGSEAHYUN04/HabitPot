@@ -208,7 +208,7 @@ public class DecorateActivity extends AppCompatActivity {
             name.setText(d.name);
             name.setTextColor(getColor(unlocked ? R.color.text_main : R.color.text_hint));
             sub.setText(unlocked ? (placed ? "놓는 중" : slotName(d.slot)) : "Lv." + d.level);
-            sub.setTextColor(getColor(placed ? R.color.leaf : R.color.text_hint));
+            sub.setTextColor(getColor(placed ? R.color.leaf_dark : R.color.text_hint));
             convertView.setContentDescription(d.name + (unlocked ? "" : ", 레벨 " + d.level + "에 해금"));
             return convertView;
         }

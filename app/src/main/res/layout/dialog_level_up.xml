@@ -20,7 +20,7 @@
         android:paddingRight="10dp"
         android:paddingBottom="4dp"
         android:text="@string/level_up"
-        android:textColor="@color/leaf" />
+        android:textColor="@color/leaf_dark" />
 
     <TextView
         style="@style/TextAppearance.HabitPot.Title"

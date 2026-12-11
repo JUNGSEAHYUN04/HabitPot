@@ -28,7 +28,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
-            android:textColor="@color/leaf" />
+            android:textColor="@color/leaf_dark" />
 
         <!-- 종류별 합계: 3장 테이블 레이아웃 -->
         <TableLayout

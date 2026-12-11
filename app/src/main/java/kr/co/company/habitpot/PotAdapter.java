@@ -56,7 +56,7 @@ public class PotAdapter extends BaseAdapter {
         vh.growth.setProgress(h.total);
 
         if (h.checkedToday) {
-            setStatus(vh.status, "오늘 완료", R.color.leaf);
+            setStatus(vh.status, "오늘 완료", R.color.leaf_dark);
         } else if (h.health() == PlantView.HEALTH_WILTED) {
             setStatus(vh.status, "시들었어요", R.color.text_main);
         } else if (h.health() == PlantView.HEALTH_THIRSTY) {
