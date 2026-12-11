@@ -1,82 +1,89 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 친구 베란다: 홈과 같은 구성 (제목 → 장면 → 바텀 카드). 행동만 응원으로 바뀐다 -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- 친구 베란다: 홈과 같은 구성. 장면이 화면 전체, 위에 제목, 아래에 바텀 카드가 겹친다. 행동만 응원으로 바뀐다 -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical">
+    android:layout_height="match_parent">
 
-    <include layout="@layout/view_toolbar" />
+    <kr.co.company.habitpot.VerandaView
+        android:id="@+id/veranda"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
 
-    <TextView
-        style="@style/TextAppearance.HabitPot.Display"
-        android:id="@+id/tvHeadline"
+    <LinearLayout
+        android:id="@+id/stateCard"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginLeft="20dp"
-        android:layout_marginRight="20dp"
-        android:lineSpacingExtra="4dp"
-        android:maxLines="2" />
+        android:layout_gravity="center"
+        android:layout_marginLeft="40dp"
+        android:layout_marginRight="40dp"
+        android:background="@drawable/bg_card_soft"
+        android:elevation="4dp"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="24dp">
 
-    <TextView
-        style="@style/TextAppearance.HabitPot.Caption"
-        android:id="@+id/tvHint"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginLeft="20dp"
-        android:layout_marginTop="8dp"
-        android:background="@drawable/bg_pill"
-        android:paddingLeft="10dp"
-        android:paddingTop="4dp"
-        android:paddingRight="10dp"
-        android:paddingBottom="4dp"
-        android:text="@string/friend_tap_hint" />
+        <ProgressBar
+            android:id="@+id/pbLoading"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:indeterminateTint="@color/leaf" />
 
-    <FrameLayout
+        <TextView
+            style="@style/TextAppearance.HabitPot.BodyStrong"
+            android:id="@+id/tvState"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center"
+            android:text="@string/loading_veranda" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/header"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:padding="16dp">
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:background="@drawable/bg_home_header"
+        android:orientation="vertical"
+        android:paddingBottom="28dp">
 
-        <kr.co.company.habitpot.VerandaView
-            android:id="@+id/veranda"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:background="@drawable/bg_veranda" />
-
-        <LinearLayout
-            android:id="@+id/stateCard"
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:layout_marginLeft="24dp"
-            android:layout_marginRight="24dp"
-            android:background="@drawable/bg_card_soft"
-            android:elevation="2dp"
-            android:gravity="center_horizontal"
-            android:orientation="vertical"
-            android:padding="24dp">
+            app:popupTheme="@style/ThemeOverlay.HabitPot.Popup" />
 
-            <ProgressBar
-                android:id="@+id/pbLoading"
-                android:layout_width="32dp"
-                android:layout_height="32dp"
-                android:indeterminateTint="@color/leaf" />
+        <TextView
+            style="@style/TextAppearance.HabitPot.Display"
+            android:id="@+id/tvHeadline"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="20dp"
+            android:layout_marginRight="20dp"
+            android:lineSpacingExtra="4dp"
+            android:maxLines="2" />
 
-            <TextView
-                style="@style/TextAppearance.HabitPot.BodyStrong"
-                android:id="@+id/tvState"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:gravity="center"
-                android:text="@string/loading_veranda" />
-        </LinearLayout>
-    </FrameLayout>
+        <TextView
+            style="@style/TextAppearance.HabitPot.Caption"
+            android:id="@+id/tvHint"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="20dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_pill"
+            android:paddingLeft="10dp"
+            android:paddingTop="4dp"
+            android:paddingRight="10dp"
+            android:paddingBottom="4dp"
+            android:text="@string/friend_tap_hint" />
+    </LinearLayout>
 
     <LinearLayout
         android:id="@+id/bottomCard"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
         android:background="@drawable/bg_bottom_card"
         android:elevation="6dp"
         android:orientation="vertical"
@@ -148,4 +155,4 @@
             </LinearLayout>
         </LinearLayout>
     </LinearLayout>
-</LinearLayout>
+</FrameLayout>

@@ -1,19 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 홈 가운데: 베란다 장면 전체 + (화분이 없을 때) 가운데 떠 있는 빈 상태 카드 -->
+<!-- 베란다 장면(화면 가장자리까지) + (화분이 없을 때) 보이는 영역 가운데에 떠 있는 빈 상태 카드 -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/sceneArea"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:paddingLeft="16dp"
-    android:paddingTop="16dp"
-    android:paddingRight="16dp"
-    android:paddingBottom="16dp">
+    android:layout_height="match_parent">
 
     <kr.co.company.habitpot.VerandaView
         android:id="@+id/veranda"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@drawable/bg_veranda" />
+        android:contentDescription="@string/desc_veranda_scene" />
 
     <LinearLayout
         android:id="@+id/emptyCard"
@@ -23,7 +19,7 @@
         android:layout_marginLeft="24dp"
         android:layout_marginRight="24dp"
         android:background="@drawable/bg_card_soft"
-        android:elevation="2dp"
+        android:elevation="4dp"
         android:gravity="center_horizontal"
         android:orientation="vertical"
         android:padding="24dp"

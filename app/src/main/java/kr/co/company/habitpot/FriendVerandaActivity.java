@@ -54,6 +54,17 @@ public class FriendVerandaActivity extends AppCompatActivity {
         pbXp = findViewById(R.id.pbXp);
         tvHeadline.setText(name + "님의\n베란다");
 
+        // 제목·바텀 카드가 장면 위에 겹친다 → 가려지는 높이를 장면에 알려 준다
+        final View header = findViewById(R.id.header), bottom = findViewById(R.id.bottomCard);
+        View.OnLayoutChangeListener sync = (v, l, t, r, b, ol, ot, or, ob) -> {
+            int top = header.getBottom() - header.getPaddingBottom() / 2;
+            int covered = veranda.getHeight() - bottom.getTop();
+            veranda.setSceneInsets(top, covered);
+            stateCard.setTranslationY((top - covered) / 2f);
+        };
+        header.addOnLayoutChangeListener(sync);
+        bottom.addOnLayoutChangeListener(sync);
+
         veranda.setOnPotClickListener(this::waterPot);
         findViewById(R.id.tileCheer).setOnClickListener(v -> cheer());
         findViewById(R.id.tileNudge).setOnClickListener(v -> nudge());

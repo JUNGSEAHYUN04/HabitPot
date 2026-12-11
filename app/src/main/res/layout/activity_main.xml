@@ -1,20 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    홈 (세로): 굵은 제목 → 베란다 장면(화면 대부분) → 바텀 카드. DESIGN.md 6장 참고.
+    홈 (세로): 베란다 장면이 화면 전체를 채우고, 그 위에 굵은 제목(위)과 바텀 카드(아래)가 겹쳐 올라온다.
+    VerandaView 는 가려지는 높이를 받아 선반·화분을 보이는 영역 안에 배치한다 (MainActivity.syncSceneInsets).
     가로 화면은 layout-land/activity_main.xml (왼쪽 장면 / 오른쪽 정보) (7장).
 -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical">
-
-    <include layout="@layout/view_home_top" />
+    android:layout_height="match_parent">
 
     <include
         layout="@layout/view_home_scene"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1" />
+        android:layout_height="match_parent" />
 
-    <include layout="@layout/view_home_bottom" />
-</LinearLayout>
+    <include
+        layout="@layout/view_home_top"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top" />
+
+    <include
+        layout="@layout/view_home_bottom"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom" />
+</FrameLayout>

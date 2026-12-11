@@ -128,9 +128,28 @@ public class MainActivity extends AppCompatActivity {
         more.setTint(getColor(R.color.text_main));
         toolbar.setOverflowIcon(more);
         SystemBars.padTop(findViewById(R.id.header));
-        View rightPane = findViewById(R.id.rightPane);          // 가로 화면에만 있음
-        if (rightPane != null) SystemBars.padTop(findViewById(R.id.sceneArea));
         SystemBars.padBottom(findViewById(R.id.bottomCard), false);
+
+        // 세로 화면: 제목·바텀 카드가 장면 위에 겹친다 → 가려지는 높이를 장면에 알려 준다
+        if (findViewById(R.id.rightPane) == null) {
+            View.OnLayoutChangeListener sync = new View.OnLayoutChangeListener() {
+                @Override
+                public void onLayoutChange(View v, int l, int t, int r, int b, int ol, int ot, int or, int ob) {
+                    syncSceneInsets();
+                }
+            };
+            findViewById(R.id.header).addOnLayoutChangeListener(sync);
+            findViewById(R.id.bottomCard).addOnLayoutChangeListener(sync);
+        }
+    }
+
+    /** 제목 아래 ~ 바텀 카드 위가 보이는 영역. 빈 상태 카드도 그 가운데로 옮긴다 */
+    private void syncSceneInsets() {
+        View header = findViewById(R.id.header), bottom = findViewById(R.id.bottomCard);
+        int top = header.getBottom() - header.getPaddingBottom() / 2;
+        int covered = veranda.getHeight() - bottom.getTop();
+        veranda.setSceneInsets(top, covered);
+        emptyCard.setTranslationY((top - covered) / 2f);
     }
 
     /** 제목·장면·바텀 카드 전체 갱신 */

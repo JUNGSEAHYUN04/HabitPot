@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 장면 위 제목 영역: 위는 바탕색, 아래로 갈수록 투명해져 베란다와 자연스럽게 이어진다 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient
+        android:angle="270"
+        android:centerColor="#E6F7F6F1"
+        android:endColor="#00F7F6F1"
+        android:startColor="#F7F6F1" />
+</shape>

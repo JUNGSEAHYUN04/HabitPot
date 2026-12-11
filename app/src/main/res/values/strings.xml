@@ -22,6 +22,7 @@
     <!-- 레벨 / 꾸미기 -->
     <string name="title_decorate">베란다 꾸미기</string>
     <string name="title_growth_log">성장 기록</string>
+    <string name="desc_veranda_scene">베란다 장면. 화분을 누르면 자세히 볼 수 있어요</string>
     <string name="desc_veranda">나의 베란다. 누르면 꾸미기 화면으로 이동</string>
     <string name="decorate_hint">레벨이 오를수록 새 오브젝트가 해금돼요. 오브젝트를 눌러 베란다에 놓거나 치워 보세요.</string>
     <string name="level_up">LEVEL UP</string>

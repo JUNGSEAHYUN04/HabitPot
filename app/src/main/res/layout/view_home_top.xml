@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 홈 위쪽: 툴바(친구·더보기) + 굵은 제목 2줄 + 회색 캡션 -->
+<!-- 홈 위쪽: 툴바(친구·더보기) + 굵은 제목 2줄 + 회색 캡션. 장면 위에 겹치므로 아래로 옅어지는 배경 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/header"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical">
+    android:background="@drawable/bg_home_header"
+    android:orientation="vertical"
+    android:paddingBottom="28dp">
 
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"

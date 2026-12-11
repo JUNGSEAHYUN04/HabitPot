@@ -24,6 +24,7 @@
             android:orientation="vertical">
 
             <include layout="@layout/view_home_top" />
+            <!-- 가로 화면에서는 장면과 겹치지 않으므로 제목 배경은 바탕색 그대로 -->
 
             <View
                 android:layout_width="match_parent"
