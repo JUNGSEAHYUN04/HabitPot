@@ -8,7 +8,7 @@
     <string name="greeting_fmt">%1$s님의 베란다</string>
     <string name="today_fmt">오늘 물 준 화분 %1$d / %2$d</string>
     <string name="today_empty">아직 화분이 없어요. 첫 습관을 심어 보세요!</string>
-    <string name="countdown_fmt">오늘 물 주기 마감까지 %1$s</string>
+    <string name="countdown_fmt">물 주기 마감까지 %1$s</string>
     <string name="tab_shelf">키우는 중</string>
     <string name="tab_greenhouse">꽃 핀 화분</string>
     <string name="title_pots">내 화분</string>
