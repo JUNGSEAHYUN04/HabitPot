@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 베란다 그리드 한 칸: 커스텀 뷰(PlantView) + 선반 + 정보 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_card_clickable"
+    android:orientation="vertical"
+    android:padding="10dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_plant_area"
+        android:orientation="vertical"
+        android:paddingLeft="8dp"
+        android:paddingTop="6dp"
+        android:paddingRight="8dp"
+        android:paddingBottom="8dp">
+
+        <kr.co.company.habitpot.PlantView
+            android:id="@+id/plantView"
+            android:layout_width="match_parent"
+            android:layout_height="116dp" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="5dp"
+            android:background="@drawable/shelf_plank" />
+    </LinearLayout>
+
+    <TextView
+        style="@style/TextAppearance.HabitPot.Subtitle"
+        android:id="@+id/tvName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:layout_marginLeft="4dp"
+        android:layout_marginRight="4dp"
+        android:ellipsize="end"
+        android:singleLine="true"
+        android:textColor="@color/text_main" />
+
+    <TextView
+        style="@style/TextAppearance.HabitPot.Caption"
+        android:id="@+id/tvStreak"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:layout_marginLeft="4dp"
+        android:layout_marginRight="4dp"
+        android:drawablePadding="3dp"
+        android:gravity="center_vertical"
+        android:singleLine="true"
+        android:textColor="@color/text_sub" />
+
+    <TextView
+        style="@style/TextAppearance.HabitPot.Caption.Strong"
+        android:id="@+id/tvStatus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:layout_marginLeft="4dp"
+        android:drawablePadding="3dp"
+        android:gravity="center_vertical"
+        android:singleLine="true" />
+
+    <ProgressBar
+        android:id="@+id/pbGrowth"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="6dp"
+        android:layout_marginLeft="4dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginRight="4dp"
+        android:layout_marginBottom="4dp"
+        android:progressDrawable="@drawable/progress_leaf" />
+</LinearLayout>

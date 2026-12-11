@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- API 27+: 내비게이션 바도 투명 + 어두운 아이콘 (API 26 은 밝은 아이콘만 돼서 어두운 바 유지) -->
+    <style name="Theme.HabitPot" parent="Base.Theme.HabitPot">
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+</resources>

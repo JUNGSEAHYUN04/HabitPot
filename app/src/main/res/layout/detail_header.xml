@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingLeft="20dp"
+    android:paddingTop="4dp"
+    android:paddingRight="20dp"
+    android:paddingBottom="8dp">
+
+    <!-- 큰 화분 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_plant_area"
+        android:orientation="vertical"
+        android:paddingTop="12dp"
+        android:paddingBottom="10dp">
+
+        <kr.co.company.habitpot.PlantView
+            android:id="@+id/plantBig"
+            android:layout_width="match_parent"
+            android:layout_height="230dp"
+            android:contentDescription="@string/touch_hint" />
+
+        <TextView
+            style="@style/TextAppearance.HabitPot.Caption.Small"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:gravity="center"
+            android:text="@string/touch_hint"
+            android:textColor="@color/text_hint" />
+    </LinearLayout>
+
+    <TextView
+        style="@style/TextAppearance.HabitPot.Title"
+        android:id="@+id/tvName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:gravity="center"
+        android:textColor="@color/text_main" />
+
+    <TextView
+        style="@style/TextAppearance.HabitPot.Body.Small"
+        android:id="@+id/tvMeta"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:gravity="center"
+        android:textColor="@color/text_sub" />
+
+    <TextView
+        style="@style/TextAppearance.HabitPot.BodyStrong"
+        android:id="@+id/tvHealth"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/bg_status"
+        android:drawablePadding="8dp"
+        android:gravity="start|center_vertical"
+        android:paddingLeft="16dp"
+        android:paddingTop="12dp"
+        android:paddingRight="14dp"
+        android:paddingBottom="12dp"
+        android:textColor="@color/leaf_deep" />
+
+    <ProgressBar
+        android:id="@+id/pbGrowth"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="10dp"
+        android:layout_marginTop="18dp"
+        android:progressDrawable="@drawable/progress_leaf" />
+
+    <TextView
+        style="@style/TextAppearance.HabitPot.Caption"
+        android:id="@+id/tvGrowth"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="end"
+        android:textColor="@color/text_sub" />
+
+    <TextView
+        style="@style/SectionLabel"
+        android:text="@string/label_week" />
+
+    <LinearLayout
+        android:id="@+id/weekStrip"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_card"
+        android:orientation="horizontal"
+        android:paddingTop="14dp"
+        android:paddingBottom="14dp" />
+
+    <!-- 통계 3칸 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/bg_card"
+        android:orientation="horizontal"
+        android:paddingTop="16dp"
+        android:paddingBottom="16dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvStreak"
+                style="@style/StatNumber" />
+
+            <TextView
+                style="@style/StatLabel"
+                android:text="@string/stat_streak" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="1dp"
+            android:layout_height="match_parent"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="6dp"
+            android:background="@color/line" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvBest"
+                style="@style/StatNumber" />
+
+            <TextView
+                style="@style/StatLabel"
+                android:text="@string/stat_best" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="1dp"
+            android:layout_height="match_parent"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="6dp"
+            android:background="@color/line" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvAvg"
+                style="@style/StatNumber" />
+
+            <TextView
+                style="@style/StatLabel"
+                android:text="@string/stat_avg" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/btnWater"
+        style="@style/BigButton"
+        android:layout_marginTop="20dp"
+        android:text="@string/btn_water" />
+
+    <LinearLayout
+        android:id="@+id/btnShare"
+        style="@style/IconButton"
+        android:layout_height="48dp"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/bg_chip">
+
+        <ImageView
+            style="@style/IconButton.Icon"
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:src="@drawable/ic_share"
+            app:tint="@color/leaf" />
+
+        <TextView
+            style="@style/IconButton.Text"
+            android:text="@string/btn_share"
+            android:textColor="@color/text_main" />
+    </LinearLayout>
+
+    <TextView
+        style="@style/SectionLabel"
+        android:layout_marginTop="28dp"
+        android:layout_marginBottom="0dp"
+        android:text="@string/label_records" />
+</LinearLayout>

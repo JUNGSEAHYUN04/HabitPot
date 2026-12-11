@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 하위 화면 공통 툴바: 상태바 높이만큼은 코드(SystemBars)에서 위쪽 여백으로 더한다 -->
+<androidx.appcompat.widget.Toolbar xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/toolbar"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/cream"
+    app:popupTheme="@style/ThemeOverlay.HabitPot.Popup" />

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">습관 화분</string>
+    <string name="title_add">새 화분 심기</string>
+    <string name="title_settings">설정</string>
+
+    <!-- 메인 -->
+    <string name="greeting_fmt">%1$s님의 베란다</string>
+    <string name="today_fmt">오늘 물 준 화분 %1$d / %2$d</string>
+    <string name="today_empty">아직 화분이 없어요. 첫 습관을 심어 보세요!</string>
+    <string name="countdown_fmt">오늘 물 주기 마감까지 %1$s</string>
+    <string name="tab_shelf">베란다</string>
+    <string name="tab_greenhouse">온실</string>
+    <string name="btn_add">새 화분 심기</string>
+    <string name="empty_shelf">베란다가 비어 있어요.\n\n키우고 싶은 습관 하나를 화분에 심어 보세요.\n하루에 한 번 지킬 때마다 물을 줄 수 있어요.</string>
+    <string name="empty_greenhouse">아직 꽃이 핀 화분이 없어요.\n\n목표 횟수만큼 물을 주면\n꽃이 피어 이곳으로 옮겨져요.</string>
+
+    <!-- 메뉴 -->
+    <string name="menu_export">일지 내보내기</string>
+    <string name="menu_view_journal">저장된 일지 보기</string>
+    <string name="menu_settings">설정</string>
+    <string name="menu_about">앱 정보</string>
+
+    <!-- 심기 -->
+    <string name="hint_name_label">키울 습관</string>
+    <string name="hint_name">예: 아침에 물 한 잔 마시기</string>
+    <string name="label_category">분류</string>
+    <string name="label_type">어떤 꽃을 피울까요?</string>
+    <string name="label_goal">목표</string>
+    <string name="goal_7">7번</string>
+    <string name="goal_21">21번</string>
+    <string name="goal_66">66번</string>
+    <string name="btn_plant">화분에 심기</string>
+    <string name="type_sunflower">해바라기</string>
+    <string name="type_tulip">튤립</string>
+    <string name="type_cherry">벚꽃</string>
+    <string name="type_rose">장미</string>
+    <string name="type_lavender">라벤더</string>
+
+    <!-- 상세 -->
+    <string name="btn_water">오늘 물 주기</string>
+    <string name="btn_watered">오늘은 물을 줬어요</string>
+    <string name="btn_bloomed">꽃이 피었어요</string>
+    <string name="btn_share">자랑하기</string>
+    <string name="label_week">최근 7일</string>
+    <string name="stat_streak">연속 일수</string>
+    <string name="stat_best">최고 연속</string>
+    <string name="stat_avg">평균 만족도</string>
+    <string name="label_records">물 준 기록</string>
+    <string name="no_records">아직 물 준 기록이 없어요.\n오늘 습관을 지키고 첫 물을 주세요!</string>
+    <string name="hint_memo">한 줄 메모 (선택)</string>
+    <string name="more_options">메뉴 더 보기</string>
+    <string name="touch_hint">화분을 톡 건드려 보세요</string>
+
+    <!-- 설정 -->
+    <string name="label_nickname">닉네임</string>
+    <string name="label_reminder">물 주기 알림</string>
+    <string name="reminder_desc">정한 시각까지 물을 못 받은 화분이 있으면 알려줘요</string>
+    <string name="label_default_goal">기본 목표</string>
+    <string name="btn_clear_all">모든 화분 치우기</string>
+
+    <string-array name="categories">
+        <item>건강</item>
+        <item>운동</item>
+        <item>공부</item>
+        <item>생활</item>
+        <item>마음</item>
+        <item>취미</item>
+    </string-array>
+
+    <!-- PlantView 의 plantType 순서와 같아야 함 -->
+    <string-array name="plant_types">
+        <item>해바라기</item>
+        <item>튤립</item>
+        <item>벚꽃</item>
+        <item>장미</item>
+        <item>라벤더</item>
+    </string-array>
+</resources>

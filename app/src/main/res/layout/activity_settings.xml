@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <include layout="@layout/view_toolbar" />
+
+    <ScrollView
+        android:id="@+id/scroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingLeft="20dp"
+            android:paddingRight="20dp"
+            android:paddingBottom="20dp">
+
+            <TextView
+                style="@style/SectionLabel"
+                android:layout_marginTop="8dp"
+                android:text="@string/label_nickname" />
+
+            <EditText
+                android:id="@+id/etNickname"
+                style="@style/InputField"
+                android:importantForAutofill="no"
+                android:inputType="textPersonName"
+                android:maxLength="12" />
+
+            <TextView
+                style="@style/SectionLabel"
+                android:text="@string/label_reminder" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:padding="6dp">
+
+                <Switch
+                    style="@style/TextAppearance.HabitPot.Body.Small"
+                    android:id="@+id/swReminder"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:drawableStart="@drawable/ic_bell"
+                    android:drawablePadding="12dp"
+                    android:drawableTint="@color/leaf"
+                    android:minHeight="56dp"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="8dp"
+                    android:text="@string/reminder_desc"
+                    android:textColor="@color/text_main"
+                    android:thumbTint="@color/switch_thumb"
+                    android:trackTint="@color/switch_track" />
+
+                <Button
+                    android:id="@+id/btnTime"
+                    style="@style/SettingRow"
+                    android:layout_marginTop="6dp"
+                    android:drawableStart="@drawable/ic_clock_row" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/SectionLabel"
+                android:text="@string/label_default_goal" />
+
+            <Button
+                android:id="@+id/btnGoal"
+                style="@style/SettingRow"
+                android:drawableStart="@drawable/ic_target" />
+
+            <LinearLayout
+                android:id="@+id/btnClearAll"
+                style="@style/IconButton"
+                android:layout_marginTop="40dp"
+                android:background="@drawable/bg_danger">
+
+                <ImageView
+                    style="@style/IconButton.Icon"
+                    android:src="@drawable/ic_trash"
+                    app:tint="@color/danger" />
+
+                <TextView
+                    style="@style/IconButton.Text"
+                    android:text="@string/btn_clear_all"
+                    android:textColor="@color/danger" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

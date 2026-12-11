@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        ───────── 글자 위계 (SUIT) ─────────
+        화면의 모든 글자는 아래 단계 중 하나를 쓴다. 레이아웃에서는 style="@style/TextAppearance.HabitPot.X",
+        코드에서는 TextViewCompat.setTextAppearance(tv, R.style.TextAppearance_HabitPot_X) 로 적용.
+        (테마의 fontFamily 보다 우선하도록 레이아웃에서는 textAppearance 대신 style 로 건다)
+
+        단계          크기   굵기          쓰임
+        Display       26sp  ExtraBold 800  메인 인사말
+        Title         22sp  ExtraBold 800  상세 화면 화분 이름
+        AppBar        18sp  Bold 700       툴바 제목
+        Headline      17sp  Bold 700       섹션 제목, 강조 한 줄
+        Subtitle      15sp  Bold 700       카드 제목, 탭
+        Label         16sp  Bold 700       큰 버튼
+        Label.Small   14sp  SemiBold 600   칩·보조 버튼
+        BodyStrong    15sp  SemiBold 600   상태 문구 등 강조 본문
+        Body          15sp  Regular 400    본문
+        Body.Small    14sp  Regular 400    보조 본문, 메모
+        Caption       12sp  Medium 500     메타 정보
+        Caption.Strong 12sp Bold 700       작은 상태 표시
+        Caption.Small 11sp  Medium 500     힌트
+        Number        24sp  ExtraBold 800  통계 숫자
+    -->
+    <style name="TextAppearance.HabitPot" parent="TextAppearance.AppCompat">
+        <item name="android:fontFamily">@font/suit_regular</item>
+        <item name="fontFamily">@font/suit_regular</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">@color/text_main</item>
+    </style>
+
+    <style name="TextAppearance.HabitPot.Display">
+        <item name="android:fontFamily">@font/suit_extrabold</item>
+        <item name="fontFamily">@font/suit_extrabold</item>
+        <item name="android:textSize">26sp</item>
+        <item name="android:letterSpacing">-0.02</item>
+    </style>
+
+    <style name="TextAppearance.HabitPot.Title">
+        <item name="android:fontFamily">@font/suit_extrabold</item>
+        <item name="fontFamily">@font/suit_extrabold</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:letterSpacing">-0.02</item>
+    </style>
+
+    <style name="TextAppearance.HabitPot.AppBar">
+        <item name="android:fontFamily">@font/suit_bold</item>
+        <item name="fontFamily">@font/suit_bold</item>
+        <item name="android:textSize">18sp</item>
+    </style>
+
+    <style name="TextAppearance.HabitPot.Headline">
+        <item name="android:fontFamily">@font/suit_bold</item>
+        <item name="fontFamily">@font/suit_bold</item>
+        <item name="android:textSize">17sp</item>
+    </style>
+
+    <style name="TextAppearance.HabitPot.Subtitle">
+        <item name="android:fontFamily">@font/suit_bold</item>
+        <item name="fontFamily">@font/suit_bold</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <style name="TextAppearance.HabitPot.Label">
+        <item name="android:fontFamily">@font/suit_bold</item>
+        <item name="fontFamily">@font/suit_bold</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="TextAppearance.HabitPot.Label.Small">
+        <item name="android:fontFamily">@font/suit_semibold</item>
+        <item name="fontFamily">@font/suit_semibold</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="TextAppearance.HabitPot.BodyStrong">
+        <item name="android:fontFamily">@font/suit_semibold</item>
+        <item name="fontFamily">@font/suit_semibold</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <style name="TextAppearance.HabitPot.Body">
+        <item name="android:textSize">15sp</item>
+        <item name="android:lineSpacingExtra">4dp</item>
+    </style>
+
+    <style name="TextAppearance.HabitPot.Body.Small">
+        <item name="android:textSize">14sp</item>
+        <item name="android:lineSpacingExtra">3dp</item>
+        <item name="android:textColor">@color/text_sub</item>
+    </style>
+
+    <style name="TextAppearance.HabitPot.Caption">
+        <item name="android:fontFamily">@font/suit_medium</item>
+        <item name="fontFamily">@font/suit_medium</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/text_sub</item>
+    </style>
+
+    <style name="TextAppearance.HabitPot.Caption.Strong">
+        <item name="android:fontFamily">@font/suit_bold</item>
+        <item name="fontFamily">@font/suit_bold</item>
+    </style>
+
+    <style name="TextAppearance.HabitPot.Caption.Small">
+        <item name="android:textSize">11sp</item>
+        <item name="android:textColor">@color/text_hint</item>
+    </style>
+
+    <style name="TextAppearance.HabitPot.Number">
+        <item name="android:fontFamily">@font/suit_extrabold</item>
+        <item name="fontFamily">@font/suit_extrabold</item>
+        <item name="android:textSize">24sp</item>
+        <item name="android:textColor">@color/leaf</item>
+    </style>
+
+    <!-- ───────── 컴포넌트 스타일 (글자는 위 단계를 상속) ───────── -->
+
+    <!-- 섹션 제목: Headline -->
+    <style name="SectionLabel" parent="TextAppearance.HabitPot.Headline">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">28dp</item>
+        <item name="android:layout_marginBottom">10dp</item>
+    </style>
+
+    <style name="BigButton" parent="TextAppearance.HabitPot.Label">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">54dp</item>
+        <item name="android:background">@drawable/bg_button_leaf</item>
+        <item name="android:textColor">@color/button_primary_text</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+
+    <!-- 아이콘 + 글자를 가운데 정렬하는 버튼 (LinearLayout 로 만든다) -->
+    <style name="IconButton">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">54dp</item>
+        <item name="android:background">@drawable/bg_button_leaf</item>
+        <item name="android:gravity">center</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <style name="IconButton.Icon">
+        <item name="android:layout_width">20dp</item>
+        <item name="android:layout_height">20dp</item>
+        <item name="android:layout_marginEnd">8dp</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+
+    <style name="IconButton.Text" parent="TextAppearance.HabitPot.Label">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+    </style>
+
+    <style name="ChipButton" parent="TextAppearance.HabitPot.Label.Small">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">44dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginEnd">8dp</item>
+        <item name="android:background">@drawable/bg_chip</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:padding">0dp</item>
+    </style>
+
+    <!-- 설정 화면의 한 줄 항목 (아이콘 + 글자 + 꺾쇠): BodyStrong -->
+    <style name="SettingRow" parent="TextAppearance.HabitPot.BodyStrong">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">56dp</item>
+        <item name="android:background">@drawable/bg_chip</item>
+        <item name="android:gravity">start|center_vertical</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">14dp</item>
+        <item name="android:drawablePadding">12dp</item>
+        <item name="android:drawableTint">@color/row_icon</item>
+        <item name="android:drawableEnd">@drawable/ic_chevron_right</item>
+        <item name="android:textColor">@color/row_text</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:minHeight">0dp</item>
+    </style>
+
+    <style name="InputField" parent="TextAppearance.HabitPot.Body">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">52dp</item>
+        <item name="android:background">@drawable/bg_input</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:lineSpacingExtra">0dp</item>
+        <item name="android:textColorHint">@color/text_hint</item>
+    </style>
+
+    <style name="ChoiceChip" parent="TextAppearance.HabitPot.Label.Small">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">44dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginEnd">6dp</item>
+        <item name="android:background">@drawable/bg_choice</item>
+        <item name="android:button">@null</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">@color/choice_text</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:padding">0dp</item>
+    </style>
+
+    <style name="StatNumber" parent="TextAppearance.HabitPot.Number">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:gravity">center</item>
+    </style>
+
+    <style name="StatLabel" parent="TextAppearance.HabitPot.Caption">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">2dp</item>
+        <item name="android:gravity">center</item>
+    </style>
+</resources>

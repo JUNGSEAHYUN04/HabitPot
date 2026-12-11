@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 눌리는 카드(그리드·온실 목록) -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="@color/leaf_light">
+    <item android:drawable="@drawable/bg_card" />
+</ripple>

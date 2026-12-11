@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        메인 컬러: 잎 초록(leaf). 버튼·탭·진행바·강조 텍스트는 모두 이 색 계열로 맞춘다.
+        테라코타(pot)는 별점 같은 작은 포인트에만, 나머지는 따뜻한 무채색.
+    -->
+    <color name="leaf">#3F8A55</color>          <!-- primary -->
+    <color name="leaf_dark">#2D6A40</color>     <!-- pressed / 진한 강조 텍스트 -->
+    <color name="leaf_deep">#1F4D2E</color>     <!-- primary container 위의 글자 -->
+    <color name="leaf_light">#E3F0E6</color>    <!-- primary container -->
+    <color name="leaf_soft">#F1F7F2</color>     <!-- 식물 영역 배경 -->
+    <color name="on_leaf_sub">#D5E8DA</color>   <!-- 초록 헤더 위 보조 글자 -->
+
+    <color name="pot">#D0764E</color>
+    <color name="pot_dark">#B05F3C</color>
+
+    <color name="cream">#F7F6F1</color>         <!-- 화면 배경 -->
+    <color name="card">#FFFFFF</color>
+    <color name="line">#E8E5DC</color>
+    <color name="water">#3E8FC7</color>
+    <color name="warn">#D98A23</color>
+    <color name="wilt">#A08453</color>
+    <color name="danger">#C8553D</color>
+    <color name="text_main">#1F2421</color>
+    <color name="text_sub">#6E746F</color>
+    <color name="text_hint">#A3A8A3</color>
+    <color name="disabled">#C9CDC7</color>
+    <color name="white">#FFFFFF</color>
+    <color name="nav_bar_legacy">#1F2421</color>
+</resources>

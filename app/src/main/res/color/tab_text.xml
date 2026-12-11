@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 헤더 탭(선택: 흰 배경 위 초록 / 기본: 초록 배경 위 흰색) -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/leaf" android:state_selected="true" />
+    <item android:color="@color/on_leaf_sub" />
+</selector>

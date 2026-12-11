@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 선(outline) 아이콘: 24 그리드, 1.8 선 굵기 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <path android:pathData="M12,21V11"
+        android:strokeColor="#FF1F2421" android:strokeWidth="1.8"
+        android:strokeLineCap="round" android:strokeLineJoin="round" />
+    <path android:pathData="M12,11C12,7.5 9.8,5 5.5,5C5.5,8.5 7.8,11 12,11Z"
+        android:strokeColor="#FF1F2421" android:strokeWidth="1.8"
+        android:strokeLineCap="round" android:strokeLineJoin="round" />
+    <path android:pathData="M12,13.5C12,10.5 14.2,8 18.5,8C18.5,11 16.2,13.5 12,13.5Z"
+        android:strokeColor="#FF1F2421" android:strokeWidth="1.8"
+        android:strokeLineCap="round" android:strokeLineJoin="round" />
+    <path android:pathData="M7.5,21h9"
+        android:strokeColor="#FF1F2421" android:strokeWidth="1.8"
+        android:strokeLineCap="round" android:strokeLineJoin="round" />
+</vector>

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        앱 테마: 액션바 대신 화면마다 Toolbar 를 두고, 상태바·내비게이션 바 영역은
+        SystemBars 가 인셋만큼 여백을 줘서 겹치지 않게 한다.
+    -->
+    <style name="Base.Theme.HabitPot" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorPrimary">@color/leaf</item>
+        <item name="colorPrimaryDark">@color/leaf_dark</item>
+        <item name="colorAccent">@color/leaf</item>
+        <item name="colorControlNormal">@color/text_sub</item>
+        <item name="colorControlActivated">@color/leaf</item>
+        <item name="colorControlHighlight">#1F3F8A55</item>
+        <item name="android:windowBackground">@color/cream</item>
+        <item name="android:textColorPrimary">@color/text_main</item>
+        <item name="android:textColorSecondary">@color/text_sub</item>
+        <item name="android:textColorHint">@color/text_hint</item>
+
+        <!-- 글꼴: SUIT -->
+        <item name="android:fontFamily">@font/suit</item>
+        <item name="fontFamily">@font/suit</item>
+
+        <!-- 시스템 바: 투명하게 두고 내용이 뒤로 이어지게 (edge-to-edge) -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">@color/nav_bar_legacy</item>
+
+        <item name="homeAsUpIndicator">@drawable/ic_arrow_back</item>
+        <item name="toolbarStyle">@style/Widget.HabitPot.Toolbar</item>
+        <item name="buttonStyle">@style/Widget.HabitPot.Button</item>
+        <item name="android:buttonStyle">@style/Widget.HabitPot.Button</item>
+        <item name="alertDialogTheme">@style/ThemeOverlay.HabitPot.Dialog</item>
+    </style>
+
+    <style name="Theme.HabitPot" parent="Base.Theme.HabitPot" />
+
+    <style name="Widget.HabitPot.Toolbar" parent="Widget.AppCompat.Toolbar">
+        <item name="android:minHeight">56dp</item>
+        <item name="titleTextAppearance">@style/TextAppearance.HabitPot.AppBar</item>
+        <item name="contentInsetStartWithNavigation">4dp</item>
+    </style>
+
+    <!-- 초록 헤더 위의 툴바: 아이콘을 흰색으로 -->
+    <style name="ThemeOverlay.HabitPot.OnPrimary" parent="ThemeOverlay.AppCompat.Dark.ActionBar">
+        <item name="colorControlNormal">@color/white</item>
+    </style>
+
+    <style name="ThemeOverlay.HabitPot.Popup" parent="ThemeOverlay.AppCompat.Light">
+        <item name="android:fontFamily">@font/suit</item>
+    </style>
+
+    <style name="Widget.HabitPot.Button" parent="Widget.AppCompat.Button">
+        <item name="android:textAllCaps">false</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:fontFamily">@font/suit_bold</item>
+    </style>
+
+    <style name="ThemeOverlay.HabitPot.Dialog" parent="ThemeOverlay.AppCompat.Dialog.Alert">
+        <item name="colorAccent">@color/leaf</item>
+        <item name="colorControlActivated">@color/leaf</item>
+        <item name="android:windowBackground">@drawable/bg_dialog</item>
+        <item name="android:fontFamily">@font/suit</item>
+        <item name="buttonBarButtonStyle">@style/Widget.HabitPot.DialogButton</item>
+        <item name="android:windowTitleStyle">@style/Widget.HabitPot.DialogTitle</item>
+    </style>
+
+    <!-- 대화상자 제목: Headline 단계 -->
+    <style name="Widget.HabitPot.DialogTitle" parent="RtlOverlay.DialogWindowTitle.AppCompat">
+        <item name="android:textAppearance">@style/TextAppearance.HabitPot.Headline</item>
+        <item name="android:fontFamily">@font/suit_bold</item>
+    </style>
+
+    <style name="Widget.HabitPot.DialogButton" parent="Widget.AppCompat.Button.ButtonBar.AlertDialog">
+        <item name="android:textAllCaps">false</item>
+        <item name="android:fontFamily">@font/suit_bold</item>
+        <item name="android:textColor">@color/leaf</item>
+    </style>
+</resources>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <GridView
+        android:id="@+id/gridPots"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:horizontalSpacing="12dp"
+        android:listSelector="@android:color/transparent"
+        android:numColumns="2"
+        android:paddingLeft="16dp"
+        android:paddingTop="16dp"
+        android:paddingRight="16dp"
+        android:paddingBottom="8dp"
+        android:scrollbarStyle="outsideOverlay"
+        android:stretchMode="columnWidth"
+        android:verticalSpacing="12dp" />
+
+    <TextView
+        style="@style/TextAppearance.HabitPot.Body"
+        android:id="@+id/emptyShelf"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:drawableTop="@drawable/ic_empty_pot"
+        android:drawablePadding="16dp"
+        android:gravity="center"
+        android:lineSpacingExtra="5dp"
+        android:padding="32dp"
+        android:text="@string/empty_shelf"
+        android:textColor="@color/text_sub" />
+</FrameLayout>

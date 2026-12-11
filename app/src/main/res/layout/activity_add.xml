@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <include layout="@layout/view_toolbar" />
+
+    <ScrollView
+        android:id="@+id/scroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingLeft="20dp"
+            android:paddingTop="4dp"
+            android:paddingRight="20dp"
+            android:paddingBottom="20dp">
+
+            <!-- 미리보기: 선택한 꽃이 피었을 때의 모습 -->
+            <kr.co.company.habitpot.PlantView
+                android:id="@+id/plantPreview"
+                android:layout_width="match_parent"
+                android:layout_height="160dp"
+                android:background="@drawable/bg_plant_area" />
+
+            <TextView
+                style="@style/SectionLabel"
+                android:text="@string/hint_name_label" />
+
+            <EditText
+                android:id="@+id/etName"
+                style="@style/InputField"
+                android:hint="@string/hint_name"
+                android:importantForAutofill="no"
+                android:inputType="text"
+                android:maxLength="30" />
+
+            <TextView
+                style="@style/SectionLabel"
+                android:text="@string/label_category" />
+
+            <Spinner
+                android:id="@+id/spCategory"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_spinner"
+                android:entries="@array/categories"
+                android:paddingStart="8dp"
+                android:paddingEnd="40dp"
+                android:popupBackground="@drawable/bg_card" />
+
+            <TextView
+                style="@style/SectionLabel"
+                android:text="@string/label_type" />
+
+            <RadioGroup
+                android:id="@+id/rgType"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <RadioButton
+                    android:id="@+id/rbSunflower"
+                    style="@style/ChoiceChip"
+                    android:checked="true"
+                    android:text="@string/type_sunflower" />
+
+                <RadioButton
+                    android:id="@+id/rbTulip"
+                    style="@style/ChoiceChip"
+                    android:text="@string/type_tulip" />
+
+                <RadioButton
+                    android:id="@+id/rbCherry"
+                    style="@style/ChoiceChip"
+                    android:text="@string/type_cherry" />
+
+                <RadioButton
+                    android:id="@+id/rbRose"
+                    style="@style/ChoiceChip"
+                    android:text="@string/type_rose" />
+
+                <RadioButton
+                    android:id="@+id/rbLavender"
+                    style="@style/ChoiceChip"
+                    android:layout_marginEnd="0dp"
+                    android:text="@string/type_lavender" />
+            </RadioGroup>
+
+            <TextView
+                style="@style/SectionLabel"
+                android:text="@string/label_goal" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    style="@style/TextAppearance.HabitPot.Headline"
+                    android:id="@+id/tvGoal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:drawableStart="@drawable/ic_target"
+                    android:drawablePadding="8dp"
+                    android:drawableTint="@color/leaf"
+                    android:gravity="center_vertical"
+                    android:textColor="@color/text_main" />
+
+                <TextView
+                    style="@style/TextAppearance.HabitPot.Body.Small"
+                    android:id="@+id/tvGoalComment"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:textColor="@color/text_sub" />
+
+                <SeekBar
+                    android:id="@+id/sbGoal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:progressBackgroundTint="@color/leaf_light"
+                    android:progressTint="@color/leaf"
+                    android:thumbTint="@color/leaf" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btnGoal7"
+                        style="@style/ChipButton"
+                        android:text="@string/goal_7" />
+
+                    <Button
+                        android:id="@+id/btnGoal21"
+                        style="@style/ChipButton"
+                        android:text="@string/goal_21" />
+
+                    <Button
+                        android:id="@+id/btnGoal66"
+                        style="@style/ChipButton"
+                        android:layout_marginEnd="0dp"
+                        android:text="@string/goal_66" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnPlant"
+                style="@style/BigButton"
+                android:layout_marginTop="28dp"
+                android:text="@string/btn_plant" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
