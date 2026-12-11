@@ -384,7 +384,7 @@ public class VerandaView extends ViewGroup {
     }
 
     // ───────────── 장면 속 오브젝트 (DESIGN.md 8장 몽글 파스텔: 갈색 선 + 2톤 + 흰 점선) ─────────────
-    private float lw() { return Math.max(1.5f, 0.42f * u); }
+    private float lw() { return Math.max(1.8f, 0.5f * u); }
 
     /** 왼쪽 옆벽의 작은 하트 액자 */
     private void drawWallFrame(Canvas c) {

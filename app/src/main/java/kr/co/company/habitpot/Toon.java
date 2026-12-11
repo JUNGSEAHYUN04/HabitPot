@@ -23,7 +23,7 @@ public final class Toon {
     private Toon() { }
 
     // ── 선과 그림자 ──
-    public static final int LINE = 0xFF6E5140;        // 갈색 외곽선 (검정 금지)
+    public static final int LINE = 0xFF5E4535;        // 갈색 외곽선 (검정 금지)
     public static final int LINE_SOFT = 0xFF9C7B62;   // 안쪽 디테일 선
     public static final int SHADOW = 0x2E8A6A4A;      // 바닥 그림자
     public static final int HILITE = 0xCCFFFFFF;      // 점선 하이라이트
@@ -42,18 +42,18 @@ public final class Toon {
     public static final int WOOD_LIGHT = 0xFFEBD5B6;
 
     // ── 파스텔 (채도 낮은 따뜻한 색) ──
-    public static final int BUTTER = 0xFFFFE597;
-    public static final int BUTTER_SHADE = 0xFFF6CF72;
+    public static final int BUTTER = 0xFFF8DC86;
+    public static final int BUTTER_SHADE = 0xFFEEC566;
     public static final int PEACH = 0xFFF9CBAA;
     public static final int PEACH_SHADE = 0xFFEFB48E;
     public static final int PINK = 0xFFF8C6CB;
     public static final int PINK_SHADE = 0xFFEFAAB0;
-    public static final int SAGE = 0xFFC6DDA8;
+    public static final int SAGE = 0xFFBDD59E;
     public static final int SAGE_SHADE = 0xFFA9C98A;
-    public static final int LEAF = 0xFFA6CB84;
-    public static final int LEAF_SHADE = 0xFF8AB66C;
-    public static final int SKY = 0xFFCFE7F1;
-    public static final int SKY_SHADE = 0xFFAFD5E8;
+    public static final int LEAF = 0xFF9FC474;
+    public static final int LEAF_SHADE = 0xFF84AE5C;
+    public static final int SKY = 0xFFC2DEEA;
+    public static final int SKY_SHADE = 0xFFA5CCDE;
     public static final int LAVENDER = 0xFFD8CBF0;
     public static final int STONE = 0xFFD6D2C8;
     public static final int STONE_SHADE = 0xFFBDB7AA;

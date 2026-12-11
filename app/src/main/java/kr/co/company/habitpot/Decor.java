@@ -120,7 +120,7 @@ public final class Decor {
 
     // ───────────── 그리기 (지역 좌표 0..w, 0..h) ─────────────
     // 참고 그림 규칙: 굵기 같은 갈색 외곽선 + 채도 낮은 파스텔 2톤 + 안쪽 흰 점선, 얼굴 없음.
-    private static final float LW = 1.35f;
+    private static final float LW = 1.8f;
 
     public void draw(Canvas c, Paint p, Path path, RectF r) {
         p.setStyle(Paint.Style.FILL);

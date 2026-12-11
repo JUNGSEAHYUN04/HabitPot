@@ -184,7 +184,7 @@ public class PlantView extends View {
         if (waterProgress > 0f && waterProgress < 1f) drawWater(canvas);
     }
 
-    private float lw() { return 1.9f * u; }
+    private float lw() { return 2.4f * u; }
 
     // ───────────── 화분 ─────────────
     private static final int WHITE = 0xFFFFFDF7, WHITE_SHADE = 0xFFF0EADC;
