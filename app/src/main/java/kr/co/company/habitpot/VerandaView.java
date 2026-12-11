@@ -257,17 +257,18 @@ public class VerandaView extends ViewGroup {
 
         // 오른쪽: 하늘 + 먼 건물
         paint.setShader(new LinearGradient(0, Y(backTop), 0, Y(floorBack + 10),
-                0xFFE4EFEE, 0xFFF8F5E8, Shader.TileMode.CLAMP));
+                0xFFB7DCF2, 0xFFE8F4FA, Shader.TileMode.CLAMP));   // 파스텔 하늘색: 위는 진하게, 아래로 옅게
         c.drawRect(X(WALL_R), Y(backTop), w, h, paint);
         paint.setShader(null);
-        paint.setColor(0xFFE9E3D2);
+        paint.setColor(0xFFD3E3EC);                                   // 먼 건물은 하늘빛이 도는 옅은 회청색
         c.drawRect(X(86), Y(floorBack - 38), X(97), h, paint);
-        paint.setColor(0xFFF1ECDD);
+        paint.setColor(0xFFE0EBF0);
         c.drawRect(X(93), Y(floorBack - 26), w, h, paint);
 
         // 몽실몽실 구름
         drawCloud(c, 89f, floorBack - 46f, 1f);
         drawCloud(c, 96f, floorBack - 30f, 0.75f);
+        drawCloud(c, 92f, floorBack - 60f, 0.6f);
 
         // 오른쪽 천장 슬래브
         paint.setColor(0xFFEBD9BE);
@@ -366,7 +367,7 @@ public class VerandaView extends ViewGroup {
 
     private void drawCloud(Canvas c, float cx, float cy, float k) {
         paint.setStyle(Paint.Style.FILL);
-        paint.setColor(0xF2FFFFFF);
+        paint.setColor(0xFFFFFFFF);
         c.drawCircle(X(cx - 3.2f * k), Y(cy + 0.6f * k), 2.6f * k * u, paint);
         c.drawCircle(X(cx), Y(cy - 0.8f * k), 3.4f * k * u, paint);
         c.drawCircle(X(cx + 3.4f * k), Y(cy + 0.6f * k), 2.4f * k * u, paint);
